@@ -73,6 +73,8 @@ jobs:
         with:
           path: .vscode-test/vscode-*
           key: vscode-${{ runner.os }}-1.149.0
+      - name: Let Electron use its sandbox (Ubuntu 24.04 restricts unprivileged user namespaces)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install, apply, remove and compare (xvfb)
         run: xvfb-run -a npm run test:roundtrip
       - uses: actions/upload-artifact@v4

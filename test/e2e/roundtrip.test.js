@@ -48,6 +48,8 @@ async function until(what, fn, ms = 90_000) {
 }
 
 const exe = await editorExecutable(VERSION);
+// Forks name their CLI differently (codium, antigravity-ide): SIXFOLD_EDITOR plus SIXFOLD_EDITOR_CLI test another editor.
+const editorCli = process.env.SIXFOLD_EDITOR_CLI || resolveCliPathFromVSCodeExecutablePath(exe);
 const appRoot = appRootOf(exe);
 const appName = JSON.parse(readFileSync(join(appRoot, 'product.json'), 'utf8')).applicationName;
 const workbenchDir = ['electron-browser', 'electron-sandbox'].map((l) => join(appRoot, 'out/vs/code', l, 'workbench')).find((d) => existsSync(join(d, 'workbench.html')));
@@ -113,7 +115,7 @@ test('route 2: installed VSIX, uninstall hook restores everything', { timeout: 3
   mkdirSync(join(userData, 'User'), { recursive: true });
   writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(baseline, null, 2));
   const cli = (...args) => {
-    const r = spawnSync(resolveCliPathFromVSCodeExecutablePath(exe), [`--user-data-dir=${userData}`, `--extensions-dir=${extDir}`, ...args], { encoding: 'utf8', env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined } });
+    const r = spawnSync(editorCli, [`--user-data-dir=${userData}`, `--extensions-dir=${extDir}`, ...args], { encoding: 'utf8', env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined } });
     assert.equal(r.status, 0, r.stderr || r.stdout);
   };
   cli('--install-extension', vsix('sixfold-themes'), '--install-extension', vsix('sixfold'));
@@ -148,7 +150,6 @@ test('route 3: npx sixfold install, editor applies on start, rollback/uninstall 
   const extDir = join(TEST_DIR, 'profiles/cli/extensions');
   mkdirSync(join(userData, 'User'), { recursive: true });
   writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(baseline, null, 2));
-  const editorCli = resolveCliPathFromVSCodeExecutablePath(exe);
   const sixfold = (...args) => spawnSync(process.execPath, [cliJs, ...args, '--cli', editorCli, '--user-data-dir', userData, '--extensions-dir', extDir], { encoding: 'utf8', env: { ...process.env, SIXFOLD_HOME: HOME } });
 
   const inst = sixfold('install', '--theme', 'hardwire', '--vsix-dir', join(ROOT, 'dist'), '--yes');
