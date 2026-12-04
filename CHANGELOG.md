@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to Sixfold are recorded here. Both extensions share one version number.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - unreleased
+
+First release candidate.
+
+### Added
+- Six themes: Soft Serve, Blockprint, Hardwire, Noble Gas, Afterglow and Liquid. Every workbench color key is set,
+  syntax covers 20 languages plus semantic tokens, and all 16 terminal colors are tuned per theme.
+- Sixfold Icons, a product icon theme for the most visible glyphs.
+- Sixfold: Full Makeover, an opt-in extension that adds per-theme fonts, shape, depth and motion, with a consent page,
+  a byte-exact Remove, update detection with one-click re-apply, and an uninstall hook.
+- `npx sixfold` installer with `--dry-run`, `uninstall` and `rollback`, plus `install.sh` and `install.ps1` wrappers.

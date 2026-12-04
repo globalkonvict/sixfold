@@ -6,7 +6,8 @@ import { ROOT } from './lib/tokens.js';
 
 const mk = join(ROOT, 'packages/makeover');
 rmSync(join(mk, 'dist'), { recursive: true, force: true });
-const common = { bundle: true, platform: 'node', format: 'cjs', target: 'node20', logLevel: 'warning', legalComments: 'inline' };
+// mainFields: jsonc-parser's default UMD build hides its requires from the bundler; its ESM build bundles cleanly.
+const common = { bundle: true, platform: 'node', format: 'cjs', target: 'node20', logLevel: 'warning', legalComments: 'inline', mainFields: ['module', 'main'] };
 await build({ ...common, entryPoints: { extension: join(mk, 'src/extension.js'), uninstall: join(mk, 'src/uninstall.js') }, outdir: join(mk, 'dist'), external: ['vscode'] });
 cpSync(join(mk, 'src/shadow-loader.js'), join(mk, 'dist/shadow-loader.js'));
 

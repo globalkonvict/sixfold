@@ -2,3 +2,4 @@ src/**
 test/**
 **/*.map
 node_modules/**
+.gitignore

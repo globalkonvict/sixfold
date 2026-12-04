@@ -28,6 +28,8 @@ function read(appName) {
   try { return JSON.parse(fs.readFileSync(file(appName), 'utf8')); } catch { return { layer2: false, layer3: false, snapshot: {}, written: {} }; }
 }
 
+const exists = (appName) => fs.existsSync(file(appName));
+
 function write(appName, state) {
   fs.mkdirSync(DIR, { recursive: true });
   const tmp = `${file(appName)}.tmp`;
@@ -48,10 +50,22 @@ function product(appRoot) {
   try { return JSON.parse(fs.readFileSync(path.join(appRoot, 'product.json'), 'utf8')); } catch { return {}; }
 }
 
-/** The editor's install folder from the running Electron binary (used by the uninstall hook). */
+/** The editor's install folder from the running Electron binary (used by the uninstall hook, which may run in a
+    helper process: on macOS that binary sits in a nested "… Helper.app", so take the outermost .app bundle). */
 function appRootFromExec(execPath = process.execPath) {
-  if (process.platform === 'darwin') return path.join(execPath, '..', '..', 'Resources', 'app');
-  return path.join(path.dirname(execPath), 'resources', 'app');
+  if (process.platform === 'darwin') {
+    const app = execPath.match(/^(.*?\.app)\//)?.[1];
+    return app ? path.join(app, 'Contents', 'Resources', 'app') : path.join(execPath, '..', '..', 'Resources', 'app');
+  }
+  const dir = path.dirname(execPath);
+  const direct = path.join(dir, 'resources', 'app');
+  if (fs.existsSync(path.join(direct, 'product.json'))) return direct;
+  // Some Windows builds keep resources in a versioned subfolder next to the executable.
+  for (const sub of fs.readdirSync(dir, { withFileTypes: true })) {
+    const candidate = path.join(dir, sub.name, 'resources', 'app');
+    if (sub.isDirectory() && fs.existsSync(path.join(candidate, 'product.json'))) return candidate;
+  }
+  return direct;
 }
 
 /** The user data folder of an editor, from its product.json (nameShort, e.g. "Code", "Cursor", "Antigravity IDE"). */
@@ -66,4 +80,4 @@ const extensionsDirFor = (p) => path.join(os.homedir(), p.dataFolderName, 'exten
 
 const sameValue = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-module.exports = { DIR, read, write, readPending, writePending, clearPending, product, appRootFromExec, userDataDir, settingsPathFor, extensionsDirFor, sameValue };
+module.exports = { DIR, exists, read, write, readPending, writePending, clearPending, product, appRootFromExec, userDataDir, settingsPathFor, extensionsDirFor, sameValue };

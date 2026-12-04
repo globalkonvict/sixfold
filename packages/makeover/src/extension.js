@@ -15,9 +15,15 @@ const DEFAULT_THEME = 'Sixfold Soft Serve';
 
 let log;
 let appName;
+let settingsPath; // this instance's user settings.json (from globalStorageUri, so it follows --user-data-dir)
+
+// Every change runs one at a time and reloads state from disk, so a settings event fired by our own write
+// can never snapshot a value Sixfold itself just wrote.
+let queue = Promise.resolve();
+const serial = (fn) => (queue = queue.then(fn).catch((e) => log.appendLine(`error: ${e.stack || e}`)));
 
 function product() { return store.product(vscode.env.appRoot); }
-function load() { return { ...store.read(appName), appRoot: vscode.env.appRoot, settingsPath: store.settingsPathFor(product()) }; }
+function load() { return { ...store.read(appName), appRoot: vscode.env.appRoot, settingsPath }; }
 function save(state) { store.write(appName, state); }
 const cfg = () => vscode.workspace.getConfiguration();
 const currentTheme = () => cfg().get('workbench.colorTheme');
@@ -102,7 +108,7 @@ async function showError(e) {
 
 const extVersion = () => vscode.extensions.getExtension('globalkonvict.sixfold')?.packageJSON.version || '0.0.0';
 
-async function promptReload(message) {
+async function promptReload(message) { // never awaited: a notification left open must not block the queue
   const pick = await vscode.window.showInformationMessage(message, 'Reload Window');
   if (pick) vscode.commands.executeCommand('workbench.action.reloadWindow');
 }
@@ -122,17 +128,19 @@ async function applyAll(theme, state) {
   const skinned = await applySkin(state);
   state.consentedAt ||= new Date().toISOString();
   save(state);
-  if (skinned) await promptReload('Sixfold is applied. Reload the window to see the full makeover. (The editor will report a modified installation; that notice is expected and goes away when you remove the makeover.)');
+  if (skinned) promptReload('Sixfold is applied. Reload the window to see the full makeover. (The editor will report a modified installation; that notice is expected and goes away when you remove the makeover.)');
   else vscode.window.showInformationMessage('Sixfold applied colors and settings. The skin could not be applied; see the message above.');
 }
 
 async function removeAll(state, { reload = true } = {}) {
-  const hadSkin = state.layer3 || injector.status(vscode.env.appRoot).patched;
+  let patched = false;
+  try { patched = injector.status(vscode.env.appRoot).patched; } catch { /* no workbench.html: nothing to remove */ }
+  const hadSkin = state.layer3 || patched;
   const ok = hadSkin ? await removeSkin(state) : true;
   await restorePreset(state, { includeTheme: true });
   Object.assign(state, { layer2: false, layer3: false });
   save(state);
-  if (ok && hadSkin && reload) await promptReload('Sixfold removed the makeover and restored your settings. Reload the window to finish.');
+  if (ok && hadSkin && reload) promptReload('Sixfold removed the makeover and restored your settings. Reload the window to finish.');
   else if (ok) vscode.window.showInformationMessage('Sixfold restored your settings. The Sixfold color themes stay available in the theme picker.');
 }
 
@@ -170,8 +178,7 @@ function showPlan(context, state) {
 async function runPlan(context, state) {
   const answer = await showPlan(context, state);
   if (!answer) return;
-  if (answer.choice === 'apply') await applyAll(answer.theme, state);
-  else await colorsOnly(state);
+  await serial(() => (answer.choice === 'apply' ? applyAll(answer.theme, load()) : colorsOnly(load())));
 }
 
 // ---------------------------------------------------------------- Activation
@@ -179,15 +186,17 @@ async function runPlan(context, state) {
 async function activate(context) {
   log = vscode.window.createOutputChannel('Sixfold');
   appName = product().applicationName || vscode.env.uriScheme;
+  // shortcut: a non-default profile keeps its settings under User/profiles/<id>; the uninstall hook then restores
+  // the default profile only (the in-editor Remove command uses the settings API and is always right).
+  settingsPath = path.join(context.globalStorageUri.fsPath, '..', '..', 'settings.json');
   const state = load();
-  save(state);
 
   const cmd = (id, fn) => context.subscriptions.push(vscode.commands.registerCommand(id, fn));
   cmd('sixfold.apply', () => runPlan(context, load()));
   cmd('sixfold.whatWillChange', () => runPlan(context, load()));
-  cmd('sixfold.reapply', async () => { const s = load(); if (await applySkin(s)) await promptReload('Sixfold re-applied the skin. Reload the window to see it.'); });
-  cmd('sixfold.remove', () => removeAll(load()));
-  cmd('sixfold.colorsOnly', () => colorsOnly(load()));
+  cmd('sixfold.reapply', () => serial(async () => { if (await applySkin(load())) promptReload('Sixfold re-applied the skin. Reload the window to see it.'); }));
+  cmd('sixfold.remove', () => serial(() => removeAll(load())));
+  cmd('sixfold.colorsOnly', () => serial(() => colorsOnly(load())));
   cmd('sixfold.status', () => {
     const s = load();
     let st; try { st = injector.status(vscode.env.appRoot); } catch (e) { st = { error: e.message }; }
@@ -196,15 +205,18 @@ async function activate(context) {
   });
 
   // Follow theme switches: preset on for our themes, user's own values back for any other theme.
-  context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(async (e) => {
-    const s = load();
-    if (e.affectsConfiguration('workbench.colorTheme') && s.layer2) {
-      if (isOurs(currentTheme())) await applyPreset(currentTheme(), s);
-      else await restorePreset(s);
-    }
-    if (e.affectsConfiguration('sixfold.effects') && s.layer3) {
-      if (await applySkin(s)) await promptReload('Sixfold updated the effects. Reload the window to see the change.');
-    }
+  context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => {
+    if (!e.affectsConfiguration('workbench.colorTheme') && !e.affectsConfiguration('sixfold.effects')) return;
+    serial(async () => {
+      const s = load();
+      if (e.affectsConfiguration('workbench.colorTheme') && s.layer2) {
+        if (isOurs(currentTheme())) await applyPreset(currentTheme(), s);
+        else await restorePreset(s);
+      }
+      if (e.affectsConfiguration('sixfold.effects') && s.layer3 && !store.sameValue(s.effects, effects())) {
+        if (await applySkin(s)) promptReload('Sixfold updated the effects. Reload the window to see the change.');
+      }
+    });
   }));
 
   // A CLI run that could not write the editor's files (macOS App Management) hands the job over here.
@@ -212,8 +224,8 @@ async function activate(context) {
   if (pending) {
     store.clearPending(appName);
     log.appendLine(`pending request from the CLI: ${pending.action}`);
-    if (pending.action === 'apply') await applyAll(pending.theme || DEFAULT_THEME, state);
-    if (pending.action === 'remove') await removeAll(state);
+    if (pending.action === 'apply') await serial(() => applyAll(pending.theme || DEFAULT_THEME, load()));
+    if (pending.action === 'remove') await serial(() => removeAll(load()));
     return;
   }
 
@@ -223,18 +235,18 @@ async function activate(context) {
   if (state.layer3 && status && !status.patched) {
     // An editor update replaced workbench.html: offer the one-click re-apply.
     const pick = await vscode.window.showInformationMessage('An editor update removed the Sixfold makeover. Re-apply it?', 'Re-apply', 'Colors only');
-    if (pick === 'Re-apply' && (await applySkin(state))) await promptReload('Sixfold re-applied the skin. Reload the window to see it.');
-    if (pick === 'Colors only') await colorsOnly(state);
+    if (pick === 'Re-apply') serial(async () => { if (await applySkin(load())) promptReload('Sixfold re-applied the skin. Reload the window to see it.'); });
+    if (pick === 'Colors only') serial(() => colorsOnly(load()));
     return;
   }
   if (state.layer3 && status?.patched && state.version !== extVersion()) {
-    await applySkin(state, { quiet: true }); // new skin from an extension update; shows after the next restart
+    serial(() => applySkin(load(), { quiet: true })); // new skin from an extension update; shows after the next restart
     return;
   }
   if (!state.layer2 && !state.layer3 && !state.decided) {
     const pick = await vscode.window.showInformationMessage('Sixfold is installed. Apply the full makeover (fonts, shape and motion), or keep colors only?', 'Apply full makeover', 'Colors only', 'What will change?');
     if (pick === 'Apply full makeover' || pick === 'What will change?') await runPlan(context, state);
-    if (pick === 'Colors only') await colorsOnly(state);
+    if (pick === 'Colors only') serial(() => colorsOnly(load()));
   }
 }
 

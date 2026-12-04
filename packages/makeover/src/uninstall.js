@@ -9,9 +9,14 @@ const appRoot = store.appRootFromExec();
 const product = store.product(appRoot);
 const appName = product.applicationName;
 if (appName) {
-  const state = store.read(appName);
-  try { injector.remove(state.appRoot || appRoot); } catch (e) { console.error(`sixfold: could not remove the skin: ${e.message}\n${e.fix || ''}`); }
-  try { settingsFile.restore(state.settingsPath || store.settingsPathFor(product), state); } catch (e) { console.error(`sixfold: could not restore settings: ${e.message}`); }
+  // The skin is removed whatever the state file says (remove is a no-op on a clean install).
+  try { injector.remove(appRoot); } catch (e) { console.error(`sixfold: could not remove the skin: ${e.message}\n${e.fix || ''}`); }
+  if (store.exists(appName)) {
+    const state = store.read(appName);
+    if (state.settingsPath) {
+      try { settingsFile.restore(state.settingsPath, state); } catch (e) { console.error(`sixfold: could not restore settings: ${e.message}`); }
+    }
+    store.write(appName, { ...state, layer2: false, layer3: false, snapshot: {}, written: {}, decided: undefined, uninstalledAt: new Date().toISOString() });
+  }
   store.clearPending(appName);
-  store.write(appName, { ...state, layer2: false, layer3: false, snapshot: {}, written: {}, decided: undefined, uninstalledAt: new Date().toISOString() });
 }

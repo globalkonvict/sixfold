@@ -12,11 +12,11 @@ export async function editorExecutable(version = process.env.VSCODE_VERSION || '
   return process.env.SIXFOLD_EDITOR || downloadAndUnzipVSCode(version);
 }
 
-export async function launch({ executable, workspace = join(ROOT, 'test/fixture'), profile = 'harness', extensions = [], settings, cdp = true, port = 9333 + Math.floor(Math.random() * 500) } = {}) {
+export async function launch({ executable, workspace = join(ROOT, 'test/fixture'), profile = 'harness', extensions = [], settings, cdp = true, fresh = true, port = 9333 + Math.floor(Math.random() * 500) } = {}) {
   executable ??= await editorExecutable();
   const userData = join(TEST_DIR, 'profiles', profile, 'user-data');
   const extDir = join(TEST_DIR, 'profiles', profile, 'extensions');
-  rmSync(join(TEST_DIR, 'profiles', profile), { recursive: true, force: true });
+  if (fresh) rmSync(join(TEST_DIR, 'profiles', profile), { recursive: true, force: true });
   mkdirSync(join(userData, 'User'), { recursive: true });
   mkdirSync(extDir, { recursive: true });
   if (settings) (await import('node:fs')).writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(settings, null, 2));
