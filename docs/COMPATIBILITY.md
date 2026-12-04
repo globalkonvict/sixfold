@@ -37,15 +37,33 @@ All checked editors list `workbench.html` in `product.json` `checksums`, so ever
 
 ## Test matrix
 
-Each cell is **verified** (tested on that date and version), **degraded** (works with a stated limit), **unsupported** (cannot work; fails with a clear message), or **untested**.
+Each cell is **verified** (tested on that date and version), **degraded** (works with a stated limit), **unsupported** (cannot work; fails with a clear message), or **untested**. Every verified cell was tested on 2026-12-04 against a private copy of the editor in `.vscode-test/`, never an installed editor.
 
 <!-- matrix:start -->
 | Editor × OS | Layer 1 theme | Layer 2 preset | Layer 3 skin | Remove / rollback | Notes |
 |---|---|---|---|---|---|
-| VS Code 1.149.0 × macOS 27 (arm64) | untested | untested | spike only (2026-12-04) | spike only: byte-identical (2026-12-04) | |
-| Antigravity IDE 1.107.0 × macOS 27 | untested | untested | untested | untested | |
-| VSCodium 1.143 × macOS 27 | untested | untested | untested | untested | |
-| Cursor 3.33.23 × macOS 27 | untested | untested | untested | untested | Harness cannot drive it (DECISIONS D13) |
-| VS Code × Linux (Docker) | untested | untested | untested | untested | |
-| Any editor × Windows | untested | untested | untested | untested | No Windows machine available |
+| VS Code 1.149.0 × macOS 27.0.1 (arm64) | verified | verified | verified | verified: byte-identical | All four round-trip routes. 5,000-line scroll at 60 fps with the skin, same as without it |
+| Antigravity IDE 2.8.0 (base 1.107.0) × macOS 27.0.1 | verified | verified | verified | verified: byte-identical | All four routes. Agent manager window stays colors only. Its CLI crashes on about 2 runs in 5; the installer retries that crash |
+| VSCodium 1.143.17232 × macOS 27.0.1 | verified | verified | verified | verified: byte-identical | All four routes |
+| Cursor 3.33.23 × macOS 27.0.1 | untested | untested | untested | untested | The harness cannot drive it (DECISIONS D13). Check by hand |
+| VS Code 1.149.0 × Ubuntu 24.04 (arm64, Docker + Xvfb) | verified | verified | verified | verified: byte-identical | All four routes; `install.sh` dry runs for the Node and no-Node routes; shellcheck clean. `sh test/linux/run.sh` |
+| vscode.dev / github.dev | expected, not run live | unsupported | unsupported | n/a | The theme extension has no code and vsce tags it `__web_extension`. The makeover edits files, so it is desktop only and the web registries do not offer it |
+| Any editor × Windows | untested | untested | untested | untested | No Windows machine available. CI on `windows-latest` runs the unit tests, the CLI, and `install.ps1` parse and dry runs in Windows PowerShell 5.1 |
 <!-- matrix:end -->
+
+### What each cell means
+
+- **Layer 1:** only the theme extension is loaded, and all six themes are switched through `settings.json` in one window (`node scripts/layer1-shots.js`). Captures: `screenshots/layer1-code.jpg`, `layer1-codium.jpg` and `layer1-antigravity-ide.jpg`. Side bar, tabs, editor, terminal ANSI colors, panel and status bar are all themed, with no default colors left.
+- **Layers 2 and 3, Remove:** `npm run test:roundtrip` (`SIXFOLD_EDITOR` plus `SIXFOLD_EDITOR_CLI` for a fork). Four routes:
+  1. Hand-off apply, a live check of the skin (stylesheet, bundled Nunito, menu script), then **Sixfold: Remove Full Makeover**.
+  2. Installed VSIX, then uninstall through the editor's CLI, which runs the uninstall hook on a later start (D18).
+  3. `npx sixfold install`, then `rollback` and `uninstall`.
+  4. An editor update: the original `workbench.html` is put back, as an update does. On the next start the extension offers **Re-apply**, one click restores the skin, and Remove still restores the original.
+
+  Each route checks that the `workbench` folder is byte-identical to the original afterwards, that the settings equal the baseline, and that nothing was written to the real `~/.sixfold`.
+- **Performance:** `node scripts/perf-scroll.js` scrolls a 5,000-line TypeScript file for 5 seconds per theme with the full makeover, and once with the editor's default theme, where no skin rule matches. On VS Code 1.149.0 (macOS, arm64), Liquid, Afterglow and Noble Gas (the themes with blur, gradients and glow) and the default all ran at 60 fps: median frame 16.7 ms, 99th percentile 17.7 ms, no frame over 33 ms.
+
+### Notes from testing
+
+- **Antigravity IDE** shows a modal first-run dialog that swallows Enter until "Get Started" is pressed. The harness presses it, and a real user has done so long before installing Sixfold. Its `antigravity-ide --install-extension` and `--uninstall-extension` fail on about 2 runs in 5 with `extensionManagementService depends on antigravityAnalytics which is NOT registered`. `npx sixfold`, `install.sh` and `install.ps1` retry that error, and only that error, up to five times.
+- **Windows:** `install.ps1` parses in PowerShell 7 (the `mcr.microsoft.com/powershell` amd64 image, emulated on an arm64 Mac). The emulated pwsh crashed before the dry run finished, so the dry run itself is left to CI.

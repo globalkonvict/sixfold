@@ -46,6 +46,21 @@ jobs:
           $errors = $null
           [System.Management.Automation.Language.Parser]::ParseFile("$PWD/packages/installer/install.ps1", [ref]$null, [ref]$errors) | Out-Null
           if ($errors) { $errors | Format-List; exit 1 }
+      - name: install.ps1 (dry runs in Windows PowerShell 5.1)
+        if: matrix.os == 'windows-latest'
+        shell: powershell
+        run: |
+          $script = 'packages/installer/install.ps1'
+          # Fallback route, with a stand-in editor CLI on PATH.
+          $bin = Join-Path $env:RUNNER_TEMP 'bin'; New-Item -ItemType Directory -Force $bin | Out-Null
+          Set-Content (Join-Path $bin 'code.cmd') '@echo off'
+          $env:PATH = "$bin;$env:PATH"; $env:SIXFOLD_FORCE_FALLBACK = '1'
+          $out = powershell -NoProfile -ExecutionPolicy Bypass -File $script --dry-run | Out-String; $out
+          if ($out -notmatch 'Dry run\. Would download') { exit 1 }
+          # Node route: arguments reach `npx sixfold` (the local package stands in for the npm one).
+          Remove-Item Env:SIXFOLD_FORCE_FALLBACK; $env:SIXFOLD_PACKAGE = "$PWD/packages/installer"
+          $out = powershell -NoProfile -ExecutionPolicy Bypass -File $script --help | Out-String; $out
+          if ($out -notmatch 'sixfold') { exit 1 }
       - name: Site builds
         if: matrix.os == 'ubuntu-latest'
         run: npm run site

@@ -77,11 +77,12 @@ Two things to know before applying the skin:
 
 ## Where it works
 
-| | Layer 1 and 2 | Layer 3 skin |
+| | Layers 1 and 2 | Layer 3 skin |
 |---|---|---|
 | VS Code, VS Code Insiders, VSCodium | Yes | Yes, where your user can write the install folder |
 | Cursor, Windsurf (Devin Desktop), Antigravity IDE | Yes | Yes, for the shared VS Code workbench; panels unique to each editor keep colors only |
 | Snap, Flatpak, AppImage, root-owned `.deb`/`.rpm`, Windows system installer | Yes | No: read-only install folder. The installer says so and explains alternatives |
+| vscode.dev, github.dev | Layer 1 only: the theme extension has no code, so it runs on the web | No: the makeover edits files, so it is desktop only |
 | Antigravity 2.0 (standalone app) | No: not built on VS Code | No |
 
 This table is what each editor's architecture allows. What was actually tested, on which version and OS, and when, is in [COMPATIBILITY.md](docs/COMPATIBILITY.md). Surfaces drawn by the operating system, such as the macOS menu bar and native title bars, can't be styled by anything.
@@ -92,6 +93,7 @@ This table is what each editor's architecture allows. What was actually tested, 
 - [Compatibility](docs/COMPATIBILITY.md): editors, versions, paths, the test matrix
 - [Decisions](docs/DECISIONS.md): why the project works the way it does
 - [Selectors](docs/SELECTORS.md): every editor DOM hook the skin uses, with the builds it was verified on
+- [Releasing](docs/RELEASING.md) and the [release checklist](docs/RELEASE-CHECKLIST.md): accounts, secrets, the tag-to-registry pipeline, and what 1.0 still needs
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
 
 ## Repository
@@ -122,6 +124,9 @@ npm run lab            # design lab on http://localhost:4747; edit packages/make
 npm run package        # both VSIX files into dist/
 npm run test:roundtrip # end to end: installs into a private VS Code copy, applies, removes, checks byte-identity
 npm run screenshots    # recapture screenshots/ from a private VS Code copy
+npm run screenshots:layer1 # the six themes with colors only, one montage per editor
+npm run perf           # scroll timing on a 5,000-line file, every heavy theme against the default
+npm run test:linux     # build, tests, round trip and install.sh in Ubuntu 24.04 (needs Docker)
 npm run site           # build apps/site/public
 ```
 

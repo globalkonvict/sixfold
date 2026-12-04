@@ -67,7 +67,12 @@ try {
   }
   foreach ($c in $clis) {
     Write-Host "Installing into $c"
-    & $c --install-extension (Join-Path $tmp $files[0]) --install-extension (Join-Path $tmp $files[1]) --force
+    # Antigravity IDE's CLI crashes on about 2 runs in 5 ("... is NOT registered"); retry that crash only.
+    for ($i = 0; $i -lt 5; $i++) {
+      $out = & $c --install-extension (Join-Path $tmp $files[0]) --install-extension (Join-Path $tmp $files[1]) --force 2>&1 | Out-String
+      if ($LASTEXITCODE -eq 0 -or $out -notmatch 'is NOT registered') { break }
+    }
+    Write-Host $out
     if ($LASTEXITCODE -ne 0) { throw "$c failed with exit code $LASTEXITCODE" }
   }
   Write-Host 'Done. Open your editor and choose "Apply full makeover" or "Colors only" in the Sixfold notification.'

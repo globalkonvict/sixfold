@@ -4,7 +4,9 @@
 // Route 3: `npx sixfold install` (the bundled CLI) installs and hands off, the editor applies on start, and
 //          `npx sixfold rollback` restores from a terminal (macOS App Management may refuse the file part; then
 //          `npx sixfold uninstall` and the uninstall hook finish it).
-// Both must leave the workbench folder byte-identical and the user settings as they were. One editor window at a time.
+// Route 4: an editor update replaces workbench.html; on the next start the extension offers "Re-apply", one click
+//          puts the skin back, and Remove still restores the original.
+// All must leave the workbench folder byte-identical and the user settings as they were. One editor window at a time.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -14,7 +16,7 @@ import { spawnSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { isDeepStrictEqual } from 'node:util';
 import { resolveCliPathFromVSCodeExecutablePath } from '@vscode/test-electron';
-import { launch, runCommand, editorExecutable, TEST_DIR, ROOT } from '../../scripts/lib/editor.js';
+import { launch, runCommand, dismissFirstRun, editorExecutable, TEST_DIR, ROOT } from '../../scripts/lib/editor.js';
 import { harnessSettings, appRootOf } from '../../scripts/lib/harness.js';
 
 const VERSION = process.env.VSCODE_VERSION || '1.149.0';
@@ -115,7 +117,10 @@ test('route 2: installed VSIX, uninstall hook restores everything', { timeout: 3
   mkdirSync(join(userData, 'User'), { recursive: true });
   writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(baseline, null, 2));
   const cli = (...args) => {
-    const r = spawnSync(editorCli, [`--user-data-dir=${userData}`, `--extensions-dir=${extDir}`, ...args], { encoding: 'utf8', env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined } });
+    let r; // Antigravity's CLI crashes on about 2 runs in 5 ("... is NOT registered"): retry that crash only, as the installer does.
+    for (let i = 0; i < 5 && !(r?.status === 0 || (r && !/is NOT registered/.test(r.stderr + r.stdout))); i++) {
+      r = spawnSync(editorCli, [`--user-data-dir=${userData}`, `--extensions-dir=${extDir}`, ...args], { encoding: 'utf8', env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined } });
+    }
     assert.equal(r.status, 0, r.stderr || r.stdout);
   };
   cli('--install-extension', vsix('sixfold-themes'), '--install-extension', vsix('sixfold'));
@@ -178,5 +183,44 @@ test('route 3: npx sixfold install, editor applies on start, rollback/uninstall 
   }
   assert.equal(hashTree(workbenchDir), original, 'workbench folder byte-identical');
   assert.ok(isDeepStrictEqual(settingsOf(userData), baseline), 'settings as they were');
+  assert.equal(existsSync(realStateDir), realStateBefore, 'nothing written to the real ~/.sixfold');
+});
+
+test('route 4: an editor update removes the skin, one click re-applies it', { timeout: 300_000 }, async () => {
+  rmSync(HOME, { recursive: true, force: true });
+  pending({ action: 'apply', theme: 'Sixfold Liquid' });
+  let ed = await launch({ executable: exe, profile: 'update', extensions: [THEMES, MAKEOVER], settings: baseline, cdp: false });
+  try { await until('the extension to apply the skin', () => state().layer3 && html().includes('sixfold:start')); } finally { await ed.close(); }
+
+  // An update replaces the whole app, workbench.html included. On macOS only the editor may write its own bundle, so
+  // the probe extension restores the original from inside the editor, in a separate profile.
+  const out = join(TEST_DIR, 'update-probe.json');
+  rmSync(out, { force: true });
+  Object.assign(process.env, { SIXFOLD_PROBE_OUT: out, SIXFOLD_PROBE_INJECT: join(MAKEOVER, 'src/injector.js') });
+  delete process.env.SIXFOLD_PROBE_CSS;
+  ed = await launch({ executable: exe, profile: 'update-sim', extensions: [join(ROOT, 'test/probe')], cdp: false });
+  try { await until('the simulated update', () => existsSync(out)); } finally {
+    await ed.close();
+    delete process.env.SIXFOLD_PROBE_OUT;
+    delete process.env.SIXFOLD_PROBE_INJECT;
+  }
+  assert.equal(hashTree(workbenchDir), original, 'the simulated update left the original workbench');
+  assert.ok(state().layer3, 'Sixfold still records the skin as wanted');
+
+  ed = await launch({ executable: exe, profile: 'update', extensions: [THEMES, MAKEOVER], fresh: false });
+  try {
+    const { page } = ed;
+    const reapply = page.locator('.notification-list-item', { hasText: 'An editor update removed the Sixfold makeover' }).locator('.monaco-button', { hasText: 'Re-apply' });
+    await reapply.waitFor({ timeout: 60_000 });
+    await dismissFirstRun(page);
+    await reapply.click();
+    await until('the one-click re-apply', () => state().layer3 && html().includes('sixfold:start'));
+    assert.ok(existsSync(join(workbenchDir, 'sixfold/sixfold.css')), 're-applied skin files');
+
+    await runCommand(page, 'Sixfold: Remove Full Makeover');
+    await until('Remove to finish', () => !state().layer3 && !state().layer2 && !html().includes('sixfold:start'));
+    await until('settings to be restored', () => isDeepStrictEqual(settingsOf(ed.userData), baseline));
+  } finally { await ed.close(); }
+  assert.equal(hashTree(workbenchDir), original, 'workbench folder byte-identical after Remove');
   assert.equal(existsSync(realStateDir), realStateBefore, 'nothing written to the real ~/.sixfold');
 });

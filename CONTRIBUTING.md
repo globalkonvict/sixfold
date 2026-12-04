@@ -40,7 +40,17 @@ Node.js 20 or later. macOS, Linux and Windows all work for the build and unit te
 2. **Contrast:** text below 4.5:1 or UI elements below 3:1 against what they actually sit on, composited, including color-vision-deficiency simulations for signal colors.
 3. **Schema:** tokens and generated themes against their schemas.
 
-`npm run test:roundtrip` installs both VSIX files into a private VS Code, applies through each route (the extension, the pending hand-off, and `npx sixfold`), removes, and checks that `workbench.html` is byte-identical and settings are back to the baseline. It opens one editor window at a time and closes it.
+`npm run test:roundtrip` installs both VSIX files into a private VS Code, applies through each route (the extension, the pending hand-off, and `npx sixfold`), removes, and checks that `workbench.html` is byte-identical and settings are back to the baseline. A fourth route puts the original `workbench.html` back, as an editor update does, and checks the one-click re-apply. It opens one editor window at a time and closes it.
+
+To run it against a fork, point it at a private copy of the fork and its CLI:
+
+```sh
+SIXFOLD_EDITOR="$PWD/.vscode-test/forks/vscodium/VSCodium.app/Contents/MacOS/VSCodium" \
+SIXFOLD_EDITOR_CLI="$PWD/.vscode-test/forks/vscodium/VSCodium.app/Contents/Resources/app/bin/codium" \
+npm run test:roundtrip
+```
+
+`npm run test:linux` runs the build, the tests, the round trip and the `install.sh` dry runs in Ubuntu 24.04 under Docker. `npm run perf` and `npm run screenshots:layer1` produce the numbers and captures quoted in [COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Skins and editor updates
 

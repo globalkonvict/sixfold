@@ -149,7 +149,13 @@ function runEditor(ed, args, o) {
   const quoted = shell ? full.map((a) => `"${a.replace(/"/g, '""')}"`) : full;
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  const r = spawnSync(shell ? `"${ed.cli}"` : ed.cli, quoted, { encoding: 'utf8', shell, env });
+  // Antigravity IDE's CLI (1.107) crashes on about 2 runs in 5 ("... depends on antigravityAnalytics which is NOT
+  // registered"); retry that crash only, never other failures.
+  let r;
+  for (let i = 0; i < 5; i++) {
+    r = spawnSync(shell ? `"${ed.cli}"` : ed.cli, quoted, { encoding: 'utf8', shell, env });
+    if (r.status === 0 || !/is NOT registered/.test(`${r.stderr}${r.stdout}`)) break;
+  }
   if (r.status !== 0) throw new Error(`${path.basename(ed.cli)} ${args.join(' ')} failed:\n${(r.stderr || r.stdout || r.error?.message || '').trim()}`);
   return r.stdout;
 }
@@ -308,4 +314,4 @@ async function main(argv = process.argv.slice(2), log = console.log) {
 }
 
 if (require.main === module) main();
-module.exports = { main, parseArgs, themeName, appRootFromCli, plan };
+module.exports = { main, parseArgs, themeName, appRootFromCli, plan, runEditor };

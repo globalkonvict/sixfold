@@ -34,6 +34,9 @@
     "montage": "node scripts/montage.js",
     "make-icon": "node scripts/make-icon.js",
     "unpatch-test-copy": "node scripts/unpatch-test-copy.js",
-    "site": "node scripts/site.js"
+    "site": "node scripts/site.js",
+    "test:linux": "sh test/linux/run.sh",
+    "screenshots:layer1": "node scripts/layer1-shots.js",
+    "perf": "node scripts/perf-scroll.js"
   }
 }

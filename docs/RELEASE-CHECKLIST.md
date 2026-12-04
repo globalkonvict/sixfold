@@ -1,0 +1,49 @@
+# Release checklist
+
+How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to be true first: for the 0.1.0 release candidate, then for 1.0. A ticked item was checked on the date shown. An unticked item still needs doing, and the note says who can do it.
+
+## 0.1.0 release candidate
+
+### Built and checked (2026-12-04)
+
+- [x] Six themes. Every workbench color key is set or deliberately unset (D14); contrast, color-vision and schema checks pass (`npm test`).
+- [x] Difference test: in greyscale, the six themes still look like six different applications (`screenshots/difference-test-workbench.png`).
+- [x] Layer 1 alone looks complete in VS Code 1.149, VSCodium 1.143 and Antigravity IDE 2.8.0 (`screenshots/layer1-*.jpg`).
+- [x] Full round trip on VS Code 1.149 (macOS and Linux), VSCodium 1.143 and Antigravity IDE 2.8.0 (macOS). It covers all three install routes and the one-click re-apply after an editor update. `workbench.html` is byte-identical after Remove, and settings return to the baseline.
+- [x] Read-only installs and other unsupported cases fail with a message that names the fix (unit tests; TROUBLESHOOTING).
+- [x] The heaviest skins scroll a 5,000-line file at 60 fps, the same as the default theme (`npm run perf`).
+- [x] Accessibility:
+  - Every focusable control keeps a visible focus style. The only `outline: none` rules are on menu rows, where the selected-row fill is the focus indicator.
+  - All motion stops under `prefers-reduced-motion`, and Liquid's blur turns off with the reduce-transparency switch.
+  - The site works without JavaScript.
+- [x] Both VSIX files package with `SHA256SUMS`. The installer packs to 6 files (`npm pack --dry-run`). The icon font builds byte-for-byte reproducibly.
+- [x] Docs: README, TROUBLESHOOTING, COMPATIBILITY, SELECTORS, DECISIONS, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, RELEASING, CHANGELOG.
+
+### Before tagging v0.1.0 (owner)
+
+- [ ] Create the GitHub repository and push. Wait for CI to pass on all three operating systems. **CI has never run, and its Windows job is the first Windows run of anything:** the unit tests, the CLI, and `install.ps1` parse and dry runs.
+- [ ] One-time setup from [RELEASING.md](RELEASING.md):
+  - registry accounts and tokens;
+  - the protected `release` environment;
+  - private vulnerability reporting;
+  - `SITE_URL`.
+- [ ] `npm view sixfold`: confirm the package name is still free.
+- [ ] Look over the landing site and `apps/site/DESIGN.md`. The visual direction was chosen and reviewed without a round of your feedback.
+- [ ] Optional, on a spare machine or VM: check Cursor by hand. Install both VSIX files from the Extensions view, apply, then Remove. Record the result in COMPATIBILITY. The harness cannot drive Cursor (D13).
+
+## 1.0
+
+1.0 means every editor and OS the README names has been tested for real, and the release candidate has been used for a while without anyone losing a working editor.
+
+- [ ] **Windows**, on a real machine:
+  - [ ] `install.ps1` by both routes (with Node.js and without).
+  - [ ] Layer 3 on a per-user VS Code install (`%LOCALAPPDATA%\Programs`): apply, Remove, rollback.
+  - [ ] A system-wide install (`Program Files`) fails with the read-only message.
+- [ ] **Cursor:** a full manual round trip (D13), recorded in COMPATIBILITY.
+- [ ] **Devin Desktop (formerly Windsurf)** and **VS Code Insiders:** read their `product.json`, then a round trip.
+- [ ] **A real editor update:** keep an older private copy patched, update it in place, and confirm the Re-apply notice. Route 4 simulates this by putting the original `workbench.html` back.
+- [ ] **Linux packages:** check that Snap and Flatpak installs fail with the documented message, and that a `.tar.gz` install works.
+- [ ] Every `untested` cell in the COMPATIBILITY matrix is now verified, degraded or unsupported, with a date.
+- [ ] Open issues: none labelled "editor won't start" or "Remove left changes", and none older than two weeks without a reply.
+- [ ] `npm run screenshots` against the newest stable VS Code. Update SELECTORS.md for anything that moved.
+- [ ] CHANGELOG: move the release notes under `## [1.0.0] - <date>`, then follow RELEASING.md.

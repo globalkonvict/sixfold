@@ -137,6 +137,10 @@ The installer downloads the two extension files from the GitHub release that mat
 - With no network, download the two `.vsix` files and `SHA256SUMS` from the release page, check them, and run `npx sixfold --vsix-dir <folder>`.
 - Or install from the Extensions view. Installing **Sixfold** brings **Sixfold Themes** with it.
 
+## Antigravity IDE: "… depends on antigravityAnalytics which is NOT registered"
+
+This error comes from Antigravity IDE's own command-line tool. In version 2.8.0 (VS Code base 1.107), `antigravity-ide --install-extension` and `--uninstall-extension` fail on about 2 runs in 5, whatever extension they are given. `npx sixfold`, `install.sh` and `install.ps1` retry this error, and only this error, up to five times. If you run the editor's CLI yourself, run it again, or install from the Extensions view instead.
+
 ## Extensions are managed by policy
 
 Some organisations allow only listed extensions, or point the editor at a private gallery. Ask your administrator to allow `globalkonvict.sixfold` and `globalkonvict.sixfold-themes`. The theme extension on its own is a standard color theme with no code.

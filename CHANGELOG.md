@@ -16,3 +16,8 @@ First release candidate.
 - Sixfold: Full Makeover, an opt-in extension that adds per-theme fonts, shape, depth and motion, with a consent page,
   a byte-exact Remove, update detection with one-click re-apply, and an uninstall hook.
 - `npx sixfold` installer with `--dry-run`, `uninstall` and `rollback`, plus `install.sh` and `install.ps1` wrappers.
+- Landing site (static, for Cloudflare Workers) with a live replica of the workbench.
+
+### Tested
+- VS Code 1.149.0 (macOS, Linux), VSCodium 1.143 and Antigravity IDE 2.8.0 (macOS): all three install routes and the one-click re-apply after an editor update, with a
+  byte-identical Remove. See `docs/COMPATIBILITY.md` for the full matrix and what is not tested yet.

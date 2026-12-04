@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, realpathSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, symlinkSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -49,4 +49,19 @@ test('app folder from a CLI: macOS bundle, Linux symlink, Windows versioned fold
   // A wrapper with no app folder nearby (Snap): null, so the skin is skipped with an explanation.
   mkdirSync(join(root, 'snap/bin'), { recursive: true }); writeFileSync(join(root, 'snap/bin/code'), '');
   assert.equal(appRootFromCli(join(root, 'snap/bin/code')), null);
+});
+
+test('editor CLI: retries only the Antigravity "is NOT registered" crash', { skip: process.platform === 'win32' }, () => {
+  const { runEditor } = createRequire(import.meta.url)('../../packages/installer/src/cli.js');
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'sixfold-cli-')));
+  const fake = (body) => { const f = join(dir, `fake-${Math.random().toString(36).slice(2)}`); writeFileSync(f, `#!/bin/sh\n${body}\n`, { mode: 0o755 }); return f; };
+  // Crashes twice, then succeeds.
+  const flaky = fake(`n=$(cat "${dir}/count" 2>/dev/null || echo 0); echo $((n + 1)) > "${dir}/count"; [ "$n" -ge 2 ] && { echo installed; exit 0; }; echo "depends on antigravityAnalytics which is NOT registered." >&2; exit 1`);
+  assert.match(runEditor({ cli: flaky }, ['--install-extension', 'x.vsix'], {}), /installed/);
+  assert.equal(readFileSync(join(dir, 'count'), 'utf8').trim(), '3');
+  // Any other failure is reported at once.
+  writeFileSync(join(dir, 'count'), '0');
+  const broken = fake(`n=$(cat "${dir}/count"); echo $((n + 1)) > "${dir}/count"; echo "Extension not found" >&2; exit 1`);
+  assert.throws(() => runEditor({ cli: broken }, ['--uninstall-extension', 'x'], {}), /Extension not found/);
+  assert.equal(readFileSync(join(dir, 'count'), 'utf8').trim(), '1');
 });

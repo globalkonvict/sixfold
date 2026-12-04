@@ -65,11 +65,20 @@ export async function launch({ executable, workspace = join(ROOT, 'test/fixture'
   return { page, browser, proc, close, userData, extDir };
 }
 
+/** Antigravity's first-run dialog is modal and swallows Enter; a real user dismissed it long before using Sixfold. */
+export async function dismissFirstRun(page) {
+  const welcome = page.locator('.antigravity-ide-welcome.visible button');
+  if (await welcome.count()) await welcome.first().click({ force: true });
+}
+
 export async function runCommand(page, label) {
+  await dismissFirstRun(page);
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+Shift+P' : 'Control+Shift+P');
   await page.waitForSelector('.quick-input-widget:not([style*="display: none"]) input');
   await page.keyboard.type(label, { delay: 5 });
-  await page.waitForTimeout(400);
+  // Wait until the matching row is the focused one, then Enter: some forks (Antigravity's AI "similar commands")
+  // filter slowly and an early Enter is lost. Not a click: Antigravity's first-run dialog covers the palette.
+  await page.locator('.quick-input-list .monaco-list-row.focused', { hasText: label }).first().waitFor({ timeout: 15000 });
   await page.keyboard.press('Enter');
 }
 
