@@ -1,0 +1,91 @@
+/* Liquid: translucent panes over a still aurora. Depth comes from blur and light.
+   Shape: 12px islands with 8px gaps, glass chips. Depth: background blur, soft drop shadows, a specular top edge.
+   The surface behind code stays opaque; blur and translucency live behind the blur switch ("reduce transparency").
+   The aurora does not move: animating anything behind a blurred surface would repaint the blur every frame. */
+@sixfold-include islands;
+
+& {
+	--lq-glass: rgba(20, 28, 48, 0.55);
+	--lq-bar: rgba(9, 16, 30, 0.35);
+	--lq-edge: rgba(255, 255, 255, 0.09);
+	--lq-spec: rgba(255, 255, 255, 0.16);
+	--lq-frost: rgba(24, 33, 57, 0.72);
+	--sf-island-gap: 8px;
+	--sf-island-radius: 12px;
+	--sf-island-line: var(--lq-edge);
+	--sf-island-shadow: inset 0 1px 0 var(--lq-spec);
+	--sf-float-radius: 14px;
+	--sf-float-border: 1px solid var(--lq-edge);
+	--sf-float-shadow: var(--sf-shadow), inset 0 1px 0 var(--lq-spec);
+	--sf-row-radius: 8px;
+	--sf-row-inset: 6px;
+	--sf-menu-row: 28px;
+	--sf-tab-radius: 8px;
+}
+
+@media (--sf-blur) {
+	/* The aurora sits on the workbench itself; the chrome around the islands is glass over it. */
+	& {
+		background: radial-gradient(120% 90% at 0% 0%, #0B1F2A 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #3A1B3F 0%, transparent 65%), linear-gradient(135deg, #0B1F2A, #1C1B3A 50%, #3A1B3F) !important;
+	}
+	& :is(.part.titlebar, .part.activitybar, .part.statusbar) { background-color: var(--lq-bar) !important; }
+	& :is(.part.sidebar, .part.panel, .part.auxiliarybar) {
+		background-color: var(--lq-glass) !important;
+		--vscode-sideBar-background: transparent;
+		--vscode-sideBarSectionHeader-background: transparent;
+		--vscode-panel-background: transparent;
+	}
+	/* Islands are clipped to their rounded shape, so the gaps show the aurora instead of a painted shell. */
+	&:not(.floating-panels) :is(.part.sidebar, .part.editor, .part.panel, .part.auxiliarybar) {
+		clip-path: inset(calc(var(--sf-island-gap) / 2) round var(--sf-island-radius));
+	}
+	/* Floating sheets are frosted. */
+	& .quick-input-widget { --vscode-quickInput-background: var(--lq-frost); backdrop-filter: blur(var(--sf-blur)) saturate(140%); }
+	& :is(.notification-toast, .monaco-hover.workbench-hover, .editor-widget.suggest-widget, .monaco-dialog-box) {
+		background-color: var(--lq-frost) !important;
+		backdrop-filter: blur(var(--sf-blur)) saturate(140%);
+	}
+	/* While the palette is open, the workbench behind it dims and softens. */
+	&:has(> .quick-input-widget:not([style*="display: none"])) > .monaco-grid-view { filter: blur(2px) brightness(0.72); }
+}
+
+/* Command palette: a frosted sheet with a specular top edge. */
+& .quick-input-widget {
+	& .quick-input-header { padding: 10px 10px 8px !important; }
+	& .quick-input-box .monaco-inputbox { border-radius: 10px !important; border-color: var(--lq-edge) !important; }
+	& .quick-input-list .monaco-list-row.focused { box-shadow: inset 0 1px 0 var(--lq-spec); }
+}
+
+/* Tabs are glass chips. */
+& .tabs-container { padding-inline: 6px; }
+& .tabs-container > .tab {
+	margin: 5px 2px !important;
+	height: calc(100% - 10px) !important;
+	border-radius: var(--sf-tab-radius);
+	border: 1px solid transparent !important;
+	background-color: rgba(255, 255, 255, 0.03) !important;
+	& > .tab-border-top-container, & > .tab-border-bottom-container { display: none !important; }
+	&.active {
+		background-color: rgba(255, 255, 255, 0.09) !important;
+		border-color: var(--lq-edge) !important;
+		box-shadow: inset 0 1px 0 var(--lq-spec);
+	}
+}
+
+/* Activity bar: the active view is a glass chip. */
+& .part.activitybar .action-item {
+	& .action-label { border-radius: 10px; margin: 0 6px; }
+	&.checked .action-label { background-color: rgba(255, 255, 255, 0.09) !important; box-shadow: inset 0 1px 0 var(--lq-spec); }
+	& .active-item-indicator::before { border-left-color: transparent !important; }
+}
+
+& .part.statusbar .statusbar-item .statusbar-item-label { border-radius: 6px; }
+& :is(.monaco-button, .monaco-text-button) { border-radius: 8px !important; box-shadow: inset 0 1px 0 var(--lq-spec); }
+& .monaco-scrollable-element > .scrollbar > .slider { border-radius: 999px; }
+
+@media (--sf-motion) {
+	&.monaco-enable-motion :is(.quick-input-widget, .context-view.monaco-menu-container, .notification-toast-container, .monaco-dialog-box) {
+		animation: sf-lq-open var(--sf-duration) var(--sf-easing) both;
+	}
+	&.monaco-enable-motion > .monaco-grid-view { transition: filter var(--sf-duration) var(--sf-easing); }
+}

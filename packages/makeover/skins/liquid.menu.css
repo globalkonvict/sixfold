@@ -1,0 +1,11 @@
+/* Liquid menus: frosted sheets with a specular top edge. */
+& .monaco-menu-container .monaco-scrollable-element, & .monaco-menu-container.monaco-scrollable-element {
+	border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+@media (--sf-blur) {
+	& .monaco-menu-container .monaco-scrollable-element, & .monaco-menu-container.monaco-scrollable-element {
+		background-color: rgba(24, 33, 57, 0.72) !important;
+		backdrop-filter: blur(var(--sf-blur)) saturate(140%);
+	}
+}
+& .monaco-menu-container .monaco-menu .action-item.focused .action-menu-item { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }

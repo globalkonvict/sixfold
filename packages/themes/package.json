@@ -42,6 +42,31 @@
         "label": "Sixfold Soft Serve",
         "uiTheme": "vs",
         "path": "./themes/soft-serve.json"
+      },
+      {
+        "label": "Sixfold Blockprint",
+        "uiTheme": "vs",
+        "path": "./themes/blockprint.json"
+      },
+      {
+        "label": "Sixfold Hardwire",
+        "uiTheme": "vs-dark",
+        "path": "./themes/hardwire.json"
+      },
+      {
+        "label": "Sixfold Noble Gas",
+        "uiTheme": "vs-dark",
+        "path": "./themes/noble-gas.json"
+      },
+      {
+        "label": "Sixfold Afterglow",
+        "uiTheme": "vs-dark",
+        "path": "./themes/afterglow.json"
+      },
+      {
+        "label": "Sixfold Liquid",
+        "uiTheme": "vs-dark",
+        "path": "./themes/liquid.json"
       }
     ]
   }

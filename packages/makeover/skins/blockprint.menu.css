@@ -1,0 +1,13 @@
+/* Blockprint menus: bordered sheets whose hovered row inverts to ink. */
+& .monaco-menu-container .monaco-menu {
+	& .action-item.focused .action-menu-item {
+		background-color: var(--vscode-foreground) !important;
+		color: var(--vscode-editor-background) !important;
+	}
+	& .action-label:not(.separator) { font-weight: 700; }
+	& .action-label.separator { border-bottom: 2px solid var(--vscode-foreground) !important; }
+}
+& .monaco-menu-container .monaco-scrollable-element, & .monaco-menu-container.monaco-scrollable-element {
+	border: 2px solid var(--vscode-foreground) !important;
+	outline: none !important;
+}

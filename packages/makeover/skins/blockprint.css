@@ -1,0 +1,92 @@
+/* Blockprint: a screen-printed poster. Thick ink outlines, hard offset shadows, flat blocks of color, no gradients.
+   Shape: 0–4px radius, 2px ink borders on everything. Depth: 4px hard offset shadows, no blur. Motion: instant or 100ms linear. */
+@sixfold-include islands;
+
+& {
+	/* Solid surfaces: VS Code 1.14x frosted glass (modern UI) becomes opaque for this theme. */
+	--modern-ui-glass-opacity: 100% !important;
+	--bp-ink: var(--vscode-foreground);
+	--bp-yellow: var(--vscode-list-activeSelectionBackground);
+	--sf-island-gap: 10px;
+	--sf-island-radius: 0px;
+	--sf-island-line: var(--bp-ink);
+	--sf-island-line-width: 2px;
+	--sf-island-shadow: 4px 4px 0 var(--bp-ink);
+	--sf-float-radius: 0px;
+	--sf-float-border: 2px solid var(--bp-ink);
+	--sf-float-shadow: 4px 4px 0 var(--bp-ink);
+	--sf-row-radius: 0px;
+	--sf-row-inset: 8px;
+	--sf-menu-row: 28px;
+	--sf-tab-radius: 4px;
+}
+
+/* Command palette: a bordered box; the selected row is a solid yellow block with an ink edge. */
+& .quick-input-widget {
+	& .quick-input-header { padding: 10px 10px 8px !important; }
+	& .quick-input-box .monaco-inputbox {
+		border: 2px solid var(--bp-ink) !important;
+		border-radius: 0 !important;
+		box-shadow: 2px 2px 0 var(--bp-ink);
+	}
+	& .quick-input-list .monaco-list-row.focused { box-shadow: inset 0 0 0 2px var(--bp-ink); }
+	& .quick-input-list .monaco-list-row .monaco-highlighted-label .highlight { text-decoration: underline 2px; text-underline-offset: 2px; }
+	& .quick-input-list .quick-input-list-separator-border { border-top: 2px solid var(--bp-ink) !important; }
+}
+
+/* Folder tabs: thick ink border on three sides, the active tab sits on the paper. */
+& .tabs-container { padding-inline: 6px; gap: 4px; }
+& .tabs-container > .tab {
+	margin-top: 6px !important;
+	height: calc(100% - 6px) !important;
+	border: 2px solid var(--bp-ink) !important;
+	border-bottom: 0 !important;
+	border-radius: var(--sf-tab-radius) var(--sf-tab-radius) 0 0;
+	& > .tab-border-top-container, & > .tab-border-bottom-container { display: none !important; }
+	&.active { background: var(--vscode-tab-activeBackground) !important; }
+	&.active .tab-label { font-weight: 700; }
+}
+& .tabs-and-actions-container.tabs-border-bottom::after { height: 2px !important; background-color: var(--bp-ink) !important; }
+
+/* Activity bar: the active view is a yellow block with ink icon. */
+& .part.activitybar > .content :is(.composite-bar, .monaco-action-bar) .action-item {
+	&.checked .action-label {
+		background-color: var(--bp-yellow) !important;
+		color: var(--bp-ink) !important;
+		box-shadow: inset 0 0 0 2px var(--bp-ink);
+	}
+	& .active-item-indicator::before { border-left-color: transparent !important; }
+}
+& .activity-bar-badge .badge-content, & .monaco-count-badge { border: 2px solid var(--bp-ink); border-radius: 2px !important; font-weight: 700; }
+
+/* Status bar: a solid ink bar; highlighted items are yellow badges. */
+& .part.statusbar {
+	& .statusbar-item-label { font-weight: 700; }
+	& .statusbar-item:is(.has-background-color, .remote-kind) .statusbar-item-label,
+	& .statusbar-item.remote-kind > a {
+		background-color: var(--bp-yellow) !important;
+		color: var(--bp-ink) !important;
+	}
+}
+
+/* Buttons press down physically: they shift 2px and the shadow shrinks. */
+& :is(.monaco-button, .monaco-text-button) {
+	border: 2px solid var(--bp-ink) !important;
+	border-radius: 2px !important;
+	box-shadow: 2px 2px 0 var(--bp-ink);
+	font-weight: 700;
+	&:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--bp-ink); }
+}
+& :is(.monaco-inputbox, .monaco-select-box) { border: 2px solid var(--bp-ink) !important; border-radius: 0 !important; }
+& .monaco-custom-toggle.monaco-checkbox { border: 2px solid var(--bp-ink) !important; border-radius: 0 !important; }
+& .monaco-scrollable-element > .scrollbar > .slider { border-radius: 0; }
+& .notification-toast { font-weight: 600; }
+
+/* Section headers read like poster captions. */
+& .pane-header { border-top: 2px solid var(--bp-ink) !important; }
+& .pane-header .title { font-weight: 700; }
+
+@media (--sf-motion) {
+	&.monaco-enable-motion :is(.monaco-button, .monaco-text-button) { transition: transform var(--sf-duration) linear, box-shadow var(--sf-duration) linear; }
+	&.monaco-enable-motion :is(.quick-input-widget, .context-view.monaco-menu-container, .notification-toast-container) { animation: none; }
+}

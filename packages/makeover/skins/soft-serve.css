@@ -1,6 +1,8 @@
 /* Soft Serve: calm, tactile, low fatigue. Warm paper, pastel fills, pillowy islands with gaps, no hard borders.
    Shape: 16px islands, pill tabs and rows, floating status pills. Depth: soft two-layer shadows. Motion: 180ms ease-out. */
 
+@sixfold-include islands;
+
 & {
 	--sf-island-gap: 8px;
 	--sf-island-radius: 16px;

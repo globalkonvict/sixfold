@@ -1,0 +1,102 @@
+/* Afterglow: a 1980s sunset over a grid. Warm-to-cool gradients, glow treated as a light source.
+   Shape: 8px radius, glows in place of shadows, a pink-to-cyan hairline under the active tab and around floating widgets.
+   Motion: slow 200–300ms eases; glow intensifies on focus only. */
+
+& {
+	--ag-pink: var(--vscode-focusBorder);
+	--ag-cyan: var(--vscode-terminal-ansiCyan);
+	--ag-sunset: var(--vscode-terminal-ansiYellow);
+	--ag-edge: linear-gradient(120deg, var(--ag-pink), var(--ag-cyan));
+	--sf-float-radius: 10px;
+	--sf-float-border: 1px solid transparent;
+	--sf-float-shadow: 0 14px 40px rgba(6, 2, 14, 0.6);
+	--sf-row-radius: 6px;
+	--sf-row-inset: 8px;
+	--sf-menu-row: 28px;
+	--sf-tab-radius: 6px;
+}
+@media (--sf-glow) {
+	& {
+		--sf-float-shadow: 0 0 2px color-mix(in srgb, var(--ag-cyan) 45%, transparent), 0 0 36px color-mix(in srgb, var(--ag-pink) 22%, transparent), 0 14px 40px rgba(6, 2, 14, 0.5);
+		/* Token colors that glow in the editor (keywords, functions); read by sixfold.js. */
+		--sf-glow-tokens: #FF6FB5 #36E4F2;
+	}
+}
+
+/* Floating widgets: dark glass with a gradient border. The widget's own background stays underneath. */
+& :is(.quick-input-widget, .notification-toast, .monaco-hover.workbench-hover, .editor-widget.suggest-widget, .monaco-dialog-box) {
+	border: 1px solid transparent !important;
+	background-image: linear-gradient(var(--ag-surface, var(--vscode-editorWidget-background)), var(--ag-surface, var(--vscode-editorWidget-background))), var(--ag-edge) !important;
+	background-origin: border-box !important;
+	background-clip: padding-box, border-box !important;
+}
+& .quick-input-widget { --ag-surface: var(--vscode-quickInput-background); }
+@media (--sf-blur) {
+	& .quick-input-widget {
+		--ag-surface: color-mix(in srgb, var(--vscode-quickInput-background) 86%, transparent);
+		backdrop-filter: blur(14px) saturate(130%);
+	}
+}
+& .quick-input-widget {
+	& .quick-input-header { padding: 10px 10px 8px !important; }
+	& .quick-input-box .monaco-inputbox { border-radius: 8px !important; }
+	& .quick-input-list .monaco-list-row.focused { box-shadow: inset 2px 0 0 var(--ag-pink); }
+}
+
+/* Active tab: a pink-to-cyan hairline along its lower edge. */
+& .tabs-container > .tab {
+	border-radius: var(--sf-tab-radius) var(--sf-tab-radius) 0 0;
+	&.active {
+		background-image: var(--ag-edge) !important;
+		background-size: 100% 2px !important;
+		background-position: bottom !important;
+		background-repeat: no-repeat !important;
+	}
+	& > .tab-border-bottom-container { display: none !important; }
+}
+
+/* Status bar: a horizon line along its top edge. */
+& .part.statusbar {
+	position: relative;
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, var(--ag-sunset) 18%, var(--ag-pink) 50%, var(--ag-cyan) 82%, transparent);
+		pointer-events: none;
+		z-index: 1;
+	}
+}
+@media (--sf-glow) {
+	& .part.statusbar::before { box-shadow: 0 0 8px color-mix(in srgb, var(--ag-pink) 60%, transparent); }
+}
+
+/* The empty editor: a faint perspective grid running to the horizon. */
+& .part.editor .editor-group-container.empty {
+	background-image: url("data:image/svg+xml,<svg xmlns="http:%2F%2Fwww.w3.org%2F2000%2Fsvg" viewBox="0 0 1200 400" preserveAspectRatio="none"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%23fff" stop-opacity="0"/><stop offset="1" stop-color="%23fff"/></linearGradient><mask id="m"><rect width="1200" height="400" fill="url(%23f)"/></mask></defs><g mask="url(%23m)" stroke="%23FF4FA3" stroke-opacity="0.22" stroke-width="1.2" fill="none"><path d="M0 0.5H1200"/><path d="M0 104.5H1200"/><path d="M0 181.5H1200"/><path d="M0 238.4H1200"/><path d="M0 280.6H1200"/><path d="M0 311.7H1200"/><path d="M0 334.8H1200"/><path d="M0 351.9H1200"/><path d="M0 364.5H1200"/><path d="M0 373.9H1200"/><path d="M0 380.8H1200"/><path d="M0 385.9H1200"/><path d="M0 389.7H1200"/><path d="M0 392.5H1200"/><path d="M288.0 0L-1200.0 400"/><path d="M314.0 0L-1050.0 400"/><path d="M340.0 0L-900.0 400"/><path d="M366.0 0L-750.0 400"/><path d="M392.0 0L-600.0 400"/><path d="M418.0 0L-450.0 400"/><path d="M444.0 0L-300.0 400"/><path d="M470.0 0L-150.0 400"/><path d="M496.0 0L0.0 400"/><path d="M522.0 0L150.0 400"/><path d="M548.0 0L300.0 400"/><path d="M574.0 0L450.0 400"/><path d="M600.0 0L600.0 400"/><path d="M626.0 0L750.0 400"/><path d="M652.0 0L900.0 400"/><path d="M678.0 0L1050.0 400"/><path d="M704.0 0L1200.0 400"/><path d="M730.0 0L1350.0 400"/><path d="M756.0 0L1500.0 400"/><path d="M782.0 0L1650.0 400"/><path d="M808.0 0L1800.0 400"/><path d="M834.0 0L1950.0 400"/><path d="M860.0 0L2100.0 400"/><path d="M886.0 0L2250.0 400"/><path d="M912.0 0L2400.0 400"/></g></svg>") !important;
+	background-repeat: no-repeat !important;
+	background-position: bottom center !important;
+	background-size: 100% 42% !important;
+}
+
+/* Focus: glow comes up on focus only. */
+& :is(.monaco-inputbox, .monaco-button, .monaco-text-button) { border-radius: var(--sf-radius-sm) !important; }
+@media (--sf-glow) {
+	& :is(.monaco-inputbox.synthetic-focus, .monaco-button:focus-visible, .monaco-text-button:focus-visible) {
+		box-shadow: 0 0 0 1px var(--ag-pink), 0 0 16px color-mix(in srgb, var(--ag-pink) 45%, transparent) !important;
+	}
+}
+& .part.activitybar .action-item.checked .action-label { color: var(--vscode-activityBar-foreground) !important; }
+@media (--sf-glow) {
+	& .part.activitybar .action-item.checked .action-label { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ag-pink) 70%, transparent)); }
+}
+
+@media (--sf-motion) {
+	&.monaco-enable-motion :is(.quick-input-widget, .context-view.monaco-menu-container, .notification-toast-container, .monaco-dialog-box) {
+		animation: sf-ag-rise var(--sf-duration) var(--sf-easing) both;
+	}
+	&.monaco-enable-motion :is(.monaco-inputbox, .monaco-button, .monaco-text-button) {
+		transition: box-shadow var(--sf-duration) var(--sf-easing);
+	}
+}

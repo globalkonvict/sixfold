@@ -19,3 +19,110 @@
 	--sf-duration: 180ms;
 	--sf-easing: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
+
+.monaco-workbench.globalkonvict-sixfold-themes-themes-blockprint-json {
+	--sf-font-ui: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Noto Sans', sans-serif;
+	--sf-font-code: 'Space Mono', 'SF Mono', Menlo, Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+	--sf-ui-size: 13px;
+	--sf-ui-weight: 700;
+	--sf-label-case: uppercase;
+	--sf-label-tracking: 0.06em;
+	--sf-radius: 0px;
+	--sf-radius-sm: 2px;
+	--sf-radius-pill: 4px;
+	--sf-gap: 8px;
+	--sf-border: 2px;
+	--sf-row: 26px;
+	--sf-shadow: 4px 4px 0 #111111;
+	--sf-shadow-sm: 2px 2px 0 #111111;
+	--sf-glow: none;
+	--sf-blur: 0px;
+	--sf-duration: 100ms;
+	--sf-easing: linear;
+}
+
+.monaco-workbench.globalkonvict-sixfold-themes-themes-hardwire-json {
+	--sf-font-ui: 'Chakra Petch', system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Noto Sans', sans-serif;
+	--sf-font-code: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+	--sf-ui-size: 13px;
+	--sf-ui-weight: 500;
+	--sf-label-case: uppercase;
+	--sf-label-tracking: 0.12em;
+	--sf-radius: 0px;
+	--sf-radius-sm: 0px;
+	--sf-radius-pill: 0px;
+	--sf-gap: 0px;
+	--sf-border: 1px;
+	--sf-row: 24px;
+	--sf-shadow: none;
+	--sf-shadow-sm: none;
+	--sf-glow: none;
+	--sf-blur: 0px;
+	--sf-duration: 80ms;
+	--sf-easing: steps(2, end);
+	--sf-chamfer: 10px;
+	--sf-chamfer-sm: 6px;
+}
+
+.monaco-workbench.globalkonvict-sixfold-themes-themes-noble-gas-json {
+	--sf-font-ui: Sora, system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Noto Sans', sans-serif;
+	--sf-font-code: 'Commit Mono', 'SF Mono', Menlo, Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+	--sf-ui-size: 13px;
+	--sf-ui-weight: 300;
+	--sf-label-case: none;
+	--sf-label-tracking: 0.02em;
+	--sf-radius: 6px;
+	--sf-radius-sm: 4px;
+	--sf-radius-pill: 999px;
+	--sf-gap: 6px;
+	--sf-border: 1px;
+	--sf-row: 24px;
+	--sf-shadow: none;
+	--sf-shadow-sm: none;
+	--sf-glow: none;
+	--sf-blur: 0px;
+	--sf-duration: 160ms;
+	--sf-easing: ease-out;
+}
+
+.monaco-workbench.globalkonvict-sixfold-themes-themes-afterglow-json {
+	--sf-font-ui: Outfit, system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Noto Sans', sans-serif;
+	--sf-font-code: 'Victor Mono', 'SF Mono', Menlo, Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+	--sf-ui-size: 13px;
+	--sf-ui-weight: 400;
+	--sf-label-case: none;
+	--sf-label-tracking: 0.03em;
+	--sf-radius: 8px;
+	--sf-radius-sm: 6px;
+	--sf-radius-pill: 999px;
+	--sf-gap: 0px;
+	--sf-border: 1px;
+	--sf-row: 26px;
+	--sf-shadow: 0 0 2px rgba(54, 228, 242, 0.35), 0 0 32px rgba(255, 79, 163, 0.16);
+	--sf-shadow-sm: 0 0 12px rgba(255, 79, 163, 0.16);
+	--sf-glow: 0 0 18px rgba(255, 79, 163, 0.35);
+	--sf-blur: 0px;
+	--sf-duration: 260ms;
+	--sf-easing: cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.monaco-workbench.globalkonvict-sixfold-themes-themes-liquid-json {
+	--sf-font-ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Noto Sans', sans-serif;
+	--sf-font-code: 'Geist Mono', 'SF Mono', Menlo, Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+	--sf-ui-size: 13px;
+	--sf-ui-weight: 450;
+	--sf-label-case: none;
+	--sf-label-tracking: 0.01em;
+	--sf-radius: 12px;
+	--sf-radius-sm: 8px;
+	--sf-radius-pill: 999px;
+	--sf-gap: 8px;
+	--sf-border: 1px;
+	--sf-row: 26px;
+	--sf-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+	--sf-shadow-sm: 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+	--sf-glow: none;
+	--sf-blur: 22px;
+	--sf-duration: 220ms;
+	--sf-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

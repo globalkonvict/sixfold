@@ -43,9 +43,16 @@ const CVD_MIN = 0.07;
 const flatten = (t, roles) => roles.reduce((acc, r) => over(t.ui[r], acc), t.ui[roles[0]].length > 7 ? over(t.ui[roles[0]], t.ui.bg) : t.ui[roles[0]]);
 
 const report = [];
-for (const id of allThemeIds()) {
+// Every variant (Noble Gas accents) is checked as a theme of its own.
+const targets = allThemeIds().flatMap((id) => {
+  let file;
+  try { file = JSON.parse(readFileSync(join(ROOT, 'tokens', `${id}.json`), 'utf8')); } catch { return [[id]]; }
+  return file.variants ? Object.keys(file.variants.options).map((v) => [id, v]) : [[id]];
+});
+for (const [themeId, variant] of targets) {
+  const id = variant ? `${themeId}/${variant}` : themeId;
   let t;
-  try { t = loadTheme(id); } catch (e) { fail(`schema: ${e.message}`); continue; }
+  try { t = loadTheme(themeId, variant); } catch (e) { fail(`schema: ${e.message}`); continue; }
   const json = themeJson(t);
   for (const [k, v] of Object.entries(json.colors)) { try { parse(v); } catch { fail(`${id}: ${k} has invalid color ${v}`); } }
   let worst = Infinity;

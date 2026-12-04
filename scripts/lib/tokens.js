@@ -68,6 +68,9 @@ const DERIVED_SYNTAX = {
 export function resolveRef(value, palette, where) {
   if (typeof value !== 'string') throw new Error(`${where}: expected a color string`);
   if (value === 'transparent') return '#00000000';
+  // mix(a, b, 30%): a moved 30% of the way to b. Lets roles be tints of a palette color that a variant can swap.
+  const m = /^mix\((.+?),(.+?),\s*(\d+(?:\.\d+)?)%\s*\)$/.exec(value.trim());
+  if (m) return mix(resolveRef(m[1].trim(), palette, where), resolveRef(m[2].trim(), palette, where), Number(m[3]) / 100).toUpperCase();
   const [name, alpha] = value.split('/').map((s) => s.trim());
   const base = name.startsWith('#') ? name : palette[name];
   if (!base) throw new Error(`${where}: unknown palette color "${name}"`);
@@ -89,10 +92,18 @@ function deriveAll(explicit, derived, label) {
 }
 
 /** Validate and fully resolve one token file. Throws with a precise path on any problem. */
-export function loadTheme(id) {
+export function loadTheme(id, variant) {
   const file = join(ROOT, 'tokens', `${id}.json`);
   const t = JSON.parse(readFileSync(file, 'utf8'));
-  const where = `tokens/${id}.json`;
+  const where = `tokens/${id}.json${variant ? ` (${variant})` : ''}`;
+  if (t.variants) {
+    const v = t.variants;
+    if (!v.setting || !v.default || !v.options?.[v.default]) throw new Error(`${where}: variants needs setting, default and options.<default>`);
+    const pick = variant || v.default;
+    if (!v.options[pick]) throw new Error(`${where}: unknown variant "${pick}"`);
+    t.color.palette = { ...t.color.palette, ...v.options[pick].palette };
+    t.variant = pick;
+  } else if (variant) throw new Error(`${where}: this theme has no variants`);
   const need = (cond, msg) => { if (!cond) throw new Error(`${where}: ${msg}`); };
   need(t.id === id, `id must be "${id}"`);
   need(typeof t.name === 'string' && t.name.length > 0, 'name is required');

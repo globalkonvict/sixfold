@@ -1,0 +1,23 @@
+/* Islands, included by a theme with an "@sixfold-include islands" line: each main part becomes a rounded island with the
+   shell color painted around it. Purely visual: an overlay with pointer-events: none, so no JS-computed size changes
+   and every control stays where it is. Every island is inset by half the gap, so neighbours sit one gap apart.
+   Skipped where the editor draws its own floating panels (VS Code 1.14x "modern UI"). */
+&:not(.floating-panels) {
+	& :is(.part.sidebar, .part.editor, .part.panel, .part.auxiliarybar) {
+		position: relative;
+		border-color: transparent !important;
+		&::after {
+			content: '';
+			position: absolute;
+			inset: calc(var(--sf-island-gap) / 2);
+			border-radius: var(--sf-island-radius);
+			box-shadow: inset 0 0 0 var(--sf-island-line-width) var(--sf-island-line), var(--sf-island-shadow), 0 0 0 64px var(--sf-shell);
+			pointer-events: none;
+			z-index: 30;
+		}
+	}
+	&.border :is(.part.sidebar, .part.auxiliarybar, .part.panel) { border: 0 !important; }
+	& .part.titlebar { border-bottom-color: transparent !important; }
+	& .part.statusbar { border-top-color: transparent !important; }
+	& .part.activitybar { border-color: transparent !important; }
+}

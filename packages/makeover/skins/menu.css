@@ -1,0 +1,26 @@
+/* Menus: title bar menus, context menus, and (through the Shadow DOM loader) the editor's right-click menu.
+   Assembled into both the page and the shadow root; `&` is the theme scope (or :host-context of it).
+   Menus are not virtualized, so rows can grow. The selected row's fill is the focus indicator, as in the editor's own menus. */
+& .monaco-menu-container .monaco-scrollable-element, & .monaco-menu-container.monaco-scrollable-element {
+	border-radius: var(--sf-float-radius) !important;
+	box-shadow: var(--sf-float-shadow) !important;
+}
+& .monaco-menu-container .monaco-menu {
+	& .action-label { font-family: var(--sf-font-ui) !important; }
+	& .actions-container { padding: 6px 0; }
+	& .action-item .action-menu-item {
+		height: var(--sf-menu-row) !important;
+		margin: 0 6px !important;
+		border-radius: var(--sf-row-radius) !important;
+		outline: none !important;
+	}
+	& .action-item.focused .action-menu-item {
+		background-color: var(--vscode-menu-selectionBackground) !important;
+		color: var(--vscode-menu-selectionForeground) !important;
+		& :is(.action-label, .keybinding, .codicon) { color: inherit !important; }
+	}
+	& .action-menu-item :is(.action-label, .keybinding) { line-height: var(--sf-menu-row) !important; }
+	& .action-item .action-menu-item .keybinding { font-family: var(--sf-font-code); font-size: 11px; opacity: 1; }
+	& .action-label.separator { margin: 5px 12px !important; }
+}
+

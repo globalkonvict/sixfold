@@ -16,7 +16,7 @@ if (appName) {
     if (state.settingsPath) {
       try { settingsFile.restore(state.settingsPath, state); } catch (e) { console.error(`sixfold: could not restore settings: ${e.message}`); }
     }
-    store.write(appName, { ...state, layer2: false, layer3: false, snapshot: {}, written: {}, decided: undefined, uninstalledAt: new Date().toISOString() });
+    store.write(appName, { ...state, layer2: false, layer3: false, snapshot: {}, written: {}, variantSnapshot: {}, decided: undefined, uninstalledAt: new Date().toISOString() });
   }
   store.clearPending(appName);
 }

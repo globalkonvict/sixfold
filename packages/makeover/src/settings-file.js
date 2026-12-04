@@ -37,6 +37,14 @@ function restore(settingsPath, state) {
     if (!sameValue(current[key], state.written?.[key])) continue;
     changes[key] = snap.has ? snap.value : undefined;
   }
+  // Theme-scoped variant entries (e.g. "[Sixfold Noble Gas]" inside workbench.colorCustomizations).
+  for (const [id, snap] of Object.entries(state.variantSnapshot || {})) {
+    const key = id.slice(0, id.indexOf('['));
+    const scope = id.slice(key.length);
+    const obj = { ...(changes[key] ?? current[key] ?? {}) };
+    if (snap.has) obj[scope] = snap.value; else delete obj[scope];
+    changes[key] = Object.keys(obj).length ? obj : undefined;
+  }
   if (Object.keys(changes).length) writeSettings(settingsPath, changes, { backup: false });
   return changes;
 }

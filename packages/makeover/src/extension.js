@@ -8,7 +8,8 @@ const store = require('./state.js');
 const { planHtml } = require('./plan.js');
 
 const ROOT = path.join(__dirname, '..');
-const PRESETS_FILE = require('../presets.json');
+// Read at run time, not bundled: presets.json and skins/ ship side by side and must always match.
+const PRESETS_FILE = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'presets.json'), 'utf8'));
 const PRESETS = PRESETS_FILE.themes;
 const isOurs = (theme) => Boolean(theme && PRESETS[theme]);
 const DEFAULT_THEME = 'Sixfold Soft Serve';
@@ -67,6 +68,51 @@ async function restorePreset(state, { includeTheme = false } = {}) {
     if (store.sameValue(now, state.written[key])) await cfg().update(key, snap.has ? snap.value : undefined, vscode.ConfigurationTarget.Global);
     delete state.snapshot[key];
     delete state.written[key];
+  }
+  save(state);
+}
+
+// ---------------------------------------------------------------- Variants (Noble Gas accent)
+
+const VARIANT_KEYS = ['workbench.colorCustomizations', 'editor.tokenColorCustomizations', 'editor.semanticTokenColorCustomizations'];
+
+/** Write (or take back) the theme-scoped customizations for each theme's chosen variant. Only the `[Theme]` entry of each
+    object is touched; the user's own value for that entry is snapshotted first and put back when the default returns. */
+async function applyVariants(state) {
+  state.variantSnapshot ||= {};
+  for (const [themeName, p] of Object.entries(PRESETS)) {
+    if (!p.variants) continue;
+    const scope = `[${themeName}]`;
+    const choice = cfg().get(p.variants.setting) || p.variants.default;
+    const wanted = p.variants.options[choice] || {};
+    for (const key of VARIANT_KEYS) {
+      const id = `${key}${scope}`;
+      const current = { ...(cfg().inspect(key)?.globalValue || {}) };
+      const value = wanted[key]?.[scope];
+      if (value === undefined) {
+        if (!(id in state.variantSnapshot)) continue;
+        const snap = state.variantSnapshot[id];
+        if (snap.has) current[scope] = snap.value; else delete current[scope];
+        delete state.variantSnapshot[id];
+      } else {
+        if (!(id in state.variantSnapshot)) state.variantSnapshot[id] = { has: scope in current, value: current[scope] };
+        current[scope] = value;
+      }
+      save(state);
+      await cfg().update(key, Object.keys(current).length ? current : undefined, vscode.ConfigurationTarget.Global);
+    }
+  }
+  save(state);
+}
+
+async function restoreVariants(state) {
+  for (const [id, snap] of Object.entries(state.variantSnapshot || {})) {
+    const key = VARIANT_KEYS.find((k) => id.startsWith(k));
+    const scope = id.slice(key.length);
+    const current = { ...(cfg().inspect(key)?.globalValue || {}) };
+    if (snap.has) current[scope] = snap.value; else delete current[scope];
+    await cfg().update(key, Object.keys(current).length ? current : undefined, vscode.ConfigurationTarget.Global);
+    delete state.variantSnapshot[id];
   }
   save(state);
 }
@@ -138,6 +184,7 @@ async function removeAll(state, { reload = true } = {}) {
   const hadSkin = state.layer3 || patched;
   const ok = hadSkin ? await removeSkin(state) : true;
   await restorePreset(state, { includeTheme: true });
+  await restoreVariants(state);
   Object.assign(state, { layer2: false, layer3: false });
   save(state);
   if (ok && hadSkin && reload) promptReload('Sixfold removed the makeover and restored your settings. Reload the window to finish.');
@@ -206,9 +253,12 @@ async function activate(context) {
 
   // Follow theme switches: preset on for our themes, user's own values back for any other theme.
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((e) => {
-    if (!e.affectsConfiguration('workbench.colorTheme') && !e.affectsConfiguration('sixfold.effects')) return;
+    const variantChanged = Object.values(PRESETS).some((p) => p.variants && e.affectsConfiguration(p.variants.setting));
+    if (!e.affectsConfiguration('workbench.colorTheme') && !e.affectsConfiguration('sixfold.effects') && !variantChanged) return;
     serial(async () => {
       const s = load();
+      // Picking an accent is an explicit request, so it applies with or without the full makeover.
+      if (variantChanged) await applyVariants(s);
       if (e.affectsConfiguration('workbench.colorTheme') && s.layer2) {
         if (isOurs(currentTheme())) await applyPreset(currentTheme(), s);
         else await restorePreset(s);

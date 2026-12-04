@@ -12,6 +12,7 @@
 	--sf-island-radius: 0px;
 	--sf-island-line: transparent;
 	--sf-island-shadow: 0 0 transparent;
+	--sf-island-line-width: 1px;
 	--sf-float-radius: var(--sf-radius);
 	--sf-float-border: 1px solid var(--vscode-widget-border, transparent);
 	--sf-float-shadow: var(--sf-shadow);
@@ -36,31 +37,12 @@
 	letter-spacing: var(--sf-label-tracking);
 }
 
-/* --- Islands: a rounded window with the shell color painted around it. Purely visual: an overlay with
-       pointer-events: none, so no JS-computed size changes and every control stays where it is. Skipped where
-       the editor draws its own floating panels (VS Code 1.14x "modern UI"). ------------------------------- */
-&:not(.floating-panels) :is(.part.sidebar, .part.editor, .part.panel, .part.auxiliarybar) {
-	position: relative;
-	border-color: transparent !important;
-	&::after {
-		content: '';
-		position: absolute;
-		inset: var(--sf-island-gap);
-		border-radius: var(--sf-island-radius);
-		box-shadow: inset 0 0 0 1px var(--sf-island-line), var(--sf-island-shadow), 0 0 0 64px var(--sf-shell);
-		pointer-events: none;
-		z-index: 30;
-	}
+/* --- Corner radius of the editor's own modern UI (VS Code 1.14x floating panels and menus) follows the theme. */
+& {
+	--vscode-cornerRadius-large: var(--sf-radius) !important;
+	--vscode-cornerRadius-medium: var(--sf-radius-sm) !important;
+	--vscode-cornerRadius-small: min(4px, var(--sf-radius-sm)) !important;
 }
-/* Keep the gap between neighbours single, not double: the activity bar side has no island. */
-&:not(.floating-panels) .part.sidebar.left::after { left: calc(var(--sf-island-gap) / 2); }
-&:not(.floating-panels) .part.editor::after { left: calc(var(--sf-island-gap) / 2); right: calc(var(--sf-island-gap) / 2); }
-&:not(.floating-panels) .part.panel.bottom::after { top: calc(var(--sf-island-gap) / 2); }
-&:not(.floating-panels) .part.auxiliarybar.right::after { right: var(--sf-island-gap); left: calc(var(--sf-island-gap) / 2); }
-&:not(.floating-panels):is(.border) :is(.part.sidebar, .part.auxiliarybar, .part.panel) { border: 0 !important; }
-&:not(.floating-panels) .part.titlebar { border-bottom-color: transparent !important; }
-&:not(.floating-panels) .part.statusbar { border-top-color: transparent !important; --status-border-top-color: transparent !important; }
-&:not(.floating-panels) .part.activitybar { border-color: transparent !important; }
 
 /* --- Floating surfaces: palette, menus, suggest, hover, notifications, dialogs, find, debug toolbar. ------- */
 & :is(.quick-input-widget, .context-view.monaco-menu-container > .monaco-scrollable-element, .monaco-menu-container .monaco-scrollable-element,
@@ -89,26 +71,6 @@
 	}
 	& .quick-input-list .monaco-list-row .monaco-keybinding-key { border-radius: 4px; font-family: var(--sf-font-code); font-size: 11px; }
 	& .quick-input-progress.monaco-progress-container { border-radius: 2px; }
-}
-
-/* Menus (title bar menus and context menus outside the editor). Not virtualized, so rows can grow. */
-& .monaco-menu-container .monaco-menu {
-	& .actions-container { padding: 6px 0; }
-	& .action-item .action-menu-item {
-		height: var(--sf-menu-row) !important;
-		margin: 0 6px !important;
-		border-radius: var(--sf-row-radius) !important;
-		outline: none !important;
-	}
-	/* The selected row's fill is the menu's focus indicator, as in the editor's own menus. */
-	& .action-item.focused .action-menu-item {
-		background-color: var(--vscode-menu-selectionBackground) !important;
-		color: var(--vscode-menu-selectionForeground) !important;
-		& :is(.action-label, .keybinding, .codicon) { color: inherit !important; }
-	}
-	& .action-menu-item :is(.action-label, .keybinding) { line-height: var(--sf-menu-row) !important; }
-	& .action-item .action-menu-item .keybinding { font-family: var(--sf-font-code); font-size: 11px; opacity: 1; }
-	& .action-label.separator { margin: 5px 12px !important; }
 }
 
 /* Tabs: shape only. The tab strip height belongs to the layout and is never changed. */

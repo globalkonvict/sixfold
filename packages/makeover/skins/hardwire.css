@@ -1,0 +1,99 @@
+/* Hardwire: a corporate-dystopia HUD. Hazard yellow is the only loud voice.
+   Shape: zero radius, chamfered corners on the palette, buttons and badges, 1px hairlines, no shadows.
+   Motion: 80ms hard cuts; one brief glitch when the palette opens. */
+
+& {
+	/* Solid surfaces: VS Code 1.14x frosted glass (modern UI) becomes opaque for this theme. */
+	--modern-ui-glass-opacity: 100% !important;
+	--hw-hazard: var(--vscode-button-background);
+	--hw-line: var(--vscode-widget-border);
+	--hw-c: var(--sf-chamfer, 10px);
+	--hw-cs: var(--sf-chamfer-sm, 6px);
+	--sf-float-radius: 0px;
+	--sf-float-border: 1px solid var(--hw-line);
+	--sf-float-shadow: none;
+	--sf-row-radius: 0px;
+	--sf-row-inset: 0px;
+	--sf-menu-row: 26px;
+	--sf-tab-radius: 0px;
+}
+
+/* A chamfer cuts the top-left and bottom-right corners. Focus outlines are drawn inside so the cut never hides them. */
+& :is(.monaco-button, .monaco-text-button) {
+	border-radius: 0 !important;
+	clip-path: polygon(var(--hw-cs) 0, 100% 0, 100% calc(100% - var(--hw-cs)), calc(100% - var(--hw-cs)) 100%, 0 100%, 0 var(--hw-cs));
+	outline-offset: -2px !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-weight: 600;
+}
+& :is(.monaco-count-badge, .activity-bar-badge .badge-content) {
+	border-radius: 0 !important;
+	clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+	font-family: var(--sf-font-code);
+	font-weight: 700;
+}
+
+/* Command palette: a HUD panel with hazard corner brackets; the selected row is a solid yellow block with black text. */
+& .quick-input-widget {
+	clip-path: polygon(var(--hw-c) 0, 100% 0, 100% calc(100% - var(--hw-c)), calc(100% - var(--hw-c)) 100%, 0 100%, 0 var(--hw-c));
+	padding-bottom: 8px;
+	/* ::after, never ::before: VS Code 1.14x frosted glass paints floating widgets with their ::before. */
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		z-index: 5;
+		/* Diagonal edges along the two cuts, then L-brackets on the two square corners. */
+		background:
+			linear-gradient(to bottom right, transparent calc(50% - 1px), var(--hw-hazard) calc(50% - 1px), var(--hw-hazard) calc(50% + 1px), transparent calc(50% + 1px)) top left / var(--hw-c) var(--hw-c) no-repeat,
+			linear-gradient(to bottom right, transparent calc(50% - 1px), var(--hw-hazard) calc(50% - 1px), var(--hw-hazard) calc(50% + 1px), transparent calc(50% + 1px)) bottom right / var(--hw-c) var(--hw-c) no-repeat,
+			linear-gradient(var(--hw-hazard), var(--hw-hazard)) top right / 18px 2px no-repeat,
+			linear-gradient(var(--hw-hazard), var(--hw-hazard)) top right / 2px 18px no-repeat,
+			linear-gradient(var(--hw-hazard), var(--hw-hazard)) bottom left / 18px 2px no-repeat,
+			linear-gradient(var(--hw-hazard), var(--hw-hazard)) bottom left / 2px 18px no-repeat;
+	}
+	& .quick-input-header { padding: 10px 12px 8px !important; }
+	& .quick-input-box .monaco-inputbox {
+		border-radius: 0 !important;
+		border-color: var(--hw-line) !important;
+		border-left: 3px solid var(--hw-hazard) !important;
+	}
+	& .quick-input-list .monaco-list-row.focused :is(.label-name, .label-description, .monaco-keybinding-key, .codicon) { color: inherit !important; }
+	& .quick-input-list .monaco-list-row.focused .highlight { text-decoration: underline 2px; text-underline-offset: 2px; }
+	& .quick-input-list .monaco-keybinding-key { border-radius: 0 !important; }
+	& .quick-input-title { text-transform: uppercase; letter-spacing: var(--sf-label-tracking); }
+}
+
+/* Tabs: square, the active tab is cut at its top-right corner under the hazard top line. */
+& .tabs-container > .tab {
+	border-radius: 0;
+	&.active { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+	& .tab-label { letter-spacing: 0.02em; }
+}
+
+/* Status bar: a segmented telemetry strip. Labels small, uppercase and tracked; numbers tabular. */
+& .part.statusbar {
+	& .statusbar-item { border-inline-end: 1px solid var(--hw-line); }
+	& .statusbar-item .statusbar-item-label {
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+		padding-inline: 8px !important;
+	}
+	& .statusbar-item.left.first-visible-item { border-inline-start: 3px solid var(--hw-hazard); }
+}
+
+/* Activity bar: the active view is marked by a hazard block on the edge; icons stay steady. */
+& .part.activitybar .action-item.checked .active-item-indicator::before { border-left-width: 3px !important; }
+
+& .pane-header .title, & .composite.title .title-label h2 { font-weight: 600; }
+& .monaco-scrollable-element > .scrollbar > .slider { border-radius: 0; }
+& :is(.monaco-inputbox, .monaco-select-box) { border-radius: 0 !important; }
+
+@media (--sf-motion) {
+	&.monaco-enable-motion .quick-input-widget { animation: sf-hw-glitch 160ms steps(1, end) 1 both; }
+	&.monaco-enable-motion :is(.context-view.monaco-menu-container, .notification-toast-container, .monaco-dialog-box) { animation: none; }
+}

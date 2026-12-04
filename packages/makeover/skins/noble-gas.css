@@ -1,0 +1,81 @@
+/* Noble Gas: neon tubing on true black. Light comes from outlines and never from fills, one accent at a time.
+   The accent is whatever the user picked (sixfold.nobleGas.accent); every rule reads it from --vscode-focusBorder.
+   Shape: 6px radius, 1px outlines with an outer glow. Motion: one short flicker when a surface lights up. */
+@sixfold-include islands;
+
+& {
+	/* Solid surfaces: VS Code 1.14x frosted glass (modern UI) becomes opaque for this theme. */
+	--modern-ui-glass-opacity: 100% !important;
+	--ng-tube: var(--vscode-focusBorder);
+	--ng-halo: color-mix(in srgb, var(--ng-tube) 38%, transparent);
+	--ng-faint: color-mix(in srgb, var(--ng-tube) 30%, transparent);
+	--sf-island-gap: 6px;
+	--sf-island-radius: 6px;
+	--sf-island-line: var(--ng-faint);
+	--sf-float-radius: 6px;
+	--sf-float-border: 1px solid var(--ng-tube);
+	--sf-float-shadow: none;
+	--sf-row-radius: 4px;
+	--sf-row-inset: 6px;
+	--sf-menu-row: 26px;
+	--sf-tab-radius: 4px;
+}
+@media (--sf-glow) {
+	& {
+		--sf-island-shadow: 0 0 10px -2px var(--ng-faint);
+		--sf-float-shadow: 0 0 0 1px var(--ng-tube), 0 0 18px -2px var(--ng-halo);
+	}
+}
+
+/* Selected rows: a tube outline, no fill. */
+& .quick-input-widget {
+	& .quick-input-list .monaco-list-row.focused {
+		background-color: transparent !important;
+		box-shadow: inset 0 0 0 1px var(--ng-tube);
+	}
+	& .quick-input-box .monaco-inputbox { border-color: var(--ng-faint) !important; background: #000 !important; }
+	& .quick-input-list .monaco-keybinding-key { background: transparent !important; border: 1px solid var(--ng-faint) !important; box-shadow: none !important; }
+}
+& .monaco-list:focus .monaco-list-row.focused.selected, & .monaco-list .monaco-list-row.selected {
+	box-shadow: inset 0 0 0 1px var(--ng-faint);
+}
+
+/* The focus ring is the brand. */
+& :focus-visible { outline: 1px solid var(--ng-tube) !important; outline-offset: 1px; }
+@media (--sf-glow) {
+	& :is(.monaco-inputbox.synthetic-focus, .monaco-button:focus-visible, .monaco-text-button:focus-visible, .monaco-list:focus-visible) { box-shadow: 0 0 12px -2px var(--ng-halo) !important; }
+}
+
+/* Buttons are lit outlines on black. */
+& .monaco-text-button:not(.secondary), & .monaco-button.monaco-text-button:not(.secondary) {
+	background: transparent !important;
+	color: var(--ng-tube) !important;
+	box-shadow: inset 0 0 0 1px var(--ng-tube);
+	&:hover { background: color-mix(in srgb, var(--ng-tube) 12%, transparent) !important; }
+}
+& .monaco-text-button.secondary { background: transparent !important; box-shadow: inset 0 0 0 1px var(--vscode-widget-border); }
+& :is(.monaco-count-badge, .badge-content) { background: #000 !important; color: var(--ng-tube) !important; box-shadow: inset 0 0 0 1px var(--ng-tube); }
+
+/* Activity bar: icons glow only when active. */
+& .part.activitybar .action-item {
+	& .active-item-indicator::before { border-left-color: transparent !important; }
+	&.checked .action-label { color: var(--ng-tube) !important; }
+}
+@media (--sf-glow) {
+	& .part.activitybar .action-item.checked .action-label { filter: drop-shadow(0 0 4px var(--ng-halo)); }
+}
+
+/* Tabs: the active one is lit along its lower edge. */
+& .tabs-container > .tab.active { box-shadow: inset 0 -1px 0 var(--ng-tube); }
+@media (--sf-glow) {
+	& .tabs-container > .tab.active { box-shadow: inset 0 -1px 0 var(--ng-tube), 0 6px 10px -8px var(--ng-halo); }
+}
+
+& .pane-header .title, & .composite.title .title-label h2 { font-weight: 400; }
+& .monaco-scrollable-element > .scrollbar > .slider { border-radius: 999px; }
+
+@media (--sf-motion) {
+	&.monaco-enable-motion :is(.quick-input-widget, .context-view.monaco-menu-container, .notification-toast-container) {
+		animation: sf-ng-flicker 220ms linear 1 both;
+	}
+}

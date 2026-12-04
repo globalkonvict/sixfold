@@ -1,0 +1,13 @@
+/* Hardwire menus: hairline sheets; the hovered row carries a hazard stripe on its leading edge. */
+& .monaco-menu-container .monaco-scrollable-element, & .monaco-menu-container.monaco-scrollable-element { border-radius: 0 !important; }
+& .monaco-menu-container .monaco-menu {
+	& .action-item .action-menu-item { margin: 0 !important; border-radius: 0 !important; }
+	& .action-item.focused .action-menu-item {
+		background:
+			repeating-linear-gradient(-45deg, var(--vscode-button-background) 0 4px, transparent 4px 8px) left / 8px 100% no-repeat,
+			linear-gradient(var(--vscode-list-hoverBackground), var(--vscode-list-hoverBackground)) !important;
+		color: var(--vscode-foreground) !important;
+	}
+	& .action-item.focused .action-menu-item .action-label { color: var(--vscode-button-background) !important; }
+	& .action-item .action-menu-item .action-label:not(.separator) { padding-inline-start: 18px !important; letter-spacing: 0.02em; }
+}

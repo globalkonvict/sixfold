@@ -6,36 +6,120 @@
   "publisher": "globalkonvict",
   "license": "MIT",
   "icon": "icon.png",
-  "repository": { "type": "git", "url": "https://github.com/globalkonvict/sixfold" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/globalkonvict/sixfold"
+  },
   "homepage": "https://github.com/globalkonvict/sixfold#readme",
-  "bugs": { "url": "https://github.com/globalkonvict/sixfold/issues" },
+  "bugs": {
+    "url": "https://github.com/globalkonvict/sixfold/issues"
+  },
   "type": "commonjs",
-  "engines": { "vscode": "^1.107.0" },
-  "categories": ["Themes", "Other"],
-  "keywords": ["theme", "makeover", "custom css", "fonts", "ui", "workbench"],
-  "extensionDependencies": ["globalkonvict.sixfold-themes"],
-  "extensionKind": ["ui"],
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "theme",
+    "makeover",
+    "custom css",
+    "fonts",
+    "ui",
+    "workbench"
+  ],
+  "extensionDependencies": [
+    "globalkonvict.sixfold-themes"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
   "main": "./dist/extension.js",
-  "activationEvents": ["onStartupFinished"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "capabilities": {
-    "untrustedWorkspaces": { "supported": true },
+    "untrustedWorkspaces": {
+      "supported": true
+    },
     "virtualWorkspaces": true
   },
   "contributes": {
     "commands": [
-      { "command": "sixfold.apply", "title": "Apply Full Makeover", "category": "Sixfold" },
-      { "command": "sixfold.reapply", "title": "Re-apply Full Makeover", "category": "Sixfold" },
-      { "command": "sixfold.remove", "title": "Remove Full Makeover", "category": "Sixfold" },
-      { "command": "sixfold.colorsOnly", "title": "Use Colors Only", "category": "Sixfold" },
-      { "command": "sixfold.whatWillChange", "title": "What Will Change?", "category": "Sixfold" },
-      { "command": "sixfold.status", "title": "Show Status", "category": "Sixfold" }
+      {
+        "command": "sixfold.apply",
+        "title": "Apply Full Makeover",
+        "category": "Sixfold"
+      },
+      {
+        "command": "sixfold.reapply",
+        "title": "Re-apply Full Makeover",
+        "category": "Sixfold"
+      },
+      {
+        "command": "sixfold.remove",
+        "title": "Remove Full Makeover",
+        "category": "Sixfold"
+      },
+      {
+        "command": "sixfold.colorsOnly",
+        "title": "Use Colors Only",
+        "category": "Sixfold"
+      },
+      {
+        "command": "sixfold.whatWillChange",
+        "title": "What Will Change?",
+        "category": "Sixfold"
+      },
+      {
+        "command": "sixfold.status",
+        "title": "Show Status",
+        "category": "Sixfold"
+      }
     ],
     "configuration": {
       "title": "Sixfold",
       "properties": {
-        "sixfold.effects.glow": { "type": "boolean", "default": true, "markdownDescription": "Glows (Afterglow, Noble Gas, Hardwire). Off removes every glow. Requires the full makeover; takes effect after a reload." },
-        "sixfold.effects.blur": { "type": "boolean", "default": true, "markdownDescription": "Background blur and translucency (Liquid). Off is the *reduce transparency* switch: every surface becomes opaque." },
-        "sixfold.effects.motion": { "type": "boolean", "default": true, "markdownDescription": "Entrance motion for the palette, menus and notifications. Always off when your OS or `#workbench.reduceMotion#` asks for reduced motion." }
+        "sixfold.effects.glow": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Glows (Afterglow and Noble Gas). Off removes every glow. Requires the full makeover; takes effect after a reload."
+        },
+        "sixfold.effects.blur": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Background blur and translucency (Liquid). Off is the *reduce transparency* switch: every surface becomes opaque."
+        },
+        "sixfold.effects.motion": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Entrance motion for the palette, menus and notifications. Always off when your OS or `#workbench.reduceMotion#` asks for reduced motion."
+        },
+        "sixfold.nobleGas.accent": {
+          "type": "string",
+          "default": "krypton",
+          "enum": [
+            "krypton",
+            "argon",
+            "xenon",
+            "neon"
+          ],
+          "enumItemLabels": [
+            "Krypton green",
+            "Argon violet",
+            "Xenon blue",
+            "Neon orange"
+          ],
+          "enumDescriptions": [
+            "Krypton green.",
+            "Argon violet.",
+            "Xenon blue.",
+            "Neon orange."
+          ],
+          "markdownDescription": "The one accent of **Sixfold Noble Gas**. Sixfold writes the change as `workbench.colorCustomizations`, `editor.tokenColorCustomizations` and `editor.semanticTokenColorCustomizations` entries scoped to `[Sixfold Noble Gas]` only, and removes them again with the makeover. Every accent passes the same contrast checks."
+        }
       }
     }
   },

@@ -55,7 +55,7 @@ is installed on your system.
 
 | Setting | Default | Effect |
 |---|---|---|
-| `sixfold.effects.glow` | `true` | Glows in Afterglow, Noble Gas and Hardwire. |
+| `sixfold.effects.glow` | `true` | Glows in Afterglow and Noble Gas, and the neon token glow in Afterglow. |
 | `sixfold.effects.blur` | `true` | Blur and translucency in Liquid. Off makes every surface opaque. |
 | `sixfold.effects.motion` | `true` | Entrance motion for the palette, menus and notifications. |
 

@@ -5,5 +5,40 @@
     "kind": "light",
     "trend": "Soft pastel",
     "summary": "Warm paper, pastel fills, pillowy islands. A light theme that is not white."
+  },
+  {
+    "id": "blockprint",
+    "name": "Sixfold Blockprint",
+    "kind": "light",
+    "trend": "Neo-brutalist",
+    "summary": "A screen-printed poster: thick ink outlines, hard offset shadows, flat blocks of color."
+  },
+  {
+    "id": "hardwire",
+    "name": "Sixfold Hardwire",
+    "kind": "dark",
+    "trend": "Cyberpunk",
+    "summary": "A corporate-dystopia HUD. Warning-label graphics, with hazard yellow as the only loud voice."
+  },
+  {
+    "id": "noble-gas",
+    "name": "Sixfold Noble Gas",
+    "kind": "dark",
+    "trend": "Neon",
+    "summary": "Neon tubing on true black. Light comes from outlines, never from fills, one accent at a time."
+  },
+  {
+    "id": "afterglow",
+    "name": "Sixfold Afterglow",
+    "kind": "dark",
+    "trend": "Synthwave",
+    "summary": "A 1980s sunset over a grid. Warm-to-cool gradients, with glow treated as a light source."
+  },
+  {
+    "id": "liquid",
+    "name": "Sixfold Liquid",
+    "kind": "dark",
+    "trend": "Glass",
+    "summary": "Translucent panes over a slow aurora. Depth comes from blur and light."
   }
 ]

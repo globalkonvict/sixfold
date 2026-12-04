@@ -1,0 +1,11 @@
+/* Noble Gas menus: a black slab with a tube outline; the hovered row is outlined, never filled. */
+& .monaco-menu-container .monaco-scrollable-element, & .monaco-menu-container.monaco-scrollable-element {
+	background-color: #000 !important;
+	outline: 1px solid var(--vscode-focusBorder) !important;
+	outline-offset: -1px;
+}
+& .monaco-menu-container .monaco-menu .action-item.focused .action-menu-item {
+	background-color: transparent !important;
+	color: var(--vscode-menu-foreground) !important;
+	box-shadow: inset 0 0 0 1px var(--vscode-focusBorder);
+}

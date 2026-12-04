@@ -5,15 +5,20 @@
 //     in their theme scope, so selectors never need the theme class.
 //   - Effects live in blocks the user can switch off:  @media (--sf-glow) {…}  @media (--sf-blur) {…}  @media (--sf-motion) {…}
 //     They resolve to `all` or `not all`; motion also requires prefers-reduced-motion: no-preference.
-//   - Anything inside the editor menu's Shadow DOM goes in shadow/<theme-id>.css (scoped with :host-context).
+//   - Menus: menu.css (shared) and <theme-id>.menu.css go into BOTH the page and the editor menu's Shadow DOM,
+//     so title bar menus and the editor's right-click menu always look the same.
+//   - Anything else only inside the Shadow DOM goes in shadow/<theme-id>.css (scoped with :host-context).
 'use strict';
 const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_EFFECTS = { glow: true, blur: true, motion: true };
 
-function read(file) {
-  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+function read(file, depth = 0) {
+  if (!fs.existsSync(file)) return '';
+  if (depth > 3) throw new Error(`skin include nested too deeply at ${file}`);
+  // `@sixfold-include name;` pulls in skins/<name>.css (opt-in shared blocks such as islands).
+  return fs.readFileSync(file, 'utf8').replace(/@sixfold-include\s+([\w-]+);/g, (_, name) => read(path.join(path.dirname(file), `${name}.css`), depth + 1));
 }
 
 function resolveEffects(css, effects) {
@@ -43,17 +48,17 @@ function assemble({ skinsDir, fontsDir, presets, effects = {}, forks = [], withF
     fonts.css,
     read(path.join(skinsDir, 'generated/vars.css')),
     read(path.join(skinsDir, 'keyframes.css')), // @keyframes cannot be nested, so they stay top level
-    `:is(${scopeAll}) {\n${read(path.join(skinsDir, 'base.css'))}\n}`,
-    ...themes.map((t) => `.monaco-workbench.${t.themeClass} {\n${read(path.join(skinsDir, `${t.id}.css`))}\n}`),
+    `:is(${scopeAll}) {\n${read(path.join(skinsDir, 'base.css'))}\n${read(path.join(skinsDir, 'menu.css'))}\n}`,
+    ...themes.map((t) => `.monaco-workbench.${t.themeClass} {\n${read(path.join(skinsDir, `${t.id}.css`))}\n${read(path.join(skinsDir, `${t.id}.menu.css`))}\n}`),
     ...forks.map((f) => `:is(${scopeAll}) {\n${read(path.join(skinsDir, 'forks', `${f}.css`))}\n}`),
   ];
   const shadow = themes.map((t) => {
-    const css = read(path.join(skinsDir, 'shadow', `${t.id}.css`));
+    const css = read(path.join(skinsDir, `${t.id}.menu.css`)) + read(path.join(skinsDir, 'shadow', `${t.id}.css`));
     return css && `:host-context(.monaco-workbench.${t.themeClass}) {\n${css}\n}`;
   }).filter(Boolean);
   const files = {
     'sixfold.css': resolveEffects(parts.filter(Boolean).join('\n\n'), fx),
-    'sixfold-shadow.css': resolveEffects([fonts.css, read(path.join(skinsDir, 'shadow/base.css')) && `:host-context(:is(${scopeAll})) {\n${read(path.join(skinsDir, 'shadow/base.css'))}\n}`, ...shadow].filter(Boolean).join('\n\n'), fx),
+    'sixfold-shadow.css': resolveEffects([fonts.css, `:host-context(:is(${scopeAll})) {\n${read(path.join(skinsDir, 'menu.css'))}\n${read(path.join(skinsDir, 'shadow/base.css'))}\n}`, ...shadow].filter(Boolean).join('\n\n'), fx),
     'sixfold.js': read(path.join(__dirname, 'shadow-loader.js')),
   };
   if (withFonts) for (const f of fonts.files) files[`fonts/${f}`] = fs.readFileSync(path.join(fontsDir, f));

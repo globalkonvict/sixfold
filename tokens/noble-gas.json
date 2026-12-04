@@ -1,0 +1,206 @@
+{
+  "$schema": "./schema.json",
+  "id": "noble-gas",
+  "name": "Sixfold Noble Gas",
+  "kind": "dark",
+  "trend": "Neon",
+  "summary": "Neon tubing on true black. Light comes from outlines, never from fills, one accent at a time.",
+  "variants": {
+    "setting": "sixfold.nobleGas.accent",
+    "default": "krypton",
+    "options": {
+      "krypton": {
+        "label": "Krypton green",
+        "palette": {
+          "accent": "#7CFF4D"
+        }
+      },
+      "argon": {
+        "label": "Argon violet",
+        "palette": {
+          "accent": "#8B5CFF"
+        }
+      },
+      "xenon": {
+        "label": "Xenon blue",
+        "palette": {
+          "accent": "#4DD8FF"
+        }
+      },
+      "neon": {
+        "label": "Neon orange",
+        "palette": {
+          "accent": "#FF4D2E"
+        }
+      }
+    }
+  },
+  "color": {
+    "palette": {
+      "black": "#000000",
+      "slab": "#07070A",
+      "deep": "#0B0B10",
+      "text": "#D9D9DE",
+      "white": "#F2F2F5",
+      "grey": "#C8C8CE",
+      "silver": "#B4B4BE",
+      "muted": "#8C8C96",
+      "dim": "#8A8A94",
+      "faint": "#5C5C66",
+      "accent": "#7CFF4D",
+      "red": "#FF4D5E",
+      "amber": "#FFA03D",
+      "blue": "#4DA3FF",
+      "sky": "#4DD8FF"
+    },
+    "ui": {
+      "bg": "black",
+      "fg": "text",
+      "fgMuted": "muted",
+      "shell": "black",
+      "chrome": "slab",
+      "raised": "slab",
+      "input": "black",
+      "border": "mix(accent, #000000, 68%)",
+      "focus": "accent",
+      "accent": "accent",
+      "accentText": "mix(accent, #FFFFFF, 18%)",
+      "accentFill": "accent / 14%",
+      "onAccentFill": "white",
+      "selection": "accent / 15%",
+      "lineHighlight": "white / 5%",
+      "error": "red",
+      "warning": "amber",
+      "info": "sky",
+      "success": "#59F0B0",
+      "added": "#4CE08A",
+      "modified": "blue",
+      "removed": "#FF4D7A",
+      "shadow": "accent / 22%",
+      "titleBg": "black",
+      "activityBg": "black",
+      "activityFg": "mix(accent, #FFFFFF, 18%)",
+      "activityFgInactive": "#6E6E78",
+      "activityIndicator": "accent",
+      "statusBg": "black",
+      "statusFg": "muted",
+      "statusAccentBg": "accent / 16%",
+      "statusAccentFg": "white",
+      "sideBg": "black",
+      "panelBg": "black",
+      "tabsBg": "black",
+      "tabActiveBg": "black",
+      "tabInactiveBg": "black",
+      "tabIndicator": "accent",
+      "listActive": "accent / 12%",
+      "listActiveFg": "white",
+      "listInactive": "white / 7%",
+      "hover": "white / 6%",
+      "quickSelected": "accent / 12%",
+      "quickSelectedFg": "white",
+      "badgeBg": "accent",
+      "badgeFg": "black",
+      "buttonBg": "accent",
+      "buttonFg": "black",
+      "buttonHover": "mix(accent, #FFFFFF, 25%)",
+      "button2Bg": "white / 8%",
+      "button2Fg": "text",
+      "button2Hover": "white / 14%",
+      "widgetBorder": "mix(accent, #000000, 45%)",
+      "inputBorder": "mix(accent, #000000, 60%)",
+      "cursor": "accent",
+      "lineNumber": "dim",
+      "lineNumberActive": "mix(accent, #FFFFFF, 18%)",
+      "findMatch": "accent / 38%",
+      "findMatchHighlight": "accent / 10%",
+      "wordHighlight": "white / 6%",
+      "wordHighlightStrong": "accent / 16%",
+      "matchText": "mix(accent, #FFFFFF, 18%)",
+      "terminalBg": "black",
+      "addedBg": "#4CE08A / 7%",
+      "addedText": "#4CE08A / 11%",
+      "removedBg": "#FF4D7A / 8%",
+      "removedText": "#FF4D7A / 12%"
+    },
+    "syntax": {
+      "comment": "dim",
+      "keyword": "mix(accent, #FFFFFF, 18%)",
+      "operator": "#9A9AA6",
+      "punctuation": "dim",
+      "string": "mix(accent, #C8C8CE, 62%)",
+      "escape": "mix(accent, #FFFFFF, 18%)",
+      "number": "white",
+      "function": "white",
+      "type": "mix(accent, #D0D0D6, 40%)",
+      "variable": "grey",
+      "parameter": "silver",
+      "property": "silver",
+      "tag": "mix(accent, #FFFFFF, 18%)",
+      "attribute": "mix(accent, #C8C8CE, 62%)",
+      "heading": "mix(accent, #FFFFFF, 18%)",
+      "constant": "white",
+      "builtin": "mix(accent, #D0D0D6, 40%)",
+      "namespace": "muted",
+      "bracket1": "mix(accent, #FFFFFF, 18%)",
+      "bracket2": "silver",
+      "bracket3": "mix(accent, #C8C8CE, 50%)",
+      "style:comment": "italic",
+      "style:parameter": "italic",
+      "style:heading": "bold"
+    },
+    "ansi": {
+      "black": "slab",
+      "red": "red",
+      "green": "#7CFF4D",
+      "yellow": "#FFE14D",
+      "blue": "blue",
+      "magenta": "#C46BFF",
+      "cyan": "sky",
+      "white": "grey",
+      "brightBlack": "faint",
+      "brightRed": "#FF8090",
+      "brightGreen": "#A8FF8A",
+      "brightYellow": "#FFEE99",
+      "brightBlue": "#8CC4FF",
+      "brightMagenta": "#DBA3FF",
+      "brightCyan": "#99E9FF",
+      "brightWhite": "#FFFFFF"
+    }
+  },
+  "font": {
+    "ui": [
+      "Sora"
+    ],
+    "code": [
+      "Commit Mono"
+    ],
+    "uiSize": 13,
+    "uiWeight": 300,
+    "codeSize": 14,
+    "lineHeight": 1.6,
+    "ligatures": false,
+    "labelCase": "none",
+    "labelTracking": "0.02em"
+  },
+  "shape": {
+    "radius": 6,
+    "radiusSmall": 4,
+    "radiusPill": 999,
+    "gap": 6,
+    "border": 1,
+    "rowHeight": 24
+  },
+  "depth": {},
+  "motion": {
+    "duration": 160,
+    "easing": "ease-out"
+  },
+  "preset": {
+    "editor.cursorStyle": "line",
+    "editor.cursorWidth": 2,
+    "editor.cursorBlinking": "phase",
+    "workbench.activityBar.location": "default",
+    "editor.minimap.enabled": false,
+    "workbench.tree.indent": 14
+  }
+}

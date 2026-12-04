@@ -91,6 +91,21 @@ test('settings restore keeps comments and only reverts untouched keys', () => {
   assert.ok(existsSync(`${p}.sixfold-backup`));
 });
 
+test('settings restore puts back only the theme-scoped variant entry', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sixfold-variant-'));
+  const p = join(dir, 'settings.json');
+  const mine = { '[Other Theme]': { 'editor.background': '#123456' } };
+  writeFileSync(p, JSON.stringify({ 'workbench.colorCustomizations': { ...mine, '[Sixfold Noble Gas]': { 'focusBorder': '#8B5CFF' } }, 'editor.tokenColorCustomizations': { '[Sixfold Noble Gas]': { textMateRules: [] } } }));
+  const state = { snapshot: {}, written: {}, variantSnapshot: {
+    'workbench.colorCustomizations[Sixfold Noble Gas]': { has: false },
+    'editor.tokenColorCustomizations[Sixfold Noble Gas]': { has: false },
+  } };
+  settingsFile.restore(p, state);
+  const after = settingsFile.readSettings(p);
+  assert.deepEqual(after['workbench.colorCustomizations'], mine, "the user's other theme customizations are kept");
+  assert.equal(after['editor.tokenColorCustomizations'], undefined, 'an object left empty is removed');
+});
+
 test('effects switch off by resolving their blocks to "not all"', () => {
   const presets = { themes: { X: { id: 'x', themeClass: 'cls-x' } } };
   const dir = mkdtempSync(join(tmpdir(), 'sixfold-skin-'));
