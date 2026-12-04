@@ -1,0 +1,36 @@
+{
+  "name": "sixfold",
+  "version": "0.1.0",
+  "description": "Install, remove or roll back the Sixfold makeover (six full-workbench themes) for VS Code, Cursor, Windsurf, VSCodium and Antigravity IDE.",
+  "license": "MIT",
+  "bin": {
+    "sixfold": "dist/cli.cjs"
+  },
+  "files": [
+    "dist/cli.cjs",
+    "install.sh",
+    "install.ps1",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/globalkonvict/sixfold.git",
+    "directory": "packages/installer"
+  },
+  "homepage": "https://github.com/globalkonvict/sixfold#readme",
+  "bugs": {
+    "url": "https://github.com/globalkonvict/sixfold/issues"
+  },
+  "keywords": [
+    "vscode",
+    "theme",
+    "cursor",
+    "vscodium",
+    "windsurf",
+    "installer"
+  ]
+}

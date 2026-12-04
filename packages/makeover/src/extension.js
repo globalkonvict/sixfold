@@ -276,6 +276,10 @@ async function activate(context) {
     log.appendLine(`pending request from the CLI: ${pending.action}`);
     if (pending.action === 'apply') await serial(() => applyAll(pending.theme || DEFAULT_THEME, load()));
     if (pending.action === 'remove') await serial(() => removeAll(load()));
+    if (pending.action === 'colors') {
+      await vscode.workspace.getConfiguration().update('workbench.colorTheme', pending.theme || DEFAULT_THEME, vscode.ConfigurationTarget.Global);
+      await serial(() => colorsOnly(load()));
+    }
     return;
   }
 

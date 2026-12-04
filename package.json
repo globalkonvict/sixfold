@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/themes",
+    "packages/makeover"
   ],
   "engines": {
     "node": ">=20"

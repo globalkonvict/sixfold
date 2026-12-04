@@ -1,6 +1,9 @@
 // Patch → verify → rollback round trip on a private VS Code copy (never the user's install).
 // Route 1: extension (development path) applies via the CLI hand-off, the skin is checked live, the Remove command undoes it.
 // Route 2: the packaged VSIXes are installed, applied, then uninstalled; the vscode:uninstall hook must undo everything.
+// Route 3: `npx sixfold install` (the bundled CLI) installs and hands off, the editor applies on start, and
+//          `npx sixfold rollback` restores from a terminal (macOS App Management may refuse the file part; then
+//          `npx sixfold uninstall` and the uninstall hook finish it).
 // Both must leave the workbench folder byte-identical and the user settings as they were. One editor window at a time.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -90,8 +93,6 @@ test('route 1: hand-off apply, live skin, Remove command restores everything', {
     assert.match(live.font, /Nunito/);
     assert.ok(live.nunito, 'bundled Nunito loaded through @font-face');
     assert.ok(live.script, 'menu loader script present');
-    mkdirSync(join(ROOT, 'screenshots'), { recursive: true });
-    await page.screenshot({ path: join(ROOT, 'screenshots/soft-serve-full.png') });
 
     await runCommand(page, 'Sixfold: Remove Full Makeover');
     await until('Remove to finish', () => !state().layer3 && !state().layer2 && !html().includes('sixfold:start'));
@@ -135,5 +136,46 @@ test('route 2: installed VSIX, uninstall hook restores everything', { timeout: 3
   assert.ok(restored(), 'the uninstall hook restored workbench.html and settings');
   assert.ok(!existsSync(join(extDir, `globalkonvict.sixfold-${pkgVersion}`)), 'the extension folder is gone');
   assert.equal(hashTree(workbenchDir), original, 'workbench folder byte-identical after uninstall');
+  assert.equal(existsSync(realStateDir), realStateBefore, 'nothing written to the real ~/.sixfold');
+});
+
+test('route 3: npx sixfold install, editor applies on start, rollback/uninstall restore everything', { timeout: 400_000 }, async () => {
+  const cliJs = join(ROOT, 'packages/installer/dist/cli.cjs');
+  assert.ok(existsSync(cliJs), 'run `npm run build` first');
+  rmSync(HOME, { recursive: true, force: true });
+  rmSync(join(TEST_DIR, 'profiles/cli'), { recursive: true, force: true });
+  const userData = join(TEST_DIR, 'profiles/cli/user-data');
+  const extDir = join(TEST_DIR, 'profiles/cli/extensions');
+  mkdirSync(join(userData, 'User'), { recursive: true });
+  writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(baseline, null, 2));
+  const editorCli = resolveCliPathFromVSCodeExecutablePath(exe);
+  const sixfold = (...args) => spawnSync(process.execPath, [cliJs, ...args, '--cli', editorCli, '--user-data-dir', userData, '--extensions-dir', extDir], { encoding: 'utf8', env: { ...process.env, SIXFOLD_HOME: HOME } });
+
+  const inst = sixfold('install', '--theme', 'hardwire', '--vsix-dir', join(ROOT, 'dist'), '--yes');
+  assert.equal(inst.status, 0, inst.stderr);
+  assert.match(inst.stdout, /installed globalkonvict\.sixfold-themes \+ globalkonvict\.sixfold/);
+  assert.ok(existsSync(join(HOME, `pending-${appName}.json`)), 'hand-off written');
+  assert.ok(existsSync(join(userData, 'User/settings.json.sixfold-backup')), 'settings backed up');
+
+  let ed = await launch({ executable: exe, profile: 'cli', fresh: false, cdp: false });
+  try {
+    await until('the editor to apply the hand-off', () => state().layer3 && html().includes('sixfold:start'));
+  } finally { await ed.close(); }
+  assert.equal(settingsOf(userData)['workbench.colorTheme'], 'Sixfold Hardwire');
+  assert.equal(settingsOf(userData)['editor.fontFamily'].split(',')[0], "'JetBrains Mono'");
+
+  const rb = sixfold('rollback');
+  assert.ok(isDeepStrictEqual(settingsOf(userData), baseline), `rollback restored the settings\n${rb.stdout}${rb.stderr}`);
+  if (html().includes('sixfold:start')) {
+    assert.match(rb.stdout, /App Management/, 'a refused rollback explains the macOS fix');
+    assert.equal(sixfold('uninstall').status, 0);
+    const restored = () => !html().includes('sixfold:start') && !existsSync(join(workbenchDir, 'sixfold'));
+    for (let i = 0; i < 3 && !restored(); i++) {
+      ed = await launch({ executable: exe, profile: 'cli', fresh: false, cdp: false });
+      try { await until('the uninstall hook', restored, 40_000); } catch { /* one more restart */ } finally { await ed.close(); }
+    }
+  }
+  assert.equal(hashTree(workbenchDir), original, 'workbench folder byte-identical');
+  assert.ok(isDeepStrictEqual(settingsOf(userData), baseline), 'settings as they were');
   assert.equal(existsSync(realStateDir), realStateBefore, 'nothing written to the real ~/.sixfold');
 });
