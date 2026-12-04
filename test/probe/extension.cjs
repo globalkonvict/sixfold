@@ -1,7 +1,19 @@
 // Test-only extension: runs editor-side probes for the harness. Never shipped.
 const vscode = require('vscode');
 const fs = require('fs');
-exports.activate = async () => {
+exports.activate = async (context) => {
+  context.subscriptions.push(
+    vscode.commands.registerCommand('sixfoldProbe.notify', () => {
+      vscode.window.showInformationMessage('Report saved to report.csv (3 rows).', 'Open File', 'Dismiss');
+    }),
+    vscode.commands.registerCommand('sixfoldProbe.diff', async () => {
+      const root = vscode.workspace.workspaceFolders?.[0]?.uri;
+      if (!root) return;
+      const left = vscode.Uri.joinPath(root, 'diff/before.ts');
+      const right = vscode.Uri.joinPath(root, 'diff/after.ts');
+      await vscode.commands.executeCommand('vscode.diff', left, right, 'orders.ts (before ↔ after)');
+    }),
+  );
   const out = process.env.SIXFOLD_PROBE_OUT;
   if (!out) return;
   const result = {};

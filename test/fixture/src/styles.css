@@ -1,0 +1,13 @@
+:root {
+  --radius: 12px;
+  --accent: #6247b0;
+}
+
+.card > .title::after {
+  content: "→";
+  margin-inline-start: 0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover { transform: translateY(-2px); transition: transform 180ms ease-out; }
+}

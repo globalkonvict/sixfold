@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sixfold design lab</title>
+  <style>
+    :root { color-scheme: dark; font: 13px/1.4 system-ui, sans-serif; background: #141416; color: #e8e6ea; }
+    body { margin: 0; display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+    header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #2a2a2e; }
+    h1 { font-size: 13px; margin: 0 8px 0 0; font-weight: 600; letter-spacing: .02em; }
+    fieldset { display: flex; gap: 4px; border: 0; padding: 0; margin: 0; align-items: center; }
+    legend { float: left; margin-right: 6px; color: #9b98a3; }
+    button { font: inherit; color: inherit; background: #222226; border: 1px solid #333338; border-radius: 6px; padding: 5px 10px; cursor: pointer; min-height: 28px; }
+    button[aria-pressed="true"] { background: #e8e6ea; color: #141416; border-color: #e8e6ea; }
+    button:focus-visible { outline: 2px solid #8fb7ff; outline-offset: 2px; }
+    main { overflow: auto; padding: 16px; }
+    .stage { width: 1440px; height: 900px; transform-origin: 0 0; box-shadow: 0 0 0 1px #2a2a2e; }
+    iframe { width: 1440px; height: 900px; border: 0; display: block; }
+    .hint { color: #9b98a3; margin-left: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sixfold lab</h1>
+    <fieldset id="themes"><legend>Theme</legend></fieldset>
+    <fieldset id="states"><legend>State</legend>
+      <button data-state="palette" aria-pressed="true">Palette</button>
+      <button data-state="menu" aria-pressed="false">Menu</button>
+    </fieldset>
+    <fieldset id="layers"><legend>Layer 3</legend>
+      <button data-toggle="skin" aria-pressed="true">Skin</button>
+      <button data-toggle="glow" aria-pressed="true">Glow</button>
+      <button data-toggle="blur" aria-pressed="true">Blur</button>
+      <button data-toggle="motion" aria-pressed="true">Motion</button>
+    </fieldset>
+    <span class="hint">Edit packages/makeover/skins/*.css, then reload</span>
+  </header>
+  <main><div class="stage"><iframe id="view" title="Workbench snapshot"></iframe></div></main>
+  <script type="module">
+    const state = Object.assign({ theme: null, view: 'palette', skin: true, glow: true, blur: true, motion: true }, JSON.parse(localStorage.lab || '{}'));
+    const themes = await (await fetch('themes.json')).json();
+    state.theme = themes.some((t) => t.id === state.theme) ? state.theme : themes[0].id;
+    const box = document.getElementById('themes');
+    for (const t of themes) box.insertAdjacentHTML('beforeend', `<button data-theme="${t.id}" title="${t.trend}">${t.name.replace('Sixfold ', '')}</button>`);
+    const frame = document.getElementById('view');
+    const stage = document.querySelector('.stage');
+    const query = () => `?glow=${+state.glow}&blur=${+state.blur}&motion=${+state.motion}&t=${Date.now()}`;
+    const send = () => frame.contentWindow?.postMessage({ type: 'sixfold', skin: state.skin, query: query() }, '*');
+    function render(reload) {
+      localStorage.lab = JSON.stringify(state);
+      document.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === state.theme));
+      document.querySelectorAll('[data-state]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.state === state.view));
+      document.querySelectorAll('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', state[b.dataset.toggle]));
+      if (reload) frame.src = `snapshots/${state.theme}-${state.view}.html`; else send();
+    }
+    frame.addEventListener('load', send);
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.theme) { state.theme = b.dataset.theme; render(true); }
+      if (b.dataset.state) { state.view = b.dataset.state; render(true); }
+      if (b.dataset.toggle) { state[b.dataset.toggle] = !state[b.dataset.toggle]; render(false); }
+    });
+    const fit = () => { const s = Math.min(1, (innerWidth - 32) / 1440); stage.style.transform = `scale(${s})`; stage.style.height = `${900 * s}px`; };
+    addEventListener('resize', fit); fit();
+    render(true);
+  </script>
+</body>
+</html>

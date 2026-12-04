@@ -7,7 +7,7 @@ const path = require('path');
 const START = '<!-- sixfold:start -->';
 const END = '<!-- sixfold:end -->';
 const SKIN_DIR = 'sixfold';
-const LINK = `${START}<link rel="stylesheet" href="./${SKIN_DIR}/sixfold.css">${END}`;
+const LINK = `${START}<link rel="stylesheet" href="./${SKIN_DIR}/sixfold.css"><script src="./${SKIN_DIR}/sixfold.js"></script>${END}`;
 
 // Paths differ across versions and forks; probe newest layout first.
 const CANDIDATES = [

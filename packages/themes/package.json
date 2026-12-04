@@ -1,0 +1,48 @@
+{
+  "name": "sixfold-themes",
+  "displayName": "Sixfold Themes",
+  "description": "Six complete workbench themes, each in a different design trend: Soft Serve, Blockprint, Hardwire, Noble Gas, Afterglow and Liquid.",
+  "version": "0.1.0",
+  "publisher": "globalkonvict",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/globalkonvict/sixfold"
+  },
+  "homepage": "https://github.com/globalkonvict/sixfold#readme",
+  "bugs": {
+    "url": "https://github.com/globalkonvict/sixfold/issues"
+  },
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "dark theme",
+    "light theme",
+    "pastel",
+    "neo-brutalism",
+    "cyberpunk",
+    "synthwave",
+    "neon",
+    "glass"
+  ],
+  "galleryBanner": {
+    "color": "#FBF6F0",
+    "theme": "light"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Sixfold Soft Serve",
+        "uiTheme": "vs",
+        "path": "./themes/soft-serve.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+service: orders
+replicas: 3
+env:
+  LOG_LEVEL: info
+  FEATURE_FLAGS: [checkout_v2, faster_search]
+healthcheck: { path: /health, interval: 10s }

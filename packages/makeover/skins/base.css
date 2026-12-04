@@ -1,0 +1,133 @@
+/* Sixfold Layer 3: shared structure. Wrapped by the assembler in :is(<all six theme scopes>) { … }, so `&` is
+   the workbench element of any Sixfold theme. Values come from --sf-* (tokens, generated/vars.css); colors come
+   from the editor's own --vscode-* variables so Layer 1 and Layer 3 can never disagree.
+   Selectors are listed with their verified editor versions in docs/SELECTORS.md. A selector that stops matching
+   simply does nothing. Rules never hide or move a control, never shrink a hit target and never remove a focus
+   indicator; nothing here animates the text editing surface. */
+
+/* --- Defaults a theme may override in its own file ------------------------------------------------------ */
+& {
+	--sf-shell: var(--vscode-modernUI-shellBackground, var(--vscode-titleBar-activeBackground));
+	--sf-island-gap: 0px;
+	--sf-island-radius: 0px;
+	--sf-island-line: transparent;
+	--sf-island-shadow: 0 0 transparent;
+	--sf-float-radius: var(--sf-radius);
+	--sf-float-border: 1px solid var(--vscode-widget-border, transparent);
+	--sf-float-shadow: var(--sf-shadow);
+	--sf-row-radius: var(--sf-radius-sm);
+	--sf-row-inset: 6px;
+	--sf-menu-row: 28px;
+	--sf-tab-radius: var(--sf-radius-sm);
+	--sf-focus-ring: 0 0 0 2px var(--vscode-focusBorder);
+}
+
+/* --- Type: the UI face everywhere except code. Editor and terminal fonts come from settings (Layer 2). ------ */
+& {
+	font-family: var(--sf-font-ui) !important;
+	font-weight: var(--sf-ui-weight);
+}
+& :is(.monaco-inputbox input, .monaco-inputbox textarea, .monaco-select-box, .monaco-button, .monaco-text-button, .quick-input-widget, .monaco-menu .action-label, .notification-list-item, .monaco-hover:not(.code)) {
+	font-family: var(--sf-font-ui) !important;
+}
+/* Micro-labels: view titles and section headers. */
+& :is(.part > .title > .title-label h2, .pane-header .title, .composite.title .title-label, .panel .composite.title .action-label) {
+	text-transform: var(--sf-label-case);
+	letter-spacing: var(--sf-label-tracking);
+}
+
+/* --- Islands: a rounded window with the shell color painted around it. Purely visual: an overlay with
+       pointer-events: none, so no JS-computed size changes and every control stays where it is. Skipped where
+       the editor draws its own floating panels (VS Code 1.14x "modern UI"). ------------------------------- */
+&:not(.floating-panels) :is(.part.sidebar, .part.editor, .part.panel, .part.auxiliarybar) {
+	position: relative;
+	border-color: transparent !important;
+	&::after {
+		content: '';
+		position: absolute;
+		inset: var(--sf-island-gap);
+		border-radius: var(--sf-island-radius);
+		box-shadow: inset 0 0 0 1px var(--sf-island-line), var(--sf-island-shadow), 0 0 0 64px var(--sf-shell);
+		pointer-events: none;
+		z-index: 30;
+	}
+}
+/* Keep the gap between neighbours single, not double: the activity bar side has no island. */
+&:not(.floating-panels) .part.sidebar.left::after { left: calc(var(--sf-island-gap) / 2); }
+&:not(.floating-panels) .part.editor::after { left: calc(var(--sf-island-gap) / 2); right: calc(var(--sf-island-gap) / 2); }
+&:not(.floating-panels) .part.panel.bottom::after { top: calc(var(--sf-island-gap) / 2); }
+&:not(.floating-panels) .part.auxiliarybar.right::after { right: var(--sf-island-gap); left: calc(var(--sf-island-gap) / 2); }
+&:not(.floating-panels):is(.border) :is(.part.sidebar, .part.auxiliarybar, .part.panel) { border: 0 !important; }
+&:not(.floating-panels) .part.titlebar { border-bottom-color: transparent !important; }
+&:not(.floating-panels) .part.statusbar { border-top-color: transparent !important; --status-border-top-color: transparent !important; }
+&:not(.floating-panels) .part.activitybar { border-color: transparent !important; }
+
+/* --- Floating surfaces: palette, menus, suggest, hover, notifications, dialogs, find, debug toolbar. ------- */
+& :is(.quick-input-widget, .context-view.monaco-menu-container > .monaco-scrollable-element, .monaco-menu-container .monaco-scrollable-element,
+	.editor-widget.suggest-widget, .monaco-hover.workbench-hover, .monaco-editor .monaco-hover, .notification-toast, .notifications-center,
+	.monaco-dialog-box, .monaco-editor .find-widget, .debug-toolbar, .monaco-editor .parameter-hints-widget, .monaco-editor .rename-box,
+	.monaco-select-box-dropdown-container) {
+	border-radius: var(--sf-float-radius) !important;
+	box-shadow: var(--sf-float-shadow) !important;
+}
+& :is(.quick-input-widget, .notification-toast, .notifications-center, .monaco-dialog-box) {
+	border: var(--sf-float-border) !important;
+	overflow: hidden;
+}
+& .notifications-toasts .notification-toast-container { border-radius: var(--sf-float-radius); }
+
+/* Quick input (command palette and every quick pick). Rows are virtualized at a fixed height, so they are inset
+   into pills; their height is never changed. */
+& .quick-input-widget {
+	padding-bottom: 6px;
+	& .quick-input-header { padding: 8px 8px 6px !important; }
+	& .quick-input-box .monaco-inputbox { border-radius: var(--sf-row-radius) !important; }
+	& .quick-input-list .monaco-list-row {
+		left: var(--sf-row-inset) !important;
+		width: calc(100% - 2 * var(--sf-row-inset)) !important;
+		border-radius: var(--sf-row-radius);
+	}
+	& .quick-input-list .monaco-list-row .monaco-keybinding-key { border-radius: 4px; font-family: var(--sf-font-code); font-size: 11px; }
+	& .quick-input-progress.monaco-progress-container { border-radius: 2px; }
+}
+
+/* Menus (title bar menus and context menus outside the editor). Not virtualized, so rows can grow. */
+& .monaco-menu-container .monaco-menu {
+	& .actions-container { padding: 6px 0; }
+	& .action-item .action-menu-item {
+		height: var(--sf-menu-row) !important;
+		margin: 0 6px !important;
+		border-radius: var(--sf-row-radius) !important;
+		outline: none !important;
+	}
+	/* The selected row's fill is the menu's focus indicator, as in the editor's own menus. */
+	& .action-item.focused .action-menu-item {
+		background-color: var(--vscode-menu-selectionBackground) !important;
+		color: var(--vscode-menu-selectionForeground) !important;
+		& :is(.action-label, .keybinding, .codicon) { color: inherit !important; }
+	}
+	& .action-menu-item :is(.action-label, .keybinding) { line-height: var(--sf-menu-row) !important; }
+	& .action-item .action-menu-item .keybinding { font-family: var(--sf-font-code); font-size: 11px; opacity: 1; }
+	& .action-label.separator { margin: 5px 12px !important; }
+}
+
+/* Tabs: shape only. The tab strip height belongs to the layout and is never changed. */
+& .tabs-container > .tab {
+	border-radius: var(--sf-tab-radius) var(--sf-tab-radius) 0 0;
+}
+
+/* Buttons, inputs, badges, checkboxes. */
+& :is(.monaco-button, .monaco-text-button, .extension-action) { border-radius: var(--sf-radius-sm) !important; }
+& :is(.monaco-inputbox, .monaco-select-box, .suggest-input-container, .settings-editor .search-container .monaco-inputbox) { border-radius: var(--sf-radius-sm) !important; }
+& :is(.monaco-count-badge, .badge-content, .activity-bar-badge .badge-content) { border-radius: var(--sf-radius-pill) !important; }
+& .monaco-custom-toggle.monaco-checkbox { border-radius: calc(var(--sf-radius-sm) / 2) !important; }
+
+/* Focus stays visible everywhere: never weaker than the editor's own ring. */
+& :focus-visible { outline-color: var(--vscode-focusBorder) !important; }
+
+/* --- Motion: one entrance per surface, only when the user allows motion. Nothing on the text surface. ---- */
+@media (--sf-motion) {
+	&.monaco-enable-motion :is(.quick-input-widget, .context-view.monaco-menu-container, .notification-toast-container, .monaco-dialog-box) {
+		animation: sf-rise var(--sf-duration) var(--sf-easing) both;
+	}
+}

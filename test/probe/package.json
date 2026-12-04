@@ -1,9 +1,16 @@
 {
   "name": "sixfold-probe",
+  "displayName": "Sixfold Probe (test only)",
   "publisher": "sixfold-test",
   "version": "0.0.0",
   "private": true,
   "engines": { "vscode": "^1.90.0" },
   "main": "./extension.cjs",
-  "activationEvents": ["onStartupFinished"]
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "sixfoldProbe.notify", "title": "Sixfold Probe: Notify" },
+      { "command": "sixfoldProbe.diff", "title": "Sixfold Probe: Open Diff" }
+    ]
+  }
 }

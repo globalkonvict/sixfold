@@ -9,3 +9,4 @@ dist/
 .wrangler/
 apps/site/public/lab/
 test-results/
+.scratch/

@@ -1,0 +1,85 @@
+/* Soft Serve: calm, tactile, low fatigue. Warm paper, pastel fills, pillowy islands with gaps, no hard borders.
+   Shape: 16px islands, pill tabs and rows, floating status pills. Depth: soft two-layer shadows. Motion: 180ms ease-out. */
+
+& {
+	--sf-island-gap: 8px;
+	--sf-island-radius: 16px;
+	--sf-island-shadow: 0 1px 2px rgba(74, 68, 88, 0.05), 0 6px 18px -6px rgba(74, 68, 88, 0.14);
+	--sf-float-radius: 20px;
+	--sf-float-border: 0 solid transparent;
+	--sf-row-radius: 999px;
+	--sf-row-inset: 8px;
+	--sf-menu-row: 32px;
+	--sf-tab-radius: 999px;
+}
+
+/* Pill tabs floating on the tab strip; the active one is the raised white pill. */
+& .tabs-container > .tab {
+	margin: 5px 3px 4px !important;
+	height: calc(100% - 9px) !important;
+	border: 0 !important;
+	padding-inline: 12px 6px !important;
+	&.active { background: var(--vscode-editorWidget-background) !important; box-shadow: var(--sf-shadow-sm); }
+	& > .tab-border-top-container, & > .tab-border-bottom-container { display: none !important; }
+}
+& .tabs-container { padding-inline-start: 6px; }
+& .title.tabs .editor-actions { padding-inline-end: 6px; }
+
+/* Activity bar: the active view is a pastel pill behind its icon, not a bar. */
+& .part.activitybar > .content :is(.composite-bar, .monaco-action-bar) .action-item {
+	& .action-label { border-radius: 14px; margin: 0 6px; }
+	&.checked .action-label { background-color: var(--vscode-list-inactiveSelectionBackground) !important; }
+	& .active-item-indicator::before { border-left-color: transparent !important; }
+}
+
+/* Side bar and panel: friendly headers, rounded selection inside the island. */
+& .monaco-list .monaco-list-row { border-radius: 10px; }
+& .part.sidebar .monaco-list .monaco-list-row { width: calc(100% - 8px) !important; left: 4px; }
+& .pane-header .title { font-weight: 700; }
+& .part.panel .composite.title .composite-bar .action-item .action-label {
+	border-radius: 999px;
+	padding: 2px 12px !important;
+	border: 0 !important;
+}
+& .part.panel .composite.title .composite-bar .action-item.checked .action-label {
+	background: var(--vscode-list-inactiveSelectionBackground);
+	color: var(--vscode-foreground) !important;
+}
+& .part.panel .composite.title .composite-bar .action-item .active-item-indicator { display: none; }
+
+/* Command palette: a pillow card with a big rounded search field; the selected row is a pastel pill. */
+& .quick-input-widget {
+	& .quick-input-header { padding: 12px 12px 8px !important; }
+	& .quick-input-box .monaco-inputbox {
+		border-radius: 999px !important;
+		padding: 5px 14px;
+		background: var(--vscode-input-background) !important;
+	}
+	& .quick-input-list .quick-input-list-entry .monaco-icon-label { padding-inline-start: 4px; }
+}
+
+/* Status bar: items become floating pills on the shell. Hit areas keep the full bar height. */
+& .part.statusbar {
+	padding-inline: 6px;
+	& .statusbar-item .statusbar-item-label {
+		border-radius: 999px;
+		padding: 0 9px !important;
+		margin: 2px 1px;
+		height: 18px !important;
+		line-height: 18px !important;
+	}
+	& .statusbar-item.has-background-color .statusbar-item-label, & .statusbar-item.remote-kind .statusbar-item-label { box-shadow: var(--sf-shadow-sm); }
+}
+
+/* Buttons are pills too. */
+& :is(.monaco-button, .monaco-text-button) { border-radius: 999px !important; }
+& .monaco-scrollable-element > .scrollbar > .slider { border-radius: 999px; }
+
+/* Title bar: the command center is a soft pill. */
+& .part.titlebar .command-center .command-center-center { border-radius: 999px !important; border-color: transparent !important; }
+
+@media (--sf-motion) {
+	&.monaco-enable-motion :is(.monaco-list-row, .tab, .statusbar-item-label, .action-menu-item) {
+		transition: background-color var(--sf-duration) var(--sf-easing), box-shadow var(--sf-duration) var(--sf-easing);
+	}
+}

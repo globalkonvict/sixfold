@@ -30,7 +30,7 @@ export async function launch({ executable, workspace = join(ROOT, 'test/fixture'
   // Spawning the binary directly makes the terminal responsible, and App Management then blocks the editor from patching itself.
   const app = process.platform === 'darwin' && executable.match(/^(.*?\.app)\//)?.[1];
   const proc = app
-    ? spawn('open', ['-n', '-a', app, '--env', 'SIXFOLD_LAUNCHED=1', ...Object.entries(env).filter(([k]) => k.startsWith('SIXFOLD_')).flatMap(([k, v]) => ['--env', `${k}=${v}`]), '--args', ...args], { stdio: 'ignore' })
+    ? spawn('open', ['-n', '-g', '-a', app, '--env', 'SIXFOLD_LAUNCHED=1', ...Object.entries(env).filter(([k]) => k.startsWith('SIXFOLD_')).flatMap(([k, v]) => ['--env', `${k}=${v}`]), '--args', ...args], { stdio: 'ignore' })
     : spawn(executable, args, { stdio: 'ignore', env });
   // Every exit path closes this instance: normal close, a thrown error, or the script itself crashing.
   const kill = () => killProfile(userData);
@@ -48,6 +48,12 @@ export async function launch({ executable, workspace = join(ROOT, 'test/fixture'
     if (!page) await new Promise((r) => setTimeout(r, 500));
   }
   if (!page) { kill(); throw new Error('no workbench window appeared'); }
+  // Same window size for every capture, whatever the screen.
+  try {
+    const session = await page.context().newCDPSession(page);
+    const { windowId } = await session.send('Browser.getWindowForTarget');
+    await session.send('Browser.setWindowBounds', { windowId, bounds: { left: 40, top: 40, width: 1440, height: 900, windowState: 'normal' } });
+  } catch { /* some builds do not expose window bounds */ }
   await page.waitForSelector('.monaco-workbench .part.editor', { timeout: 60000 }).catch((e) => { kill(); throw e; });
   const close = async () => {
     await browser.close().catch(() => {});
