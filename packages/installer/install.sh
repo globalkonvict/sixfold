@@ -71,7 +71,7 @@ printf '%s\n' "$CLIS" | while IFS= read -r c; do
   say "Installing into $c"
   # Antigravity IDE's CLI crashes on about 2 runs in 5 ("... is NOT registered"); retry that crash only.
   n=0
-  until out="$("$c" --install-extension "sixfold-themes-$VERSION.vsix" --install-extension "sixfold-$VERSION.vsix" --force 2>&1)"; do
+  until out="$("$c" --install-extension "sixfold-themes-$VERSION.vsix" --install-extension "sixfold-$VERSION.vsix" --force 2>&1 </dev/null)"; do # stdin is the editor list
     n=$((n + 1))
     case "$out" in *"is NOT registered"*) [ "$n" -lt 5 ] && continue ;; esac
     printf '%s\n' "$out"; say "Installing into $c failed. Nothing else was changed."; exit 1
