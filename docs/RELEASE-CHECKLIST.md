@@ -29,7 +29,8 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
   - `SITE_URL`.
 - [ ] `npm view sixfold`: confirm the package name is still free.
 - [ ] Look over the landing site and `apps/site/DESIGN.md`. The visual direction was chosen and reviewed without a round of your feedback.
-- [ ] Optional, on a spare machine or VM: check Cursor by hand. Install both VSIX files from the Extensions view, apply, then Remove. Record the result in COMPATIBILITY. The harness cannot drive Cursor (D13).
+- [x] Cursor 3.33.23: the preset and skin apply, and uninstall and rollback restore the folder byte-for-byte (round-trip routes 2 and 3).
+- [ ] Cursor by hand: open it with the full makeover and look at each theme, including Cursor's agent panels. Run **Sixfold: Remove Full Makeover**. Record the result in COMPATIBILITY. The harness can't see Cursor's window (D13).
 
 ## 1.0
 
@@ -39,7 +40,7 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
   - [ ] `install.ps1` by both routes (with Node.js and without).
   - [ ] Layer 3 on a per-user VS Code install (`%LOCALAPPDATA%\Programs`): apply, Remove, rollback.
   - [ ] A system-wide install (`Program Files`) fails with the read-only message.
-- [ ] **Cursor:** a full manual round trip (D13), recorded in COMPATIBILITY.
+- [ ] **Cursor:** the hand check above, plus the re-apply notice after a real Cursor update.
 - [ ] **Devin Desktop (formerly Windsurf)** and **VS Code Insiders:** read their `product.json`, then a round trip.
 - [ ] **A real editor update:** keep an older private copy patched, update it in place, and confirm the Re-apply notice. Route 4 simulates this by putting the original `workbench.html` back.
 - [ ] **Linux packages:** check that Snap and Flatpak installs fail with the documented message, and that a `.tar.gz` install works.

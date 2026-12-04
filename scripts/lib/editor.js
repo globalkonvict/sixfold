@@ -15,7 +15,7 @@ export async function editorExecutable(version = process.env.VSCODE_VERSION || '
 export async function launch({ executable, workspace = join(ROOT, 'test/fixture'), profile = 'harness', extensions = [], settings, cdp = true, fresh = true, port = 9333 + Math.floor(Math.random() * 500) } = {}) {
   executable ??= await editorExecutable();
   // Never attach to someone else's debugging port: pick another if anything already answers on it.
-  while (await fetch(`http://127.0.0.1:${port}/json/version`).then(() => true, () => false)) port++;
+  while (cdp && await fetch(`http://127.0.0.1:${port}/json/version`).then(() => true, () => false)) port++;
   const userData = join(TEST_DIR, 'profiles', profile, 'user-data');
   const extDir = join(TEST_DIR, 'profiles', profile, 'extensions');
   if (fresh) rmSync(join(TEST_DIR, 'profiles', profile), { recursive: true, force: true });
@@ -23,7 +23,9 @@ export async function launch({ executable, workspace = join(ROOT, 'test/fixture'
   mkdirSync(extDir, { recursive: true });
   if (settings) (await import('node:fs')).writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(settings, null, 2));
   const args = [
-    `--user-data-dir=${userData}`, `--extensions-dir=${extDir}`, `--remote-debugging-port=${port}`,
+    `--user-data-dir=${userData}`, `--extensions-dir=${extDir}`,
+    // Only when Playwright attaches: release builds of some forks (Cursor) refuse to start with a debugger switch.
+    ...(cdp ? [`--remote-debugging-port=${port}`] : []),
     '--skip-welcome', '--skip-release-notes', '--disable-workspace-trust', '--disable-updates', '--disable-telemetry',
     ...extensions.map((p) => `--extensionDevelopmentPath=${p}`), workspace,
   ];

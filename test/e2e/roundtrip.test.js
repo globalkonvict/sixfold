@@ -59,6 +59,11 @@ const html = () => readFileSync(join(workbenchDir, 'workbench.html'), 'utf8');
 const state = () => JSON.parse(readFileSync(join(HOME, `${appName}.json`), 'utf8'));
 const pending = (request) => { mkdirSync(HOME, { recursive: true }); writeFileSync(join(HOME, `pending-${appName}.json`), JSON.stringify(request)); };
 const settingsOf = (userData) => JSON.parse(readFileSync(join(userData, 'User/settings.json'), 'utf8'));
+// Every key Sixfold can write. Restored means: these and every baseline key are back to the baseline. Keys the editor
+// adds by itself on first start (Cursor writes window.autoDetectColorScheme and its own cursor.* keys) are not ours.
+const SIXFOLD_KEYS = new Set(['workbench.colorTheme', 'workbench.colorCustomizations', 'editor.tokenColorCustomizations', 'editor.semanticTokenColorCustomizations',
+  ...Object.values(JSON.parse(readFileSync(join(MAKEOVER, 'presets.json'), 'utf8')).themes).flatMap((t) => Object.keys(t.settings))]);
+const settingsRestored = (s) => [...new Set([...Object.keys(baseline), ...SIXFOLD_KEYS])].every((k) => isDeepStrictEqual(s[k], baseline[k]));
 
 assert.ok(!html().includes('sixfold:start'), `the private copy is already patched; run "npx sixfold rollback --app ${appRoot}" first`);
 const original = hashTree(workbenchDir);
@@ -100,11 +105,11 @@ test('route 1: hand-off apply, live skin, Remove command restores everything', {
 
     await runCommand(page, 'Sixfold: Remove Full Makeover');
     await until('Remove to finish', () => !state().layer3 && !state().layer2 && !html().includes('sixfold:start'));
-    await until('settings to be restored', () => isDeepStrictEqual(settingsOf(ed.userData), baseline));
+    await until('settings to be restored', () => settingsRestored(settingsOf(ed.userData)));
   } finally { await ed.close(); }
 
   assert.equal(hashTree(workbenchDir), original, 'workbench folder byte-identical after Remove');
-  assert.deepEqual(settingsOf(join(TEST_DIR, 'profiles/roundtrip/user-data')), baseline);
+  assert.ok(settingsRestored(settingsOf(join(TEST_DIR, 'profiles/roundtrip/user-data'))), 'settings as they were');
 });
 
 test('route 2: installed VSIX, uninstall hook restores everything', { timeout: 300_000 }, async () => {
@@ -135,7 +140,7 @@ test('route 2: installed VSIX, uninstall hook restores everything', { timeout: 3
   cli('--uninstall-extension', 'globalkonvict.sixfold');
   // VS Code marks an uninstalled extension obsolete, then deletes it and runs its vscode:uninstall hook during the
   // shared process clean-up of a later start. Restart (one window at a time) until the hook has run.
-  const restored = () => !html().includes('sixfold:start') && !existsSync(join(workbenchDir, 'sixfold')) && isDeepStrictEqual(settingsOf(userData), baseline);
+  const restored = () => !html().includes('sixfold:start') && !existsSync(join(workbenchDir, 'sixfold')) && settingsRestored(settingsOf(userData));
   for (let i = 0; i < 3 && !restored(); i++) {
     ed = await launch({ executable: exe, profile: 'uninstall', fresh: false, cdp: false });
     try { await until('the uninstall hook', restored, 40_000); } catch { /* try one more restart */ } finally { await ed.close(); }
@@ -171,7 +176,7 @@ test('route 3: npx sixfold install, editor applies on start, rollback/uninstall 
   assert.equal(settingsOf(userData)['editor.fontFamily'].split(',')[0], "'JetBrains Mono'");
 
   const rb = sixfold('rollback');
-  assert.ok(isDeepStrictEqual(settingsOf(userData), baseline), `rollback restored the settings\n${rb.stdout}${rb.stderr}`);
+  assert.ok(settingsRestored(settingsOf(userData)), `rollback restored the settings\n${rb.stdout}${rb.stderr}`);
   if (html().includes('sixfold:start')) {
     assert.match(rb.stdout, /App Management/, 'a refused rollback explains the macOS fix');
     assert.equal(sixfold('uninstall').status, 0);
@@ -182,7 +187,7 @@ test('route 3: npx sixfold install, editor applies on start, rollback/uninstall 
     }
   }
   assert.equal(hashTree(workbenchDir), original, 'workbench folder byte-identical');
-  assert.ok(isDeepStrictEqual(settingsOf(userData), baseline), 'settings as they were');
+  assert.ok(settingsRestored(settingsOf(userData)), 'settings as they were');
   assert.equal(existsSync(realStateDir), realStateBefore, 'nothing written to the real ~/.sixfold');
 });
 
@@ -219,7 +224,7 @@ test('route 4: an editor update removes the skin, one click re-applies it', { ti
 
     await runCommand(page, 'Sixfold: Remove Full Makeover');
     await until('Remove to finish', () => !state().layer3 && !state().layer2 && !html().includes('sixfold:start'));
-    await until('settings to be restored', () => isDeepStrictEqual(settingsOf(ed.userData), baseline));
+    await until('settings to be restored', () => settingsRestored(settingsOf(ed.userData)));
   } finally { await ed.close(); }
   assert.equal(hashTree(workbenchDir), original, 'workbench folder byte-identical after Remove');
   assert.equal(existsSync(realStateDir), realStateBefore, 'nothing written to the real ~/.sixfold');

@@ -97,6 +97,8 @@ Extension B writes presets with `WorkspaceConfiguration.update(..., Configuratio
 
 Cursor 3.33.23 release builds reject `--remote-debugging-port` ("Debugger switches work only in development builds"), and the build did not run a development extension from an isolated profile. Cursor facts in `COMPATIBILITY.md` come from its `product.json`; behaviour has to be checked by hand. The downloaded bundle is named `Grok Build.app`, but its `product.json` identifies Cursor 3.33.23.
 
+Update (2026-12-04): the harness now leaves out the debugger switch when it does not attach (`launch({ cdp: false })`). With that, Cursor starts with an isolated profile and installed VSIX files, and the two round-trip routes that only watch files pass (installed VSIX with the uninstall hook; `npx sixfold` with rollback). Anything that needs to see or drive the window still has to be done by hand: the live skin check, the Remove command, the re-apply notice, and captures.
+
 ## D14. Five color keys are left unset on purpose (2026-12-04)
 
 `editor.findMatchForeground`, `editor.findMatchHighlightForeground`, `editor.selectionForeground`, `editorBracketMatch.foreground` and `terminal.selectionForeground` are declared in `scripts/lib/color-map.js` with no value. Setting a foreground on these replaces syntax colors with one flat color inside every match or selection, which destroys the token colors that the contrast checks were run against. The build lists them as intentionally unset, so coverage stays complete: every other key is set explicitly.
