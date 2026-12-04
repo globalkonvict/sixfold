@@ -96,3 +96,46 @@ Extension B writes presets with `WorkspaceConfiguration.update(..., Configuratio
 ## D13. Cursor cannot be driven by the harness (2026-12-04)
 
 Cursor 3.33.23 release builds reject `--remote-debugging-port` ("Debugger switches work only in development builds"), and the build did not run a development extension from an isolated profile. Cursor facts in `COMPATIBILITY.md` come from its `product.json`; behaviour has to be checked by hand. The downloaded bundle is named `Grok Build.app`, but its `product.json` identifies Cursor 3.33.23.
+
+## D14. Five color keys are left unset on purpose (2026-12-04)
+
+`editor.findMatchForeground`, `editor.findMatchHighlightForeground`, `editor.selectionForeground`, `editorBracketMatch.foreground` and `terminal.selectionForeground` are declared in `scripts/lib/color-map.js` with no value. Setting a foreground on these replaces syntax colors with one flat color inside every match or selection, which destroys the token colors that the contrast checks were run against. The build lists them as intentionally unset, so coverage stays complete: every other key is set explicitly.
+
+## D15. Liquid's aurora is static (2026-12-04)
+
+The brief asks for a "slow aurora". Anything that moves behind a `backdrop-filter` makes the editor recompute the blur every frame, and that is the effects-budget risk the brief names. The aurora is a fixed set of gradients on the workbench. Depth comes from blur, the specular top edge and the dimmed workbench behind the palette. When blur is off (`sixfold.effects.blur`, the reduce-transparency switch), every surface is opaque and the aurora is hidden.
+
+## D16. Noble Gas accents are one theme with theme-scoped customizations (2026-12-04)
+
+Noble Gas ships as a single color theme whose default accent is Krypton. The other accents are a setting, `sixfold.nobleGas.accent`. Extension B writes the accent's color, token and semantic-token diffs into `workbench.colorCustomizations`, `editor.tokenColorCustomizations` and `editor.semanticTokenColorCustomizations`, scoped to `[Sixfold Noble Gas]`. Remove puts back exactly those scoped entries (`variantSnapshot`), and leaves the user's own customizations for other themes untouched. `npm run check` runs the contrast and color-vision checks on every accent variant. This keeps the theme picker at six entries, and Layer 1 alone still shows a complete Krypton theme.
+
+## D17. Islands follow the editor's layout mode (2026-12-04)
+
+VS Code 1.14x ships "modern UI" with floating panels: the editor draws its own cards and lays them out in script. The skin there must never change a size that script measures.
+
+- **Gap.** The gap between cards comes from the preset, through the official `workbench.sizeCustomizations` › `panels.spacing` setting (range 0–16). Overriding `--vscode-panels-spacing` in CSS would desync the editor's inline `calc(100% - …)` heights. The values are Soft Serve 8, Blockprint 8, Liquid 8, Noble Gas 6, Afterglow 4 and Hardwire 0 (a seamless HUD). Editors without the setting skip it (Layer 2 skips unknown keys).
+- **Radius.** The editor emits each derived size token as a value, not a reference. So `base.css` overrides every card token (`--vscode-editorArea-cornerRadius`, `--vscode-toolsPanel-cornerRadius`, `--vscode-primarySideBar-cornerRadius` and the others), not only `--vscode-cornerRadius-large`. `workbench.sizeCustomizations` is global and cannot be scoped to a theme, so radius stays in the skin, where it switches live with the theme.
+- **Edge and depth.** These are set on the cards themselves (`--modern-ui-floating-card-border-color`, `border-width`, `box-shadow`).
+- **Classic layout** (older editors and forks without floating panels). An overlay with `pointer-events: none` rounds each part and draws its edge ring. It paints over only the corner pixels outside the radius, never a scroll bar or a part's edge. An earlier version inset the overlay to fake gaps, but that covered the outer few pixels of every part, so it was removed after the design review.
+
+## D18. The uninstall hook runs on a later start (2026-12-04)
+
+Uninstalling from the CLI or the Extensions view only marks the extension obsolete. A later start of the editor deletes the extension and runs its `vscode:uninstall` script, in a forked Node with a 5-second limit, during the shared process's clean-up. So `dist/uninstall.js` does only synchronous file work: it restores `workbench.html` and the settings it wrote, then clears the state. The round-trip test (route 2) restarts the private copy, one window at a time, until the hook has run. The hook's `process.execPath` may be a nested `Helper.app`, so the app root is taken from the outermost `.app` in the path.
+
+## D19. `jsonc-parser` is bundled from its ES module build (2026-12-04)
+
+The UMD build of `jsonc-parser` loads its parts with dynamic `require` calls that esbuild cannot see, so the bundled uninstall hook crashed with "Cannot find module './impl/format'". `scripts/bundle.js` sets `mainFields: ['module', 'main']`, so the ES module build is bundled whole. Extension B still has no runtime dependencies outside its bundle.
+
+## D20. How the harness drives the editor (2026-12-04)
+
+- **Theme switches.** Captures switch themes by editing the profile's `settings.json`, as a user would. The theme picker proved unreliable to drive across six themes.
+- **Startup theme.** In VS Code 1.149, a development host that loads *only* the declarative theme extension ignores the `workbench.colorTheme` in its startup `settings.json`, and lands on the extension's first dark theme. With extension B loaded as well, the startup theme is honored. Relaunching an existing profile also restores the chosen theme, as the round-trip test checks for Soft Serve. This applies to `--extensionDevelopmentPath` launches only; it is not a claim about installed extensions. The harness always loads both extensions.
+- **Debugging port.** The harness never attaches to a debugging port it did not open. Before launching, it skips any port that already answers.
+- **One window at a time.** Every run closes its window, and every script checks that no test editor process is left.
+
+## D21. Product icons are drawn in code; file icons are recommended, not shipped (2026-12-04)
+
+- **The product icon set.** *Sixfold Icons* is 71 original glyphs mapped to 76 codicon ids: activity bar, view and tab actions, chevrons, search, source control, debug, notifications and layout toggles. It is drawn as geometry in `scripts/icons.js` (16-unit grid, one 1.25 stroke, square ends) and compiled to WOFF with `svg2ttf` and `ttf2woff` (MIT). There are two house marks: a 45° fold cut on the top-right corner of every container, and hexagons where codicons use circles. Error, warning and info differ by outline (octagon, triangle, circle), so they never rely on color. Icons the set doesn't draw fall back to the editor's codicons. Nothing is traced or copied from another set.
+- **File icons.** A custom file icon set (a stretch goal in the brief) is not shipped. The preset doesn't set `workbench.iconTheme`, because Sixfold never installs a third-party extension on the user's behalf. The README recommends sets that are on both the Visual Studio Marketplace and Open VSX (checked 2026-12-04):
+  - *Symbols* (`miguelsolorio.symbols`), quiet and monochrome, for Soft Serve, Noble Gas and Liquid.
+  - *Material Icon Theme* (`PKief.material-icon-theme`), flat and solid, for Blockprint, Hardwire and Afterglow.
