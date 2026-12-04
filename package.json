@@ -14,10 +14,12 @@
     "esbuild": "^0.28.2",
     "jsonc-parser": "^3.3.1",
     "ovsx": "^1.4.0",
-    "playwright-core": "^1.65.2"
+    "playwright-core": "^1.65.2",
+    "svg2ttf": "^6.1.0",
+    "ttf2woff": "^3.0.0"
   },
   "scripts": {
-    "build": "node scripts/build.js && node scripts/bundle.js",
+    "build": "node scripts/build.js && node scripts/icons.js && node scripts/bundle.js",
     "check": "node scripts/check.js",
     "test": "node --test test/unit/ && node scripts/check.js",
     "test:roundtrip": "node --test test/e2e/roundtrip.test.js",
@@ -26,6 +28,10 @@
     "screenshots": "node scripts/screenshots.js",
     "package": "npm run build && node scripts/package.js",
     "sync-color-keys": "node scripts/sync-color-keys.js",
-    "fetch-fonts": "node scripts/fetch-fonts.js"
+    "fetch-fonts": "node scripts/fetch-fonts.js",
+    "icons": "node scripts/icons.js",
+    "montage": "node scripts/montage.js",
+    "make-icon": "node scripts/make-icon.js",
+    "unpatch-test-copy": "node scripts/unpatch-test-copy.js"
   }
 }

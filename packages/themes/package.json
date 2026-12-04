@@ -30,7 +30,8 @@
     "cyberpunk",
     "synthwave",
     "neon",
-    "glass"
+    "glass",
+    "product icon theme"
   ],
   "galleryBanner": {
     "color": "#FBF6F0",
@@ -67,6 +68,13 @@
         "label": "Sixfold Liquid",
         "uiTheme": "vs-dark",
         "path": "./themes/liquid.json"
+      }
+    ],
+    "productIconThemes": [
+      {
+        "id": "sixfold-icons",
+        "label": "Sixfold Icons",
+        "path": "./icons/sixfold-icons.json"
       }
     ]
   }
