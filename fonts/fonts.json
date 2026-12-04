@@ -1,0 +1,116 @@
+{
+  "$comment": "Single source for bundled fonts. scripts/fetch-fonts.js downloads them; every family keeps its own licence file.",
+  "families": {
+    "Nunito": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/nunito",
+      "files": {
+        "Nunito.ttf": "gf:ofl/nunito/Nunito[wght].ttf",
+        "Nunito-Italic.ttf": "gf:ofl/nunito/Nunito-Italic[wght].ttf",
+        "OFL.txt": "gf:ofl/nunito/OFL.txt"
+      }
+    },
+    "Maple Mono": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/subframe7536/maple-font/releases/tag/v7.9",
+      "files": {
+        "MapleMono.ttf": "https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-Variable.zip#MapleMono[wght].ttf",
+        "MapleMono-Italic.ttf": "https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-Variable.zip#MapleMono-Italic[wght].ttf",
+        "OFL.txt": "https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-Variable.zip#LICENSE.txt"
+      }
+    },
+    "Space Grotesk": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk",
+      "files": {
+        "SpaceGrotesk.ttf": "gf:ofl/spacegrotesk/SpaceGrotesk[wght].ttf",
+        "OFL.txt": "gf:ofl/spacegrotesk/OFL.txt"
+      }
+    },
+    "Space Mono": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/spacemono",
+      "files": {
+        "SpaceMono-Regular.ttf": "gf:ofl/spacemono/SpaceMono-Regular.ttf",
+        "SpaceMono-Bold.ttf": "gf:ofl/spacemono/SpaceMono-Bold.ttf",
+        "SpaceMono-Italic.ttf": "gf:ofl/spacemono/SpaceMono-Italic.ttf",
+        "SpaceMono-BoldItalic.ttf": "gf:ofl/spacemono/SpaceMono-BoldItalic.ttf",
+        "OFL.txt": "gf:ofl/spacemono/OFL.txt"
+      }
+    },
+    "Chakra Petch": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/chakrapetch",
+      "files": {
+        "ChakraPetch-Regular.ttf": "gf:ofl/chakrapetch/ChakraPetch-Regular.ttf",
+        "ChakraPetch-Medium.ttf": "gf:ofl/chakrapetch/ChakraPetch-Medium.ttf",
+        "ChakraPetch-SemiBold.ttf": "gf:ofl/chakrapetch/ChakraPetch-SemiBold.ttf",
+        "ChakraPetch-Bold.ttf": "gf:ofl/chakrapetch/ChakraPetch-Bold.ttf",
+        "OFL.txt": "gf:ofl/chakrapetch/OFL.txt"
+      }
+    },
+    "JetBrains Mono": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
+      "files": {
+        "JetBrainsMono.ttf": "gf:ofl/jetbrainsmono/JetBrainsMono[wght].ttf",
+        "JetBrainsMono-Italic.ttf": "gf:ofl/jetbrainsmono/JetBrainsMono-Italic[wght].ttf",
+        "OFL.txt": "gf:ofl/jetbrainsmono/OFL.txt"
+      }
+    },
+    "Sora": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/sora",
+      "files": {
+        "Sora.ttf": "gf:ofl/sora/Sora[wght].ttf",
+        "OFL.txt": "gf:ofl/sora/OFL.txt"
+      }
+    },
+    "Commit Mono": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/eigilnikolajsen/commit-mono/releases/tag/v1.143",
+      "files": {
+        "CommitMono-400-Regular.ttf": "https://github.com/eigilnikolajsen/commit-mono/releases/download/v1.143/CommitMono-1.143.zip#CommitMono-1.143/ttfautohint/CommitMono-400-Regular.ttf",
+        "CommitMono-700-Regular.ttf": "https://github.com/eigilnikolajsen/commit-mono/releases/download/v1.143/CommitMono-1.143.zip#CommitMono-1.143/ttfautohint/CommitMono-700-Regular.ttf",
+        "CommitMono-400-Italic.ttf": "https://github.com/eigilnikolajsen/commit-mono/releases/download/v1.143/CommitMono-1.143.zip#CommitMono-1.143/ttfautohint/CommitMono-400-Italic.ttf",
+        "CommitMono-700-Italic.ttf": "https://github.com/eigilnikolajsen/commit-mono/releases/download/v1.143/CommitMono-1.143.zip#CommitMono-1.143/ttfautohint/CommitMono-700-Italic.ttf",
+        "OFL.txt": "https://github.com/eigilnikolajsen/commit-mono/releases/download/v1.143/CommitMono-1.143.zip#CommitMono-1.143/license.txt"
+      }
+    },
+    "Outfit": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/outfit",
+      "files": {
+        "Outfit.ttf": "gf:ofl/outfit/Outfit[wght].ttf",
+        "OFL.txt": "gf:ofl/outfit/OFL.txt"
+      }
+    },
+    "Victor Mono": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/victormono",
+      "files": {
+        "VictorMono.ttf": "gf:ofl/victormono/VictorMono[wght].ttf",
+        "VictorMono-Italic.ttf": "gf:ofl/victormono/VictorMono-Italic[wght].ttf",
+        "OFL.txt": "gf:ofl/victormono/OFL.txt"
+      }
+    },
+    "Instrument Sans": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/instrumentsans",
+      "files": {
+        "InstrumentSans.ttf": "gf:ofl/instrumentsans/InstrumentSans[wdth,wght].ttf",
+        "InstrumentSans-Italic.ttf": "gf:ofl/instrumentsans/InstrumentSans-Italic[wdth,wght].ttf",
+        "OFL.txt": "gf:ofl/instrumentsans/OFL.txt"
+      }
+    },
+    "Geist Mono": {
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/geistmono",
+      "files": {
+        "GeistMono.ttf": "gf:ofl/geistmono/GeistMono[wght].ttf",
+        "GeistMono-Italic.ttf": "gf:ofl/geistmono/GeistMono-Italic[wght].ttf",
+        "OFL.txt": "gf:ofl/geistmono/OFL.txt"
+      }
+    }
+  }
+}

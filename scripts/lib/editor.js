@@ -1,0 +1,76 @@
+// Launch a private editor copy (never the user's install) with CDP and connect Playwright to it.
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { chromium } from 'playwright-core';
+import { downloadAndUnzipVSCode } from '@vscode/test-electron';
+
+export const ROOT = resolve(import.meta.dirname, '../..');
+export const TEST_DIR = join(ROOT, '.vscode-test');
+
+export async function editorExecutable(version = process.env.VSCODE_VERSION || 'stable') {
+  return process.env.SIXFOLD_EDITOR || downloadAndUnzipVSCode(version);
+}
+
+export async function launch({ executable, workspace = join(ROOT, 'test/fixture'), profile = 'harness', extensions = [], settings, cdp = true, port = 9333 + Math.floor(Math.random() * 500) } = {}) {
+  executable ??= await editorExecutable();
+  const userData = join(TEST_DIR, 'profiles', profile, 'user-data');
+  const extDir = join(TEST_DIR, 'profiles', profile, 'extensions');
+  rmSync(join(TEST_DIR, 'profiles', profile), { recursive: true, force: true });
+  mkdirSync(join(userData, 'User'), { recursive: true });
+  mkdirSync(extDir, { recursive: true });
+  if (settings) (await import('node:fs')).writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(settings, null, 2));
+  const args = [
+    `--user-data-dir=${userData}`, `--extensions-dir=${extDir}`, `--remote-debugging-port=${port}`,
+    '--skip-welcome', '--skip-release-notes', '--disable-workspace-trust', '--disable-updates', '--disable-telemetry',
+    ...extensions.map((p) => `--extensionDevelopmentPath=${p}`), workspace,
+  ];
+  const env = { ...process.env, ELECTRON_RUN_AS_NODE: undefined };
+  // macOS: launch through LaunchServices so the editor is its own "responsible process", as when a user opens it from the Dock.
+  // Spawning the binary directly makes the terminal responsible, and App Management then blocks the editor from patching itself.
+  const app = process.platform === 'darwin' && executable.match(/^(.*?\.app)\//)?.[1];
+  const proc = app
+    ? spawn('open', ['-n', '-a', app, '--env', 'SIXFOLD_LAUNCHED=1', ...Object.entries(env).filter(([k]) => k.startsWith('SIXFOLD_')).flatMap(([k, v]) => ['--env', `${k}=${v}`]), '--args', ...args], { stdio: 'ignore' })
+    : spawn(executable, args, { stdio: 'ignore', env });
+  // Every exit path closes this instance: normal close, a thrown error, or the script itself crashing.
+  const kill = () => killProfile(userData);
+  process.once('exit', kill);
+  if (!cdp) return { proc, userData, extDir, close: async () => { kill(); process.off('exit', kill); } };
+  let browser;
+  for (let i = 0; i < 60 && !browser; i++) {
+    await new Promise((r) => setTimeout(r, 500));
+    browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch(() => undefined);
+  }
+  if (!browser) { kill(); throw new Error(`${executable} did not open a debugging port (some forks, e.g. Cursor, disable it)`); }
+  let page;
+  for (let i = 0; i < 60 && !page; i++) {
+    page = browser.contexts().flatMap((c) => c.pages()).find((p) => p.url().includes('workbench.html'));
+    if (!page) await new Promise((r) => setTimeout(r, 500));
+  }
+  if (!page) { kill(); throw new Error('no workbench window appeared'); }
+  await page.waitForSelector('.monaco-workbench .part.editor', { timeout: 60000 }).catch((e) => { kill(); throw e; });
+  const close = async () => {
+    await browser.close().catch(() => {});
+    kill();
+    process.off('exit', kill);
+  };
+  return { page, browser, proc, close, userData, extDir };
+}
+
+export async function runCommand(page, label) {
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+Shift+P' : 'Control+Shift+P');
+  await page.waitForSelector('.quick-input-widget:not([style*="display: none"]) input');
+  await page.keyboard.type(label, { delay: 5 });
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Enter');
+}
+
+/** Kill every process (main and helpers) started with this profile, then confirm none is left. */
+export function killProfile(userData) {
+  spawnSync('pkill', ['-f', userData]);
+  for (let i = 0; i < 20; i++) {
+    if (spawnSync('pgrep', ['-f', userData]).status !== 0) return;
+    spawnSync('sleep', ['0.25']);
+  }
+  spawnSync('pkill', ['-9', '-f', userData]);
+}

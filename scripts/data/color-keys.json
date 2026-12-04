@@ -1,0 +1,4949 @@
+{
+ "editors": {
+  "Antigravity IDE 1.107.0": {
+   "appRoot": "<repo>/.vscode-test/forks/antigravity/Antigravity IDE.app/Contents/Resources/app",
+   "count": 904
+  },
+  "VSCodium 1.143.1": {
+   "appRoot": "<repo>/.vscode-test/forks/vscodium/VSCodium.app/Contents/Resources/app",
+   "count": 984
+  },
+  "Visual Studio Code 1.149.0": {
+   "appRoot": "<repo>/.vscode-test/vscode-darwin-arm64-1.149.0/Visual Studio Code.app/Contents/Resources/app",
+   "count": 1005
+  }
+ },
+ "keys": {
+  "actionBar.toggledBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activeSessionView.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activeSessionView.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.activeFocusBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.dropBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBar.inactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarBadge.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarBadge.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarTop.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarTop.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarTop.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarTop.dropBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarTop.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityBarTop.inactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityErrorBadge.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityErrorBadge.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityWarningBadge.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "activityWarningBadge.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentFeedbackEditorWidget.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentFeedbackEditorWidget.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentFeedbackInputWidget.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agents.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsActivityBar.background": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsActivityBar.border": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsBadge.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsBadge.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsBottomPanel.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsCard.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsChatInput.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsChatInput.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsChatInput.focusBorder": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsChatInput.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsChatInput.placeholderForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsCIBanner.border": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsCIBanner.buttonBackground": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsCIBanner.buttonForeground": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsCIBanner.buttonHoverBackground": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsCIBanner.iconForeground": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsDetail.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentSessionNeedsInput.foreground": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentSessionReadIndicator.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentSessionSelectedBadge.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentSessionSelectedUnfocusedBadge.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsGradient.tintColor": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsNewSessionButton.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsNewSessionButton.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsNewSessionButton.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsNewSessionButton.hoverBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsPanel.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsPanel.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsPanel.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentStatusIndicator.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsUnreadBadge.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsUnreadBadge.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsUpdateButton.downloadedBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsUpdateButton.downloadingBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsVoice.speakingBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsVoice.speakingForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "agentsWindowGraphic.orange": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "badge.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "badge.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "banner.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "banner.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "banner.iconForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "breadcrumb.activeSelectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "breadcrumb.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "breadcrumb.focusForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "breadcrumb.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "breadcrumbPicker.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "browser.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.secondaryBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.secondaryBorder": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.secondaryForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.secondaryHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "button.separator": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chart.axis": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chart.guide": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chart.line": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.blue": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.green": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.lines": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.orange": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.purple": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.red": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "charts.yellow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.avatarBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.avatarForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.checkpointSeparator": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.dictationActiveMicGlow": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.editedFileForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.findMatchBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.findMatchHighlightBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.fusionBadgeGradientEnd": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.fusionBadgeGradientStart": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.inputWorkingBorderColor1": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.linesAddedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.linesRemovedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.mcpCompatibilityWarningForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.requestBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.requestBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.requestBubbleBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.requestBubbleHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.requestCodeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.sessionStateIndicator.inProgressBorder": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.sessionStateIndicator.needsInputBorder": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.sessionStateIndicator.unvisitedBorder": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.slashCommandBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.slashCommandForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.statusBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.thinkingShimmer": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.voiceGlowBaseColor": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.voiceListeningGlow": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.voiceSpeakingGlow": [
+   "VSCodium 1.143.1"
+  ],
+  "chat.workingProgressInsidersIconForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chat.workingProgressStableIconForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "chatManagement.sashBorder": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "checkbox.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "checkbox.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "checkbox.disabled.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "checkbox.disabled.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "checkbox.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "checkbox.selectBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "checkbox.selectBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.debuggingBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.inactiveBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commandCenter.inactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commentsView.resolvedIcon": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "commentsView.unresolvedIcon": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "confetti.color1": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "confetti.color2": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "confetti.color3": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "confetti.color4": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "confetti.color5": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "confetti.color6": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "contrastActiveBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "contrastBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugConsole.errorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugConsole.infoForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugConsole.sourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugConsole.warningForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugConsoleInputIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugExceptionWidget.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugExceptionWidget.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.breakpointCurrentStackframeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.breakpointDisabledForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.breakpointForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.breakpointStackframeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.breakpointUnverifiedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.continueForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.disconnectForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.pauseForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.restartForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.startForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.stepBackForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.stepIntoForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.stepOutForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.stepOverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugIcon.stopForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugTokenExpression.boolean": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugTokenExpression.error": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugTokenExpression.name": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugTokenExpression.number": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugTokenExpression.string": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugTokenExpression.type": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugTokenExpression.value": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugToolBar.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugToolBar.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugView.exceptionLabelBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugView.exceptionLabelForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugView.stateLabelBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugView.stateLabelForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "debugView.valueChangedHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "descriptionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.characterDeletionHighlight": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.characterInsertionHighlight": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.diagonalFill": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.insertedLineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.insertedTextBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.insertedTextBackgroundDarker": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.insertedTextBackgroundFallback": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.insertedTextBackgroundLighter": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.insertedTextBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.move.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.moveActive.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.removedLineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.removedTextBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.removedTextBackgroundDarker": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.removedTextBackgroundFallback": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.removedTextBackgroundLighter": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "diffEditor.removedTextBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.unchangedCodeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.unchangedRegionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.unchangedRegionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditor.unchangedRegionShadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditorGutter.insertedLineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditorGutter.removedLineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditorOverview.insertedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "diffEditorOverview.removedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "disabledForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "dropdown.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "dropdown.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "dropdown.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "dropdown.listBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.compositionBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findMatchBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findMatchBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findMatchForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findMatchHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findMatchHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findMatchHighlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findRangeHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.findRangeHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.focusedStackFrameHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.foldBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.foldPlaceholderForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.hoverHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.inactiveLineHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.inactiveSelectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.inlineValuesBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.inlineValuesForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.lineHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.lineHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.linkedEditingBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.placeholder.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.rangeHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.rangeHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.selectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.selectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.selectionHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.selectionHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.snippetFinalTabstopHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.snippetFinalTabstopHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.snippetTabstopHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.snippetTabstopHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.stackFrameHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.symbolHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.symbolHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.wordHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.wordHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.wordHighlightStrongBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.wordHighlightStrongBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.wordHighlightTextBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editor.wordHighlightTextBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorActionList.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorActionList.focusBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorActionList.focusForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorActionList.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketHighlight.foreground1": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketHighlight.foreground2": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketHighlight.foreground3": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketHighlight.foreground4": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketHighlight.foreground5": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketHighlight.foreground6": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketHighlight.unexpectedBracket.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketMatch.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketMatch.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketMatch.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.activeBackground1": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.activeBackground2": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.activeBackground3": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.activeBackground4": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.activeBackground5": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.activeBackground6": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.background1": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.background2": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.background3": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.background4": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.background5": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorBracketPairGuide.background6": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCodeLens.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCommentsWidget.rangeActiveBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCommentsWidget.rangeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCommentsWidget.rangeBorder": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCommentsWidget.replyInputBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCommentsWidget.resolvedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCommentsWidget.unresolvedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCursor.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorCursor.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorError.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorError.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorError.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGhostText.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGhostText.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGhostText.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroup.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroup.dropBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroup.dropIntoPromptBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroup.dropIntoPromptBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroup.dropIntoPromptForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroup.emptyBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroup.focusedEmptyBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroupHeader.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroupHeader.connectedTabsBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroupHeader.noTabsBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroupHeader.tabsBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGroupHeader.tabsBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.addedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.addedSecondaryBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.commentDraftGlyphForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.commentGlyphForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.commentRangeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.commentUnresolvedGlyphForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.deletedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.deletedSecondaryBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.foldingControlForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.itemBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.itemGlyphForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.modifiedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorGutter.modifiedSecondaryBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHint.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHint.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHoverWidget.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHoverWidget.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHoverWidget.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHoverWidget.highlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHoverWidget.linkForeground": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorHoverWidget.statusBarBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.activeBackground1": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.activeBackground2": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.activeBackground3": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.activeBackground4": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.activeBackground5": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.activeBackground6": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.background1": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.background2": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.background3": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.background4": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.background5": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorIndentGuide.background6": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInfo.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInfo.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInfo.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInlayHint.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInlayHint.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInlayHint.parameterBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInlayHint.parameterForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInlayHint.typeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorInlayHint.typeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorLightBulb.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorLightBulbAi.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorLightBulbAutoFix.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorLineNumber.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorLineNumber.dimmedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorLineNumber.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorLink.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMarkerNavigation.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMarkerNavigationError.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMarkerNavigationError.headerBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMarkerNavigationInfo.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMarkerNavigationInfo.headerBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMarkerNavigationWarning.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMarkerNavigationWarning.headerBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMinimap.inlineChatInserted": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMultiCursor.primary.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMultiCursor.primary.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMultiCursor.secondary.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorMultiCursor.secondary.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.addedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.bracketMatchForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.commentDraftForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.commentForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.commentUnresolvedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.commonContentForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.currentContentForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.deletedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.errorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.findMatchForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.incomingContentForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.infoForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.inlineChatInserted": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.inlineChatRemoved": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.modifiedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.rangeHighlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.selectionHighlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.warningForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.wordHighlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.wordHighlightStrongForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorOverviewRuler.wordHighlightTextForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorPane.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorRuler.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorStickyScroll.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorStickyScroll.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorStickyScroll.shadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorStickyScrollGutter.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorStickyScrollHover.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.focusHighlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.focusOutline": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.highlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.selectedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.selectedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidget.selectedIconForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorSuggestWidgetStatus.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorUnicodeHighlight.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorUnicodeHighlight.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorUnnecessaryCode.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorUnnecessaryCode.opacity": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWarning.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWarning.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWarning.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWhitespace.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWidget.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWidget.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWidget.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWidget.resizeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "editorWordWrapIndicator.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "errorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionBadge.remoteBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionBadge.remoteForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.prominentBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.prominentForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.prominentHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionButton.separator": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionIcon.preReleaseForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionIcon.privateForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionIcon.sponsorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionIcon.starForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "extensionIcon.verifiedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "focusBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "git.blame.editorDecorationForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.addedResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.conflictingResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.deletedResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.ignoredResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.modifiedResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.renamedResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.stageDeletedResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.stageModifiedResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.submoduleResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "gitDecoration.untrackedResourceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "icon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inactiveSessionView.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inactiveSessionView.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChat.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChat.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChat.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChat.shadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChatDiff.inserted": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChatDiff.removed": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChatInput.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChatInput.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChatInput.focusBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineChatInput.placeholderForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.primaryBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.primaryBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.primaryForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.secondaryBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.secondaryBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.secondaryForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.successfulBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.successfulBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.gutterIndicator.successfulForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.modifiedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.modifiedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.modifiedChangedLineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.modifiedChangedTextBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.originalBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.originalBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.originalChangedLineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.originalChangedTextBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.tabWillAcceptModifiedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inlineEdit.tabWillAcceptOriginalBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "input.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "input.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "input.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "input.placeholderForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputOption.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputOption.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputOption.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputOption.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.errorBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.errorBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.errorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.infoBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.infoBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.infoForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.warningBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.warningBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "inputValidation.warningForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "interactive.activeCodeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "interactive.inactiveCodeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "keybindingLabel.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "keybindingLabel.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "keybindingLabel.bottomBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "keybindingLabel.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "keybindingTable.headerBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "keybindingTable.rowsBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.activeSelectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.activeSelectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.activeSelectionIconForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.deemphasizedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.dropBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.dropBetweenBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.errorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.filterMatchBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.filterMatchBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.focusAndSelectionOutline": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.focusBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.focusForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.focusHighlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.focusOutline": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.highlightForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.hoverBackground.subtle": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "list.hoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.inactiveFocusBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.inactiveFocusOutline": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.inactiveSelectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.inactiveSelectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.inactiveSelectionIconForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.invalidItemForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "list.warningForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "listFilterWidget.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "listFilterWidget.noMatchesOutline": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "listFilterWidget.outline": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "listFilterWidget.shadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "markdownAlert.caution.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "markdownAlert.important.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "markdownAlert.note.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "markdownAlert.tip.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "markdownAlert.warning.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mcpIcon.starForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menu.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menu.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menu.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menu.selectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menu.selectionBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menu.selectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menu.separatorBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menubar.selectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menubar.selectionBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "menubar.selectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "merge.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "merge.commonContentBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "merge.commonHeaderBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "merge.currentContentBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "merge.currentHeaderBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "merge.incomingContentBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "merge.incomingHeaderBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.change.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.change.word.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.changeBase.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.changeBase.word.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.handled.minimapOverViewRuler": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.handledFocused.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.handledUnfocused.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.input1.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.input2.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.unhandled.minimapOverViewRuler": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.unhandledFocused.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflict.unhandledUnfocused.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "mergeEditor.conflictingLines.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.chatEditHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.errorHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.findMatchHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.foregroundOpacity": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.infoHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.selectionHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.selectionOccurrenceHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimap.warningHighlight": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimapGutter.addedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimapGutter.deletedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimapGutter.modifiedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimapSlider.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimapSlider.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "minimapSlider.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernActivityBar.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernActivityBar.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernActivityBar.inactiveBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernActivityBarItem.activeBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernActivityBarItem.activeForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernActivityBarItem.hoverBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernActivityBarItem.hoverForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.activeActionBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.activeBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.activeForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.activeHoverActionBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.activeHoverBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.hoverActionBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.hoverBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.hoverForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.inactiveBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernEditorTab.selectedActionBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernPanel.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernSash.gripForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernSideBar.background": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernSideBar.border": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernSideBar.foreground": [
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernTab.activeBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernTab.activeForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernTab.hoverBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernTab.hoverForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernUI.inactiveShellBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "modernUI.shellBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "multiDiffEditor.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "multiDiffEditor.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "multiDiffEditor.headerBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.cellBorderColor": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.cellEditorBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.cellHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.cellInsertionIndicator": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.cellStatusBarItemHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.cellToolbarSeparator": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.editorBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.focusedCellBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.focusedCellBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.focusedEditorBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.inactiveFocusedCellBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.inactiveSelectedCellBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.outputContainerBackgroundColor": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.outputContainerBorderColor": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.selectedCellBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.selectedCellBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebook.symbolHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebookEditorOverviewRuler.runningCellForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebookScrollbarSlider.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebookScrollbarSlider.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebookScrollbarSlider.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebookStatusErrorIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebookStatusRunningIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notebookStatusSuccessIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationCenter.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationCenterHeader.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationCenterHeader.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationLink.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notifications.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notifications.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notifications.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationsErrorIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationsInfoIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationsWarningIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "notificationToast.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "outputView.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "outputViewStickyScroll.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panel.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panel.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panel.dropBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelInput.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelSection.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelSection.dropBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelSectionHeader.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelSectionHeader.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelSectionHeader.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelStickyScroll.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelStickyScroll.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelStickyScroll.shadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelTitle.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelTitle.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelTitle.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelTitle.inactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelTitleBadge.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "panelTitleBadge.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekView.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewEditor.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewEditor.matchHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewEditor.matchHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewEditorGutter.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewEditorStickyScroll.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewEditorStickyScrollGutter.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewResult.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewResult.fileForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewResult.lineForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewResult.matchHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewResult.selectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewResult.selectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewTitle.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewTitleDescription.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "peekViewTitleLabel.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "pickerGroup.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "pickerGroup.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "ports.iconRunningProcessForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "problemsErrorIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "problemsInfoIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "problemsWarningIcon.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "profileBadge.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "profileBadge.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "profiles.sashBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "progressBar.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "quickInput.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "quickInput.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "quickInputList.focusBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "quickInputList.focusForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "quickInputList.focusHighlightForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "quickInputList.focusIconForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "quickInputTitle.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "radio.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "radio.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "radio.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "radio.inactiveBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "radio.inactiveBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "radio.inactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "radio.inactiveHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sash.hoverBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.foreground1": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.foreground2": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.foreground3": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.foreground4": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.foreground5": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemBaseRefColor": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemHoverAdditionsForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemHoverDefaultLabelBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemHoverDefaultLabelForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemHoverDeletionsForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemHoverLabelForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemRefColor": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scmGraph.historyItemRemoteRefColor": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scrollbar.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scrollbar.shadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scrollbarSlider.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scrollbarSlider.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "scrollbarSlider.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "search.resultsInfoForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "searchEditor.findMatchBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "searchEditor.findMatchBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "searchEditor.textInputBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "selection.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.checkboxBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.checkboxBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.checkboxForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.dropdownBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.dropdownBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.dropdownForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.dropdownListBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.focusedRowBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.focusedRowBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.headerBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.headerForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.modifiedItemIndicator": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.numberInputBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.numberInputBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.numberInputForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.rowHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.sashBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.settingsHeaderHoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.textInputBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.textInputBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "settings.textInputForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBar.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBar.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBar.dropBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBar.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarActivityBarTop.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarSectionHeader.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarSectionHeader.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarSectionHeader.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarStickyScroll.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarStickyScroll.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarStickyScroll.shadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarTitle.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarTitle.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBarTitle.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBySideEditor.horizontalBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "sideBySideEditor.verticalBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "simpleFindWidget.sashBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "starkButton.background": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "starkButton.foreground": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "starkButton.hoverBackground": [
+   "Antigravity IDE 1.107.0"
+  ],
+  "statusBar.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.debuggingBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.debuggingBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.debuggingForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.focusBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.inactiveBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.noFolderBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.noFolderBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBar.noFolderForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.compactHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.errorBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.errorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.errorHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.errorHoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.focusBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.hoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.offlineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.offlineForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.offlineHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.offlineHoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.prominentBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.prominentForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.prominentHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.prominentHoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.remoteBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.remoteForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.remoteHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.remoteHoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.warningBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.warningForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.warningHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "statusBarItem.warningHoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "strongForeground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "surface.background": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "surface.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "surface.foreground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.arrayForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.booleanForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.classForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.colorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.constantForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.constructorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.enumeratorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.enumeratorMemberForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.eventForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.fieldForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.fileForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.folderForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.functionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.interfaceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.keyForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.keywordForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.methodForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.moduleForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.namespaceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.nullForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.numberForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.objectForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.operatorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.packageForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.propertyForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.referenceForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.snippetForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.stringForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.structForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.textForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.typeParameterForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.unitForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "symbolIcon.variableForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.activeBorderTop": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.activeModifiedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.divider": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.dragAndDropBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.hoverBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.hoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.inactiveBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.inactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.inactiveModifiedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.lastPinnedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.selectedBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.selectedBorderTop": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.selectedForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedActiveBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedActiveBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedActiveBorderTop": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedActiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedActiveModifiedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedHoverBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedHoverForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedInactiveBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedInactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tab.unfocusedInactiveModifiedBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBlack": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBlue": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightBlack": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightBlue": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightCyan": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightGreen": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightMagenta": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightRed": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightWhite": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiBrightYellow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiCyan": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiGreen": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiMagenta": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiRed": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiWhite": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.ansiYellow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.dropBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.findMatchBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.findMatchBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.findMatchHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.findMatchHighlightBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.hoverHighlightBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.inactiveSelectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.initialHintForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.selectionBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.selectionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminal.tab.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalCommandDecoration.defaultBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalCommandDecoration.errorBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalCommandDecoration.successBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalCommandGuide.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalCursor.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalCursor.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalOverviewRuler.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalOverviewRuler.cursorForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalOverviewRuler.findMatchForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalStickyScroll.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalStickyScroll.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalStickyScrollHover.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.aliasForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.argumentForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.branchForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.commitForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.fileForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.flagForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.folderForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.inlineSuggestionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.methodForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.optionForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.optionValueForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.pullRequestDoneForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.pullRequestForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.remoteForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.stashForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.symbolicLinkFileForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.symbolicLinkFolderForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.symbolText": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "terminalSymbolIcon.tagForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.coverCountBadgeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.coverCountBadgeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.coveredBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.coveredBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.coveredGutterBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.coveredMinimapBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconErrored": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconErrored.retired": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconFailed": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconFailed.retired": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconPassed": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconPassed.retired": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconQueued": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconQueued.retired": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconSkipped": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconSkipped.retired": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconUnset": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.iconUnset.retired": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.message.error.badgeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.message.error.badgeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.message.error.badgeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.message.error.lineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.message.info.decorationForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.message.info.lineBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.messagePeekBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.messagePeekHeaderBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.peekBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.peekHeaderBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.runAction": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.uncoveredBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.uncoveredBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.uncoveredBranchBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.uncoveredGutterBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "testing.uncoveredMinimapBackground": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textBlockQuote.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textBlockQuote.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textCodeBlock.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textLink.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textLink.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textPreformat.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textPreformat.border": [
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textPreformat.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "textSeparator.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "titleBar.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "titleBar.activeForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "titleBar.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "titleBar.inactiveBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "titleBar.inactiveForeground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "toolbar.activeBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "toolbar.hoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "toolbar.hoverOutline": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tree.inactiveIndentGuidesStroke": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tree.indentGuidesStroke": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tree.tableColumnsBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "tree.tableOddRowsBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "walkThrough.embeddedEditorBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "walkthrough.stepTitle.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "welcomePage.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "welcomePage.progress.background": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "welcomePage.progress.foreground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "welcomePage.tileBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "welcomePage.tileBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "welcomePage.tileHoverBackground": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "widget.border": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "widget.shadow": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "window.activeBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ],
+  "window.inactiveBorder": [
+   "Antigravity IDE 1.107.0",
+   "VSCodium 1.143.1",
+   "Visual Studio Code 1.149.0"
+  ]
+ }
+}
