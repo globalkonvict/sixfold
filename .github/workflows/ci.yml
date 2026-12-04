@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Generated files are committed
+        if: matrix.os == 'ubuntu-latest'
+        run: git diff --exit-code -- packages/themes/themes packages/themes/package.json packages/themes/icons packages/makeover/presets.json packages/makeover/skins/generated
+      - run: npm test
+      - run: npm run package
+      - name: Installer dry run
+        shell: bash
+        run: node packages/installer/dist/cli.cjs --help && node packages/installer/dist/cli.cjs status
+      - name: install.sh (shellcheck)
+        if: matrix.os == 'ubuntu-latest'
+        run: shellcheck -s sh packages/installer/install.sh
+      - name: install.ps1 (parse)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/packages/installer/install.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors | Format-List; exit 1 }
+      - name: Site builds
+        if: matrix.os == 'ubuntu-latest'
+        run: npm run site
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: vsix
+          path: |
+            dist/*.vsix
+            dist/SHA256SUMS
+
+  roundtrip:
+    name: Round trip on a private VS Code (Linux)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run package
+      - uses: actions/cache@v4
+        with:
+          path: .vscode-test/vscode-*
+          key: vscode-${{ runner.os }}-1.149.0
+      - name: Install, apply, remove and compare (xvfb)
+        run: xvfb-run -a npm run test:roundtrip
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: roundtrip-logs
+          path: .vscode-test/profiles/*/user-data/logs

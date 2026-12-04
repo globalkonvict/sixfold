@@ -1,0 +1,96 @@
+name: Release
+
+# Push a tag like v0.1.0. Everything runs from that commit:
+# build -> GitHub release (VSIX + SHA256SUMS) -> Marketplace -> Open VSX -> npm -> site.
+# The publish job waits for approval on the protected "release" environment, which holds the secrets.
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tag matches every package version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          for p in packages/themes packages/makeover packages/installer; do
+            v=$(node -p "require('./$p/package.json').version")
+            [ "$v" = "$tag" ] || { echo "$p is $v, tag is $tag"; exit 1; }
+          done
+          grep -q "VERSION=\"$tag\"" packages/installer/install.sh || { echo "install.sh VERSION is not $tag"; exit 1; }
+          grep -q "\$Version = '$tag'" packages/installer/install.ps1 || { echo "install.ps1 Version is not $tag"; exit 1; }
+      - run: npm test
+      - run: npm run package
+      - run: npm run site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}   # e.g. https://sixfold-site.<account>.workers.dev or a custom domain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            dist/*.vsix
+            dist/SHA256SUMS
+            packages/installer/LICENSE
+            packages/installer/dist/cli.cjs
+            apps/site/public
+          include-hidden-files: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write   # create the GitHub release
+      id-token: write   # npm provenance
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - name: Release notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
+          test -s notes.md || echo "Sixfold $v" > notes.md
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.vsix dist/SHA256SUMS --title "Sixfold ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+      - name: Visual Studio Marketplace (themes first; the makeover depends on them)
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          npx --yes @vscode/vsce@3 publish --packagePath "dist/sixfold-themes-$v.vsix"
+          npx --yes @vscode/vsce@3 publish --packagePath "dist/sixfold-$v.vsix"
+      - name: Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          npx --yes ovsx publish "dist/sixfold-themes-$v.vsix" -p "$OVSX_PAT"
+          npx --yes ovsx publish "dist/sixfold-$v.vsix" -p "$OVSX_PAT"
+      - name: npm (sixfold installer)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish ./packages/installer --access public --provenance
+      - name: Site (Cloudflare Workers static assets)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --cwd apps/site

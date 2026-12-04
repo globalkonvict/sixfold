@@ -6,7 +6,7 @@ glow or blur, and motion. Installing it installs the themes too.
 
 It is opt-in. Nothing is changed until you say so, every change is listed first, and everything can be undone.
 
-![Soft Serve with the full makeover](https://raw.githubusercontent.com/globalkonvict/sixfold/main/screenshots/soft-serve-full.png)
+![Soft Serve with the full makeover](https://raw.githubusercontent.com/globalkonvict/sixfold/main/screenshots/soft-serve-workbench.jpg)
 
 ## How it works
 

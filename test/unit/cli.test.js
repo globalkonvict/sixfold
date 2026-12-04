@@ -37,8 +37,10 @@ test('app folder from a CLI: macOS bundle, Linux symlink, Windows versioned fold
   const share = join(root, 'usr/share/code');
   app(join(share, 'resources/app'));
   mkdirSync(join(share, 'bin')); writeFileSync(join(share, 'bin/code'), '');
-  mkdirSync(join(root, 'usr/bin'), { recursive: true }); symlinkSync(join(share, 'bin/code'), join(root, 'usr/bin/code'));
-  assert.equal(appRootFromCli(join(root, 'usr/bin/code')), join(share, 'resources/app'));
+  if (process.platform !== 'win32') { // creating symlinks needs developer mode on Windows
+    mkdirSync(join(root, 'usr/bin'), { recursive: true }); symlinkSync(join(share, 'bin/code'), join(root, 'usr/bin/code'));
+    assert.equal(appRootFromCli(join(root, 'usr/bin/code')), join(share, 'resources/app'));
+  }
   // Windows: <install>/bin/code.cmd with resources in <install>/<commit>/resources/app
   const win = join(root, 'Microsoft VS Code');
   app(join(win, 'abc123/resources/app'));

@@ -148,7 +148,7 @@ const svgFont = `<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg"><d
 <font-face font-family="sixfold-icons" units-per-em="1000" ascent="1000" descent="0"/><missing-glyph horiz-adv-x="1000"/>
 ${glyphs.map((g) => `<glyph glyph-name="${g.ids[0]}" unicode="&#x${g.code.toString(16)};" horiz-adv-x="1000" d="${g.d}"/>`).join('\n')}
 </font></defs></svg>`;
-const ttf = Buffer.from(svg2ttf(svgFont, { copyright: 'Sixfold authors, MIT', description: 'Sixfold product icons', url: 'https://github.com/globalkonvict/sixfold', version: '1.0' }).buffer);
+const ttf = Buffer.from(svg2ttf(svgFont, { copyright: 'Sixfold authors, MIT', description: 'Sixfold product icons', url: 'https://github.com/globalkonvict/sixfold', version: '1.0', ts: 1764806400 }).buffer); // fixed timestamp: identical bytes on every build
 const woff = Buffer.from(ttf2woff(new Uint8Array(ttf)).buffer);
 
 const theme = {
