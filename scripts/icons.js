@@ -166,6 +166,6 @@ writeFileSync(join(ROOT, 'design/icons/specimen.html'), `<!DOCTYPE html><meta ch
 body { margin: 0; padding: 24px; background: #15131C; color: #EDEAF4; font: 12px/1.3 system-ui, sans-serif; }
 main { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; width: 1200px; }
 figure { margin: 0; padding: 10px; background: #211E2B; border-radius: 6px; display: flex; flex-direction: column; gap: 6px; }
-.i { font-family: sfi; line-height: 1; } .row { display: flex; gap: 12px; align-items: end; } figcaption { color: #A39FB2; font-size: 10px; }
+.i { font-family: sfi; line-height: 1; } .row { display: flex; gap: 12px; align-items: end; } figcaption { color: #A39FB2; font-size: 11px; }
 </style><main>${glyphs.map((g) => `<figure><div class="row">${[16, 24, 48].map((s) => `<span class="i" style="font-size:${s}px">&#x${g.code.toString(16)};</span>`).join('')}</div><figcaption>${g.ids.join(', ')}</figcaption></figure>`).join('')}</main>`);
 console.log(`${glyphs.length} glyphs, ${Object.keys(theme.iconDefinitions).length} icon ids → packages/themes/icons/sixfold-icons.woff (${woff.length} bytes)`);

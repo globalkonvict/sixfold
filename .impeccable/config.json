@@ -1,0 +1,116 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "apps/site/src/index.html"
+        ],
+        "createdAt": "2026-12-04T17:56:17.524Z",
+        "reason": "agent decision: CSS-only room picker stacks six captures and crossfades them; the selected one is opacity 1 via --on (site.css:129), the rest are hidden by design, not buried"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "apps/site/public/index.html"
+        ],
+        "createdAt": "2026-12-04T17:56:17.536Z",
+        "reason": "agent decision: CSS-only room picker stacks six captures and crossfades them; the selected one is opacity 1 via --on (site.css:129), the rest are hidden by design, not buried"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.329Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.329Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.329Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.329Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.329Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.329Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold-shadow.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.381Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold-shadow.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.381Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold-shadow.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.381Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "apps/site/public/lab/skin/sixfold-shadow.css"
+        ],
+        "createdAt": "2026-12-04T17:56:25.381Z",
+        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
+      }
+    ]
+  }
+}
