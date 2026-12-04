@@ -57,6 +57,7 @@
       "removed": "#C4533A",
       "shadow": "ink / 14%",
       "tabInactiveBg": "paperDeep",
+      "tabsBg": "shell",
       "tabIndicator": "lavender",
       "statusFg": "inkSoft",
       "listInactive": "lavender / 12%",

@@ -35,9 +35,11 @@
 		--vscode-sideBarSectionHeader-background: transparent;
 		--vscode-panel-background: transparent;
 	}
-	/* Islands are clipped to their rounded shape, so the gaps show the aurora instead of a painted shell. */
+	/* The shell is transparent, so the aurora shows in the gaps between the floating cards (VS Code 1.14x). */
+	&.floating-panels { --modern-ui-shell-background: transparent; }
+	/* Classic layout: islands are clipped to their rounded shape (corners only), so the corners show the aurora. */
 	&:not(.floating-panels) :is(.part.sidebar, .part.editor, .part.panel, .part.auxiliarybar) {
-		clip-path: inset(calc(var(--sf-island-gap) / 2) round var(--sf-island-radius));
+		clip-path: inset(0 round var(--sf-island-radius));
 	}
 	/* Floating sheets are frosted. */
 	& .quick-input-widget { --vscode-quickInput-background: var(--lq-frost); backdrop-filter: blur(var(--sf-blur)) saturate(140%); }
@@ -87,5 +89,4 @@
 	&.monaco-enable-motion :is(.quick-input-widget, .context-view.monaco-menu-container, .notification-toast-container, .monaco-dialog-box) {
 		animation: sf-lq-open var(--sf-duration) var(--sf-easing) both;
 	}
-	&.monaco-enable-motion > .monaco-grid-view { transition: filter var(--sf-duration) var(--sf-easing); }
 }

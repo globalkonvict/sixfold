@@ -16,6 +16,9 @@
         "window.commandCenter": true,
         "window.menuStyle": "custom",
         "workbench.productIconTheme": "sixfold-icons",
+        "workbench.sizeCustomizations": {
+          "panels.spacing": 8
+        },
         "editor.cursorStyle": "line",
         "editor.cursorWidth": 2,
         "editor.cursorBlinking": "smooth",
@@ -39,6 +42,9 @@
         "window.commandCenter": true,
         "window.menuStyle": "custom",
         "workbench.productIconTheme": "sixfold-icons",
+        "workbench.sizeCustomizations": {
+          "panels.spacing": 8
+        },
         "editor.cursorStyle": "block",
         "editor.cursorBlinking": "solid",
         "workbench.activityBar.location": "default",
@@ -61,6 +67,9 @@
         "window.commandCenter": true,
         "window.menuStyle": "custom",
         "workbench.productIconTheme": "sixfold-icons",
+        "workbench.sizeCustomizations": {
+          "panels.spacing": 0
+        },
         "editor.cursorStyle": "block",
         "editor.cursorBlinking": "blink",
         "workbench.activityBar.location": "default",
@@ -84,6 +93,9 @@
         "window.commandCenter": true,
         "window.menuStyle": "custom",
         "workbench.productIconTheme": "sixfold-icons",
+        "workbench.sizeCustomizations": {
+          "panels.spacing": 6
+        },
         "editor.cursorStyle": "line",
         "editor.cursorWidth": 2,
         "editor.cursorBlinking": "phase",
@@ -3330,6 +3342,9 @@
         "window.commandCenter": true,
         "window.menuStyle": "custom",
         "workbench.productIconTheme": "sixfold-icons",
+        "workbench.sizeCustomizations": {
+          "panels.spacing": 4
+        },
         "editor.cursorStyle": "line",
         "editor.cursorWidth": 2,
         "editor.cursorBlinking": "expand",
@@ -3353,6 +3368,9 @@
         "window.commandCenter": true,
         "window.menuStyle": "custom",
         "workbench.productIconTheme": "sixfold-icons",
+        "workbench.sizeCustomizations": {
+          "panels.spacing": 8
+        },
         "editor.cursorStyle": "line",
         "editor.cursorWidth": 2,
         "editor.cursorBlinking": "smooth",

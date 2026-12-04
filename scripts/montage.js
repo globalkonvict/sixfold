@@ -1,6 +1,6 @@
 // Compose screenshots into the README overview and the greyscale difference test.
 //   screenshots/overview.png         six palettes, in color
-//   screenshots/difference-test.png  the same six, greyscale: if the themes cannot be told apart by shape, type and
+//   screenshots/difference-test.png  the same six, greyscale (other surfaces: <name>-<surface>.png): if the themes cannot be told apart by shape, type and
 //                                    density alone, the makeover is only a palette swap (brief, section 4).
 import { chromium } from 'playwright-core';
 import { readFileSync, existsSync } from 'node:fs';
@@ -22,7 +22,8 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const p = await browser.newPage({ viewport: { width: 2400, height: 800 } });
 for (const [grey, name] of [[false, 'overview'], [true, 'difference-test']]) {
   await p.setContent(page(grey));
-  await p.locator('main').screenshot({ path: join(ROOT, 'screenshots', `${name}.png`) });
-  console.log(`screenshots/${name}.png`);
+  const file = surface === 'palette' ? `${name}.png` : `${name}-${surface}.png`;
+  await p.locator('main').screenshot({ path: join(ROOT, 'screenshots', file) });
+  console.log(`screenshots/${file}`);
 }
 await browser.close();

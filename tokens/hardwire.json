@@ -39,7 +39,7 @@
       "raised": "panel",
       "input": "deck",
       "border": "steel",
-      "focus": "cyan",
+      "focus": "hazard",
       "accent": "hazard",
       "accentText": "hazard",
       "accentFill": "hazard",

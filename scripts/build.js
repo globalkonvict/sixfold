@@ -61,6 +61,9 @@ export function preset(t) {
     'window.commandCenter': true,
     'window.menuStyle': 'custom',
     'workbench.productIconTheme': 'sixfold-icons',
+    // VS Code 1.14x floating panels: the gap between cards is laid out in script, so it can only come from this setting
+    // (unknown keys are skipped on older editors). shortcut: replaces the whole object; merge if users start customizing sizes.
+    'workbench.sizeCustomizations': { 'panels.spacing': t.shape.gap || (t.shape.radius ? 4 : 0) },
     ...t.preset,
   };
 }

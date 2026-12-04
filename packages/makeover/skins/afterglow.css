@@ -17,9 +17,9 @@
 }
 @media (--sf-glow) {
 	& {
-		--sf-float-shadow: 0 0 2px color-mix(in srgb, var(--ag-cyan) 45%, transparent), 0 0 36px color-mix(in srgb, var(--ag-pink) 22%, transparent), 0 14px 40px rgba(6, 2, 14, 0.5);
-		/* Token colors that glow in the editor (keywords, functions); read by sixfold.js. */
-		--sf-glow-tokens: #FF6FB5 #36E4F2;
+		--sf-float-shadow: 0 0 2px color-mix(in srgb, var(--ag-cyan) 45%, transparent), 0 0 48px color-mix(in srgb, var(--ag-pink) 40%, transparent), 0 14px 40px rgba(6, 2, 14, 0.5);
+		/* Token colors that glow in the editor (keywords and strings, per the brief); read by sixfold.js. */
+		--sf-glow-tokens: #FF6FB5 #FFE66D;
 	}
 }
 
@@ -31,7 +31,7 @@
 		content: '';
 		position: absolute;
 		inset: -1px;
-		padding: 1px;
+		padding: 2px;
 		border-radius: inherit;
 		background: var(--ag-edge);
 		mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -43,7 +43,17 @@
 	& .quick-input-widget { backdrop-filter: blur(14px) saturate(130%); }
 }
 & .quick-input-widget {
-	& .quick-input-header { padding: 10px 10px 8px !important; }
+	/* The horizon: a sunset-to-cyan rule under the search field. */
+	& .quick-input-header { padding: 10px 10px 10px !important; position: relative; }
+	& .quick-input-header::after {
+		content: '';
+		position: absolute;
+		inset: auto 10px 2px;
+		height: 2px;
+		background: linear-gradient(90deg, var(--ag-sunset), var(--ag-pink) 50%, var(--ag-cyan));
+		box-shadow: 0 0 10px color-mix(in srgb, var(--ag-pink) 60%, transparent);
+		pointer-events: none;
+	}
 	& .quick-input-box .monaco-inputbox { border-radius: 8px !important; }
 	& .quick-input-list .monaco-list-row.focused { box-shadow: inset 2px 0 0 var(--ag-pink); }
 }

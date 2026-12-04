@@ -63,14 +63,17 @@
 /* Status bar: items become floating pills on the shell. Hit areas keep the full bar height. */
 & .part.statusbar {
 	padding-inline: 6px;
+	/* The label is the clickable anchor: its height is never reduced. The pill is its padding box, inset by
+	   transparent block borders, so the hit area keeps the full bar height. */
 	& .statusbar-item .statusbar-item-label {
+		box-sizing: border-box;
 		border-radius: 999px;
 		padding: 0 9px !important;
-		margin: 2px 1px;
-		height: 18px !important;
-		line-height: 18px !important;
+		margin-inline: 1px;
+		border-block: 4px solid transparent;
+		background-clip: padding-box;
 	}
-	& .statusbar-item.has-background-color .statusbar-item-label, & .statusbar-item.remote-kind .statusbar-item-label { box-shadow: var(--sf-shadow-sm); }
+	& .statusbar-item:not(.has-background-color) .statusbar-item-label { background-color: var(--vscode-editorWidget-background); }
 }
 
 /* Buttons are pills too. */

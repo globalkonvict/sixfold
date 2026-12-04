@@ -1,7 +1,19 @@
-/* Islands, included by a theme with an "@sixfold-include islands" line: each main part becomes a rounded island with the
-   shell color painted around it. Purely visual: an overlay with pointer-events: none, so no JS-computed size changes
-   and every control stays where it is. Every island is inset by half the gap, so neighbours sit one gap apart.
-   Skipped where the editor draws its own floating panels (VS Code 1.14x "modern UI"). */
+/* Islands, included by a theme with an "@sixfold-include islands" line. Purely visual: nothing here changes a size
+   that script computes, and no control is covered.
+   - VS Code 1.14x floating panels: the editor already draws the cards. The gap comes from the preset
+     (workbench.sizeCustomizations › panels.spacing); the skin sets their radius, edge and depth.
+   - Classic layout (older editors and forks): each main part gets rounded corners and an edge ring from an overlay
+     with pointer-events: none. Only the corner pixels outside the radius are painted over, never a part's edges. */
+& {
+	--sf-card-radius: var(--sf-island-radius);
+}
+&.floating-panels {
+	--modern-ui-floating-card-border-color: var(--sf-island-line) !important;
+	& :is(.part.sidebar, .part.editor, .part.panel, .part.auxiliarybar, .part.activitybar) {
+		border-width: var(--sf-island-line-width) !important;
+		box-shadow: var(--sf-island-shadow) !important;
+	}
+}
 &:not(.floating-panels) {
 	& :is(.part.sidebar, .part.editor, .part.panel, .part.auxiliarybar) {
 		position: relative;
@@ -9,9 +21,9 @@
 		&::after {
 			content: '';
 			position: absolute;
-			inset: calc(var(--sf-island-gap) / 2);
+			inset: 0;
 			border-radius: var(--sf-island-radius);
-			box-shadow: inset 0 0 0 var(--sf-island-line-width) var(--sf-island-line), var(--sf-island-shadow), 0 0 0 64px var(--sf-shell);
+			box-shadow: inset 0 0 0 var(--sf-island-line-width) var(--sf-island-line), 0 0 0 64px var(--sf-shell);
 			pointer-events: none;
 			z-index: 30;
 		}

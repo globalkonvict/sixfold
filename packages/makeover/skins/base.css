@@ -37,11 +37,20 @@
 	letter-spacing: var(--sf-label-tracking);
 }
 
-/* --- Corner radius of the editor's own modern UI (VS Code 1.14x floating panels and menus) follows the theme. */
+/* --- Corner radius of the editor's own modern UI (VS Code 1.14x floating panels and menus) follows the theme.
+   The editor emits every derived size token as a value (not a reference), so each card token is set here too. */
 & {
+	--sf-card-radius: var(--sf-radius);
 	--vscode-cornerRadius-large: var(--sf-radius) !important;
+	--vscode-cornerRadius-xLarge: var(--sf-radius) !important;
 	--vscode-cornerRadius-medium: var(--sf-radius-sm) !important;
 	--vscode-cornerRadius-small: min(4px, var(--sf-radius-sm)) !important;
+	--vscode-editorArea-cornerRadius: var(--sf-card-radius) !important;
+	--vscode-toolsPanel-cornerRadius: var(--sf-card-radius) !important;
+	--vscode-panels-cornerRadius: var(--sf-card-radius) !important;
+	--vscode-primarySideBar-cornerRadius: var(--sf-card-radius) !important;
+	--vscode-secondarySideBar-cornerRadius: var(--sf-card-radius) !important;
+	--vscode-activityBar-cornerRadius: var(--sf-card-radius) !important;
 }
 
 /* --- Floating surfaces: palette, menus, suggest, hover, notifications, dialogs, find, debug toolbar. ------- */
