@@ -1,1 +1,45 @@
-{ "name": "sixfold", "version": "0.0.0", "private": true, "type": "commonjs" }
+{
+  "name": "sixfold",
+  "displayName": "Sixfold: Full Makeover",
+  "description": "The full Sixfold makeover: fonts, shape, depth and motion for the six Sixfold themes, applied with your consent and removable without a trace.",
+  "version": "0.1.0",
+  "publisher": "globalkonvict",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": { "type": "git", "url": "https://github.com/globalkonvict/sixfold" },
+  "homepage": "https://github.com/globalkonvict/sixfold#readme",
+  "bugs": { "url": "https://github.com/globalkonvict/sixfold/issues" },
+  "type": "commonjs",
+  "engines": { "vscode": "^1.107.0" },
+  "categories": ["Themes", "Other"],
+  "keywords": ["theme", "makeover", "custom css", "fonts", "ui", "workbench"],
+  "extensionDependencies": ["globalkonvict.sixfold-themes"],
+  "extensionKind": ["ui"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      { "command": "sixfold.apply", "title": "Apply Full Makeover", "category": "Sixfold" },
+      { "command": "sixfold.reapply", "title": "Re-apply Full Makeover", "category": "Sixfold" },
+      { "command": "sixfold.remove", "title": "Remove Full Makeover", "category": "Sixfold" },
+      { "command": "sixfold.colorsOnly", "title": "Use Colors Only", "category": "Sixfold" },
+      { "command": "sixfold.whatWillChange", "title": "What Will Change?", "category": "Sixfold" },
+      { "command": "sixfold.status", "title": "Show Status", "category": "Sixfold" }
+    ],
+    "configuration": {
+      "title": "Sixfold",
+      "properties": {
+        "sixfold.effects.glow": { "type": "boolean", "default": true, "markdownDescription": "Glows (Afterglow, Noble Gas, Hardwire). Off removes every glow. Requires the full makeover; takes effect after a reload." },
+        "sixfold.effects.blur": { "type": "boolean", "default": true, "markdownDescription": "Background blur and translucency (Liquid). Off is the *reduce transparency* switch: every surface becomes opaque." },
+        "sixfold.effects.motion": { "type": "boolean", "default": true, "markdownDescription": "Entrance motion for the palette, menus and notifications. Always off when your OS or `#workbench.reduceMotion#` asks for reduced motion." }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:uninstall": "node ./dist/uninstall.js"
+  }
+}
