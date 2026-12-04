@@ -73,9 +73,13 @@ jobs:
             dist/SHA256SUMS
 
   roundtrip:
-    name: Round trip on a private VS Code (Linux)
+    name: Round trip on a private VS Code (${{ matrix.os }})
     needs: check
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -89,11 +93,44 @@ jobs:
           path: .vscode-test/vscode-*
           key: vscode-${{ runner.os }}-1.149.0
       - name: Let Electron use its sandbox (Ubuntu 24.04 restricts unprivileged user namespaces)
+        if: runner.os == 'Linux'
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install, apply, remove and compare (xvfb)
+        if: runner.os == 'Linux'
         run: xvfb-run -a npm run test:roundtrip
+      - name: Install, apply, remove and compare
+        if: runner.os == 'Windows'
+        run: npm run test:roundtrip
+      - name: install.ps1 for real (Node route, local VSIX files), editor applies, rollback restores
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $vs = (Get-ChildItem .vscode-test -Directory -Filter 'vscode-win32-*' | Select-Object -First 1).FullName
+          $cli = Join-Path $vs 'bin\code.cmd'
+          $html = (Get-ChildItem $vs -Recurse -Filter workbench.html | Where-Object { $_.FullName -match 'electron-(browser|sandbox)' } | Select-Object -First 1).FullName
+          $ud = Join-Path $env:RUNNER_TEMP 'ps-user-data'; $ext = Join-Path $env:RUNNER_TEMP 'ps-extensions'
+          $env:SIXFOLD_HOME = Join-Path $env:RUNNER_TEMP 'sixfold-home'
+          $env:SIXFOLD_PACKAGE = "$PWD/packages/installer"
+          $before = (Get-FileHash $html).Hash
+          powershell -NoProfile -ExecutionPolicy Bypass -File packages/installer/install.ps1 install --theme hardwire --vsix-dir dist --cli $cli --user-data-dir $ud --extensions-dir $ext --yes
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 failed ($LASTEXITCODE)" }
+          if (-not (Test-Path (Join-Path $env:SIXFOLD_HOME 'pending-code.json'))) { throw 'no hand-off for the editor' }
+          # The editor applies the hand-off on its next start.
+          Start-Process (Join-Path $vs 'Code.exe') -ArgumentList "--user-data-dir=$ud", "--extensions-dir=$ext", '--disable-workspace-trust'
+          $deadline = (Get-Date).AddSeconds(120)
+          while (-not (Select-String -Path $html -Pattern 'sixfold:start' -Quiet) -and (Get-Date) -lt $deadline) { Start-Sleep 1 }
+          $applied = Select-String -Path $html -Pattern 'sixfold:start' -Quiet
+          Start-Sleep 3
+          Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -like "*$ud*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+          if (-not $applied) { throw 'the editor did not apply the skin' }
+          node packages/installer/dist/cli.cjs rollback --cli $cli --user-data-dir $ud --extensions-dir $ext --yes
+          if ($LASTEXITCODE -ne 0) { throw "rollback failed ($LASTEXITCODE)" }
+          if ((Get-FileHash $html).Hash -ne $before) { throw 'workbench.html is not back to the original' }
+          node packages/installer/dist/cli.cjs uninstall --cli $cli --user-data-dir $ud --extensions-dir $ext --yes
+          if ($LASTEXITCODE -ne 0) { throw "uninstall failed ($LASTEXITCODE)" }
+          'install.ps1 installed; the editor applied the skin; rollback restored workbench.html byte for byte'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: roundtrip-logs
+          name: roundtrip-logs-${{ matrix.os }}
           path: .vscode-test/profiles/*/user-data/logs

@@ -1,7 +1,7 @@
 // Shared settings and helpers for driving a private editor copy (lab capture, screenshots, round-trip tests).
-import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { ROOT } from './editor.js';
 
 export const VSCODIUM_VERSION = '1.143.17232';
@@ -55,7 +55,13 @@ export function vscodiumExecutable() {
   return exe;
 }
 
-export const appRootOf = (exe) => (process.platform === 'darwin' ? exe.replace(/MacOS\/[^/]+$/, 'Resources/app') : join(exe, '..', 'resources/app'));
+export function appRootOf(exe) {
+  if (process.platform === 'darwin') return exe.replace(/MacOS\/[^/]+$/, 'Resources/app');
+  const root = dirname(exe);
+  // Newer Windows builds keep resources in a versioned folder: <install>/<commit>/resources/app
+  const dirs = ['.', ...readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)];
+  return dirs.map((d) => join(root, d, 'resources/app')).find((d) => existsSync(join(d, 'product.json'))) || join(root, 'resources/app');
+}
 
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -18,6 +18,9 @@ import { isDeepStrictEqual } from 'node:util';
 import { resolveCliPathFromVSCodeExecutablePath } from '@vscode/test-electron';
 import { launch, runCommand, dismissFirstRun, editorExecutable, TEST_DIR, ROOT } from '../../scripts/lib/editor.js';
 import { harnessSettings, appRootOf } from '../../scripts/lib/harness.js';
+import { createRequire } from 'node:module';
+
+const { runEditor } = createRequire(import.meta.url)('../../packages/installer/src/cli.js');
 
 const VERSION = process.env.VSCODE_VERSION || '1.149.0';
 const HOME = join(TEST_DIR, 'sixfold-home');
@@ -121,13 +124,8 @@ test('route 2: installed VSIX, uninstall hook restores everything', { timeout: 3
   const extDir = join(TEST_DIR, 'profiles/uninstall/extensions');
   mkdirSync(join(userData, 'User'), { recursive: true });
   writeFileSync(join(userData, 'User/settings.json'), JSON.stringify(baseline, null, 2));
-  const cli = (...args) => {
-    let r; // Antigravity's CLI crashes on about 2 runs in 5 ("... is NOT registered"): retry that crash only, as the installer does.
-    for (let i = 0; i < 5 && !(r?.status === 0 || (r && !/is NOT registered/.test(r.stderr + r.stdout))); i++) {
-      r = spawnSync(editorCli, [`--user-data-dir=${userData}`, `--extensions-dir=${extDir}`, ...args], { encoding: 'utf8', env: { ...process.env, ELECTRON_RUN_AS_NODE: undefined } });
-    }
-    assert.equal(r.status, 0, r.stderr || r.stdout);
-  };
+  // The installer's own runner: .cmd files need a shell on Windows, and it retries Antigravity's CLI crash.
+  const cli = (...args) => runEditor({ cli: editorCli }, args, { userDataDir: userData, extensionsDir: extDir });
   cli('--install-extension', vsix('sixfold-themes'), '--install-extension', vsix('sixfold'));
 
   pending({ action: 'apply', theme: 'Sixfold Soft Serve' });

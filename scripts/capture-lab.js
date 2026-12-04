@@ -68,7 +68,10 @@ function finish(html, file) {
   html = html
     .replace(/<link rel="stylesheet" href="[^"]*workbench\.desktop\.main\.css">/, '<link rel="stylesheet" href="../vendor/workbench.css">')
     .replaceAll(/vscode-file:\/\/vscode-app(\/[^"')\s]+)/g, (m, p) => (existsSync(decodeURI(p).replace(/[?#].*$/, '')) ? `../vendor/${vendorAsset(decodeURI(p))}` : m))
-    .replace('</head>', '<link rel="stylesheet" id="sixfold-skin" href="../skin/sixfold.css"><script src="../snapshot.js"></script></head>');
+    .replace('</head>', '<link rel="stylesheet" id="sixfold-skin" href="../skin/sixfold.css"><script src="../snapshot.js"></script></head>')
+    // The snapshots are published with the site: keep the maintainer's home folder out of file URIs.
+    .replaceAll(`file://${ROOT}`, 'file:///workspace/sixfold');
+  if (html.includes(ROOT)) console.warn(`warning: ${file} still contains the local repository path`);
   if (html.includes(base)) console.warn(`warning: ${file} still references the app root`);
   writeFileSync(join(LAB, 'snapshots', file), html);
   console.log(`  ${file} (${(html.length / 1024).toFixed(0)} KB)`);

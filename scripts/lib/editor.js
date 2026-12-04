@@ -86,6 +86,12 @@ export async function runCommand(page, label) {
 
 /** Kill every process (main and helpers) started with this profile, then confirm none is left. */
 export function killProfile(userData) {
+  if (process.platform === 'win32') {
+    // No pkill: stop every process whose command line names this profile (not this PowerShell itself).
+    const like = userData.replace(/'/g, "''");
+    spawnSync('powershell', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -like '*${like}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`]);
+    return;
+  }
   spawnSync('pkill', ['-f', userData]);
   for (let i = 0; i < 20; i++) {
     if (spawnSync('pgrep', ['-f', userData]).status !== 0) return;
