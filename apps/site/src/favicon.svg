@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>Sixfold</title>
+<rect width="256" height="256" rx="56" fill="#15131C"/>
+<path d="M131.5 121.9 L131.5 25.9 L214.6 73.9 Z" fill="#F2A488"/>
+<path d="M131.5 121.9 L173.1 49.9 L214.6 73.9 Z" fill="#000" fill-opacity="0.18"/>
+<path d="M135.0 128.0 L218.1 80.0 L218.1 176.0 Z" fill="#2B59FF"/>
+<path d="M135.0 128.0 L218.1 128.0 L218.1 176.0 Z" fill="#000" fill-opacity="0.18"/>
+<path d="M131.5 134.1 L214.6 182.1 L131.5 230.1 Z" fill="#FCEE0A"/>
+<path d="M131.5 134.1 L173.1 206.1 L131.5 230.1 Z" fill="#000" fill-opacity="0.18"/>
+<path d="M124.5 134.1 L124.5 230.1 L41.4 182.1 Z" fill="#7CFF4D"/>
+<path d="M124.5 134.1 L82.9 206.1 L41.4 182.1 Z" fill="#000" fill-opacity="0.18"/>
+<path d="M121.0 128.0 L37.9 176.0 L37.9 80.0 Z" fill="#FF4FA3"/>
+<path d="M121.0 128.0 L37.9 128.0 L37.9 80.0 Z" fill="#000" fill-opacity="0.18"/>
+<path d="M124.5 121.9 L41.4 73.9 L124.5 25.9 Z" fill="#6EE7D8"/>
+<path d="M124.5 121.9 L82.9 49.9 L124.5 25.9 Z" fill="#000" fill-opacity="0.18"/>
+</svg>

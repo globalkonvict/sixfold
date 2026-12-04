@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sixfold: six themes that reshape VS Code and the editors built on it</title>
+  <meta name="description" content="Six full-workbench themes for VS Code, Cursor, VSCodium, Windsurf and Antigravity IDE. Each changes type, corners, depth and motion, not only colors. One-step install, fonts included; one-step removal.">
+  <meta name="theme-color" content="#15131c">
+  <meta property="og:title" content="Sixfold">
+  <meta property="og:description" content="Your editor, rebuilt six ways. Type, corners, depth and motion, not only colors.">
+  <meta property="og:image" content="/img/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Sixfold home">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#mark"/></svg>
+      <span>Sixfold</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#layers">Layers</a>
+      <a href="#plan">The plan</a>
+      <a href="#undo">Undo</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/globalkonvict/sixfold">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hall" aria-labelledby="hall-title">
+      <div class="intro">
+        <h1 id="hall-title">Your editor, rebuilt six&nbsp;ways.</h1>
+        <p class="lede">Sixfold is six themes for VS&nbsp;Code and the editors built on it. Each one restyles the whole workbench: type, corners, depth and motion, not only colors. One step to install, fonts included. One step to put everything back.</p>
+        <div class="cta">
+          <a class="button primary" href="vscode:extension/globalkonvict.sixfold">Install in VS Code</a>
+          <p class="also">Also for <a href="#install">Cursor, VSCodium, Antigravity IDE and Windsurf</a></p>
+        </div>
+        <div class="command">
+          <code><span aria-hidden="true">$ </span>npx sixfold</code>
+          <button class="copy" type="button" data-copy="npx sixfold" hidden>Copy</button>
+        </div>
+        <p class="note">Shows every change before it writes one. Node.js 20 or later.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="exhibit">
+          <div class="frame">
+            <img data-room="soft-serve" src="/img/soft-serve-workbench.webp" width="1440" height="858" alt="Sixfold Soft Serve: a warm paper workbench with pastel fills and rounded floating panels" fetchpriority="high">
+            <img data-room="blockprint" src="/img/blockprint-workbench.webp" width="1440" height="858" alt="Sixfold Blockprint: butter-yellow panels with thick black outlines and hard offset shadows" decoding="async">
+            <img data-room="hardwire" src="/img/hardwire-workbench.webp" width="1440" height="858" alt="Sixfold Hardwire: a black, square-cornered workbench with uppercase labels and hazard-yellow accents" decoding="async">
+            <img data-room="noble-gas" src="/img/noble-gas-workbench.webp" width="1440" height="858" alt="Sixfold Noble Gas: true black with thin neon-green outlines around each panel" decoding="async">
+            <img data-room="afterglow" src="/img/afterglow-workbench.webp" width="1440" height="858" alt="Sixfold Afterglow: deep violet with pink and cyan accents and italic keywords" decoding="async">
+            <img data-room="liquid" src="/img/liquid-workbench.webp" width="1440" height="858" alt="Sixfold Liquid: deep blue glass panels with soft cyan accents" decoding="async">
+          </div>
+          <div class="plan" aria-hidden="true">
+            <label for="room-soft-serve" data-room="soft-serve"></label>
+            <label for="room-blockprint" data-room="blockprint"></label>
+            <label for="room-hardwire" data-room="hardwire"></label>
+            <label for="room-noble-gas" data-room="noble-gas"></label>
+            <label for="room-afterglow" data-room="afterglow"></label>
+            <label for="room-liquid" data-room="liquid"></label>
+          </div>
+        </div>
+
+        <div class="controls">
+          <fieldset class="rooms">
+            <legend class="visually-hidden">Theme</legend>
+            <label><input type="radio" name="room" id="room-soft-serve" value="soft-serve" checked><span>Soft Serve</span></label>
+            <label><input type="radio" name="room" id="room-blockprint" value="blockprint"><span>Blockprint</span></label>
+            <label><input type="radio" name="room" id="room-hardwire" value="hardwire"><span>Hardwire</span></label>
+            <label><input type="radio" name="room" id="room-noble-gas" value="noble-gas"><span>Noble Gas</span></label>
+            <label><input type="radio" name="room" id="room-afterglow" value="afterglow"><span>Afterglow</span></label>
+            <label><input type="radio" name="room" id="room-liquid" value="liquid"><span>Liquid</span></label>
+          </fieldset>
+          <label class="switch"><input type="checkbox" role="switch" id="mono"><span>Monochrome</span></label>
+        </div>
+
+        <div class="labels" aria-live="polite">
+          <article class="wall-label" data-room="soft-serve">
+            <h2>Soft Serve</h2>
+            <p class="movement">Soft pastel, light</p>
+            <p>Warm paper, pastel fills, pillowy islands. A light theme that is not white.</p>
+            <dl>
+              <div><dt>Type</dt><dd>{{font:soft-serve}}</dd></div>
+              <div><dt>Shape</dt><dd>{{shape:soft-serve}}</dd></div>
+              <div><dt>Depth</dt><dd>Soft two-layer shadows under floating islands</dd></div>
+              <div><dt>Motion</dt><dd>{{motion:soft-serve}}</dd></div>
+            </dl>
+          </article>
+          <article class="wall-label" data-room="blockprint">
+            <h2>Blockprint</h2>
+            <p class="movement">Neo-brutalist, light</p>
+            <p>A screen-printed poster: thick ink outlines, hard offset shadows, flat blocks of color.</p>
+            <dl>
+              <div><dt>Type</dt><dd>{{font:blockprint}}</dd></div>
+              <div><dt>Shape</dt><dd>{{shape:blockprint}}</dd></div>
+              <div><dt>Depth</dt><dd>Hard 4&nbsp;px ink shadows with no blur; buttons press in</dd></div>
+              <div><dt>Motion</dt><dd>{{motion:blockprint}}</dd></div>
+            </dl>
+          </article>
+          <article class="wall-label" data-room="hardwire">
+            <h2>Hardwire</h2>
+            <p class="movement">Cyberpunk, dark</p>
+            <p>A corporate-dystopia HUD. Warning-label graphics, with hazard yellow as the only loud voice.</p>
+            <dl>
+              <div><dt>Type</dt><dd>{{font:hardwire}}</dd></div>
+              <div><dt>Shape</dt><dd>{{shape:hardwire}}</dd></div>
+              <div><dt>Depth</dt><dd>Flat. Corner brackets and hazard stripes instead of shadows</dd></div>
+              <div><dt>Motion</dt><dd>{{motion:hardwire}}</dd></div>
+            </dl>
+          </article>
+          <article class="wall-label" data-room="noble-gas">
+            <h2>Noble Gas</h2>
+            <p class="movement">Neon, dark</p>
+            <p>Neon tubing on true black. Light comes from outlines, never from fills, one accent at a time.</p>
+            <dl>
+              <div><dt>Type</dt><dd>{{font:noble-gas}}</dd></div>
+              <div><dt>Shape</dt><dd>{{shape:noble-gas}}</dd></div>
+              <div><dt>Depth</dt><dd>None. Each panel is a lit outline on black</dd></div>
+              <div><dt>Motion</dt><dd>{{motion:noble-gas}}</dd></div>
+            </dl>
+          </article>
+          <article class="wall-label" data-room="afterglow">
+            <h2>Afterglow</h2>
+            <p class="movement">Synthwave, dark</p>
+            <p>A 1980s sunset over a grid. Warm-to-cool gradients, with glow treated as a light source.</p>
+            <dl>
+              <div><dt>Type</dt><dd>{{font:afterglow}}</dd></div>
+              <div><dt>Shape</dt><dd>{{shape:afterglow}}</dd></div>
+              <div><dt>Depth</dt><dd>Pink and cyan glow; a horizon line under the palette</dd></div>
+              <div><dt>Motion</dt><dd>{{motion:afterglow}}</dd></div>
+            </dl>
+          </article>
+          <article class="wall-label" data-room="liquid">
+            <h2>Liquid</h2>
+            <p class="movement">Glass, dark</p>
+            <p>Deep water and frosted glass. Panels float over a still aurora; the palette dims what sits behind it.</p>
+            <dl>
+              <div><dt>Type</dt><dd>{{font:liquid}}</dd></div>
+              <div><dt>Shape</dt><dd>{{shape:liquid}}</dd></div>
+              <div><dt>Depth</dt><dd>22&nbsp;px frosted glass and long, soft shadows</dd></div>
+              <div><dt>Motion</dt><dd>{{motion:liquid}}</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers" class="layers" aria-labelledby="layers-title">
+      <h2 id="layers-title">One theme, three layers</h2>
+      <p class="section-lede">Each layer works without the ones above it, and each comes off on its own. Choose <strong>Colors only</strong> and you get Layer&nbsp;1; nothing else is touched.</p>
+      <div class="layers-grid">
+        <table>
+          <thead>
+            <tr><th scope="col">Layer</th><th scope="col">What it changes</th><th scope="col">Where it lives</th><th scope="col">How it comes off</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><span class="n">1</span> Theme</th><td>Every color in the workbench, the terminal and syntax highlighting; a set of product icons</td><td>A standard color theme extension</td><td>Pick another theme, or uninstall</td></tr>
+            <tr><th scope="row"><span class="n">2</span> Settings</th><td>Code and UI fonts, size, line height, ligatures, cursor, title bar, menu style, panel spacing</td><td>Your <code>settings.json</code>, after a snapshot of every value it replaces</td><td>Remove puts back each value, or unsets it</td></tr>
+            <tr><th scope="row"><span class="n">3</span> Skin</th><td>Shape, depth and motion: corners, outlines, shadows, glass, glow, entrances, the bundled faces in the UI</td><td>A marked block in the editor's <code>workbench.html</code> and a folder beside it; the original is backed up first</td><td>Remove restores the original byte for byte</td></tr>
+          </tbody>
+        </table>
+
+        <figure class="replica">
+          <div class="replica-stage" data-room-poster>
+            <img src="/img/soft-serve-palette.webp" width="1440" height="858" alt="The command palette in Sixfold Soft Serve" loading="lazy" decoding="async">
+          </div>
+          <figcaption>
+            <div class="replica-controls">
+              <button class="button" type="button" id="load-replica" hidden>Load the live replica</button>
+              <label class="switch" hidden><input type="checkbox" role="switch" id="skin" checked disabled><span>Layer&nbsp;3 skin</span></label>
+            </div>
+            <p>The live replica is the workbench DOM, captured from VSCodium 1.143, styled by the same skin files the extension installs; about 1&nbsp;MB. Turn the skin off to see Layers 1 and 2 alone. It follows the theme picked above.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="plan" class="strip" aria-labelledby="plan-title">
+      <div class="strip-text">
+        <h2 id="plan-title">Read the plan before anything changes</h2>
+        <p>The installer prints every setting with its current and new value, every editor file it will touch, and the backup it makes, then waits for a yes. Add <code>--dry-run</code> and it stops there. In the editor, <strong>What will change?</strong> shows the same list.</p>
+        <p>Downloads come from the GitHub release and are checked against its <code>SHA256SUMS</code>. Nothing asks for <code>sudo</code> or administrator rights, nothing is installed system-wide, and the extensions send nothing anywhere.</p>
+        <p class="caution"><strong>One notice to expect.</strong> While the skin is applied, the editor says its installation is corrupt. That is its checksum of the one file Sixfold patched; nothing is broken. Remove clears it, and <a href="https://github.com/globalkonvict/sixfold/blob/main/docs/TROUBLESHOOTING.md">the troubleshooting guide</a> explains it.</p>
+      </div>
+      <pre class="terminal" tabindex="0" aria-label="Example dry-run output"><code><span class="prompt">$</span> npx sixfold --theme hardwire --dry-run
+
+<b>Visual Studio Code 1.149.0</b>  (/usr/local/bin/code)
+  extensions  globalkonvict.sixfold-themes, globalkonvict.sixfold
+  settings    ~/Library/Application Support/Code/User/settings.json
+              (backup: settings.json.sixfold-backup)
+    workbench.colorTheme: (unset) → <i>"Sixfold Hardwire"</i>
+    editor.fontFamily: (unset) → <i>"'JetBrains Mono', 'SF Mono', Menlo, …"</i>
+    editor.fontSize: 14 → <i>13</i>
+    editor.lineHeight: (unset) → <i>1.6</i>
+    editor.cursorStyle: (unset) → <i>"block"</i>
+    window.menuStyle: (unset) → <i>"custom"</i>
+    workbench.productIconTheme: (unset) → <i>"sixfold-icons"</i>
+    … 12 more
+  editor files /Applications/Visual Studio Code.app/…/workbench/workbench.html
+    a marked block plus a sixfold/ folder (CSS, a small menu script,
+    ~6 MB of fonts); the original is backed up first.
+  fonts       bundled inside the extension and loaded by the skin;
+              nothing is installed system-wide
+
+<b>Dry run: nothing was changed.</b></code></pre>
+    </section>
+
+    <section id="undo" class="undo" aria-labelledby="undo-title">
+      <h2 id="undo-title">Three ways back</h2>
+      <ol class="ways">
+        <li>
+          <h3>From the editor</h3>
+          <p>Run <strong>Sixfold: Remove Full Makeover</strong> from the command palette. The skin comes out, <code>workbench.html</code> is restored from its backup, and every setting Sixfold wrote goes back to what it was.</p>
+        </li>
+        <li>
+          <h3>By uninstalling</h3>
+          <p>Uninstall Sixfold from the Extensions view, or run <code>npx sixfold uninstall</code>. The next time the editor starts, it puts everything back the same way.</p>
+        </li>
+        <li>
+          <h3>When the editor won't start</h3>
+          <p>Run <code>npx sixfold rollback</code> from a terminal. It restores the editor's files and your settings from the backups, without opening the editor.</p>
+        </li>
+      </ol>
+      <p class="after-update"><strong>After an editor update</strong> the skin is gone, because the update replaces <code>workbench.html</code>. Colors and settings stay. On the next start Sixfold offers <strong>Re-apply</strong>: one click.</p>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p class="section-lede">Installing <strong>Sixfold</strong> brings the six color themes with it. A notification then asks whether to apply the full makeover or keep colors only.</p>
+      <ul class="editors">
+        <li><span class="editor">VS Code</span><a class="button" href="vscode:extension/globalkonvict.sixfold">Open in VS Code</a><a href="https://marketplace.visualstudio.com/items?itemName=globalkonvict.sixfold">Marketplace</a></li>
+        <li><span class="editor">VS Code Insiders</span><a class="button" href="vscode-insiders:extension/globalkonvict.sixfold">Open in Insiders</a><a href="https://marketplace.visualstudio.com/items?itemName=globalkonvict.sixfold">Marketplace</a></li>
+        <li><span class="editor">Cursor</span><a class="button" href="cursor:extension/globalkonvict.sixfold">Open in Cursor</a><a href="https://open-vsx.org/extension/globalkonvict/sixfold">Open VSX</a></li>
+        <li><span class="editor">VSCodium</span><a class="button" href="vscodium:extension/globalkonvict.sixfold">Open in VSCodium</a><a href="https://open-vsx.org/extension/globalkonvict/sixfold">Open VSX</a></li>
+        <li><span class="editor">Antigravity IDE</span><a class="button" href="antigravity-ide:extension/globalkonvict.sixfold">Open in Antigravity IDE</a><a href="https://open-vsx.org/extension/globalkonvict/sixfold">Open VSX</a></li>
+        <li><span class="editor">Windsurf <small>(Devin Desktop)</small></span><span class="search">Search “Sixfold” in Extensions</span><a href="https://open-vsx.org/extension/globalkonvict/sixfold">Open VSX</a></li>
+      </ul>
+
+      <div class="routes">
+        <div class="route">
+          <h3>Any OS, with Node.js 20+</h3>
+          <div class="command"><code>npx sixfold</code><button class="copy" type="button" data-copy="npx sixfold" hidden>Copy</button></div>
+          <p>Finds your editors, shows the plan, installs, applies on the next start. <code>--help</code> lists every option.</p>
+        </div>
+        <div class="route">
+          <h3>macOS and Linux</h3>
+          <div class="command"><code>curl -fsSL https://raw.githubusercontent.com/globalkonvict/sixfold/main/packages/installer/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/globalkonvict/sixfold/main/packages/installer/install.sh | sh" hidden>Copy</button></div>
+          <p>Uses Node when it is there; otherwise installs the extensions with the editor's own CLI.</p>
+        </div>
+        <div class="route">
+          <h3>Windows PowerShell</h3>
+          <div class="command"><code>irm https://raw.githubusercontent.com/globalkonvict/sixfold/main/packages/installer/install.ps1 | iex</code><button class="copy" type="button" data-copy="irm https://raw.githubusercontent.com/globalkonvict/sixfold/main/packages/installer/install.ps1 | iex" hidden>Copy</button></div>
+          <p>The same, for Windows. Never asks for administrator rights.</p>
+        </div>
+      </div>
+
+      <div class="limits">
+        <h3>Where the skin can't go</h3>
+        <ul>
+          <li><strong>Read-only installs</strong> (Snap, Flatpak, AppImage, some system packages) get colors and settings; the installer says so before it starts.</li>
+          <li><strong>Native menus and title bars</strong> are drawn by the operating system. The settings layer switches them to the editor's own; if you keep them native, they stay native.</li>
+          <li><strong>Antigravity 2.0</strong>, the standalone app, isn't built on VS&nbsp;Code. Antigravity IDE is supported; its agent manager window keeps colors only.</li>
+          <li><strong>macOS</strong> lets an app change its own files but not a terminal's, so the makeover is applied by the editor itself on its next start.</li>
+        </ul>
+        <p><a href="https://github.com/globalkonvict/sixfold/blob/main/docs/COMPATIBILITY.md">Compatibility by editor and OS</a>, with what was tested and when.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="brand"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#mark"/></svg><span>Sixfold {{version}}</span></p>
+    <nav aria-label="Project">
+      <a href="https://github.com/globalkonvict/sixfold">Source</a>
+      <a href="https://github.com/globalkonvict/sixfold/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a>
+      <a href="https://github.com/globalkonvict/sixfold/blob/main/docs/DECISIONS.md">Decisions</a>
+      <a href="https://github.com/globalkonvict/sixfold/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/globalkonvict/sixfold/blob/main/LICENSE">MIT licence</a>
+    </nav>
+    <p class="fine">An independent open-source project, not affiliated with Microsoft or any editor vendor. VS Code is a trademark of Microsoft. Screenshots are VS&nbsp;Code 1.149 running each theme.</p>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 256 256">
+      <path d="M131.5 121.9 L131.5 25.9 L214.6 73.9 Z" fill="#F2A488"/><path d="M131.5 121.9 L173.1 49.9 L214.6 73.9 Z" fill="#000" fill-opacity="0.18"/>
+      <path d="M135.0 128.0 L218.1 80.0 L218.1 176.0 Z" fill="#2B59FF"/><path d="M135.0 128.0 L218.1 128.0 L218.1 176.0 Z" fill="#000" fill-opacity="0.18"/>
+      <path d="M131.5 134.1 L214.6 182.1 L131.5 230.1 Z" fill="#FCEE0A"/><path d="M131.5 134.1 L173.1 206.1 L131.5 230.1 Z" fill="#000" fill-opacity="0.18"/>
+      <path d="M124.5 134.1 L124.5 230.1 L41.4 182.1 Z" fill="#7CFF4D"/><path d="M124.5 134.1 L82.9 206.1 L41.4 182.1 Z" fill="#000" fill-opacity="0.18"/>
+      <path d="M121.0 128.0 L37.9 176.0 L37.9 80.0 Z" fill="#FF4FA3"/><path d="M121.0 128.0 L37.9 128.0 L37.9 80.0 Z" fill="#000" fill-opacity="0.18"/>
+      <path d="M124.5 121.9 L41.4 73.9 L124.5 25.9 Z" fill="#6EE7D8"/><path d="M124.5 121.9 L82.9 49.9 L124.5 25.9 Z" fill="#000" fill-opacity="0.18"/>
+    </symbol>
+  </svg>
+</body>
+</html>

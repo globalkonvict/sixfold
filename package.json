@@ -33,6 +33,7 @@
     "icons": "node scripts/icons.js",
     "montage": "node scripts/montage.js",
     "make-icon": "node scripts/make-icon.js",
-    "unpatch-test-copy": "node scripts/unpatch-test-copy.js"
+    "unpatch-test-copy": "node scripts/unpatch-test-copy.js",
+    "site": "node scripts/site.js"
   }
 }
