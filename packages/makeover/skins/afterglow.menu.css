@@ -1,8 +1,18 @@
-/* Afterglow menus: dark glass with the gradient edge; the hovered row is a soft pink wash with a lit leading edge. */
+/* Afterglow menus: dark glass with the gradient edge (a masked ring on ::after; ::before is the editor's own glass);
+   the hovered row is a soft pink wash with a lit leading edge. */
 & .monaco-menu-container .monaco-scrollable-element, & .monaco-menu-container.monaco-scrollable-element {
-	border: 1px solid transparent !important;
-	background-image: linear-gradient(var(--vscode-menu-background), var(--vscode-menu-background)), linear-gradient(120deg, var(--vscode-focusBorder), var(--vscode-terminal-ansiCyan)) !important;
-	background-origin: border-box !important;
-	background-clip: padding-box, border-box !important;
+	position: relative;
+	border-color: transparent !important;
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		padding: 1px;
+		border-radius: inherit;
+		background: linear-gradient(120deg, var(--vscode-focusBorder), var(--vscode-terminal-ansiCyan));
+		mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+		pointer-events: none;
+		z-index: 10;
+	}
 }
 & .monaco-menu-container .monaco-menu .action-item.focused .action-menu-item { box-shadow: inset 2px 0 0 var(--vscode-focusBorder); }

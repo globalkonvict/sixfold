@@ -23,19 +23,24 @@
 	}
 }
 
-/* Floating widgets: dark glass with a gradient border. The widget's own background stays underneath. */
+/* Floating widgets: dark glass with a gradient edge. The edge is a masked 1px ring on ::after (::before belongs to the
+   editor's own frosted glass in VS Code 1.14x), so it works whether or not the surface underneath is translucent. */
 & :is(.quick-input-widget, .notification-toast, .monaco-hover.workbench-hover, .editor-widget.suggest-widget, .monaco-dialog-box) {
-	border: 1px solid transparent !important;
-	background-image: linear-gradient(var(--ag-surface, var(--vscode-editorWidget-background)), var(--ag-surface, var(--vscode-editorWidget-background))), var(--ag-edge) !important;
-	background-origin: border-box !important;
-	background-clip: padding-box, border-box !important;
-}
-& .quick-input-widget { --ag-surface: var(--vscode-quickInput-background); }
-@media (--sf-blur) {
-	& .quick-input-widget {
-		--ag-surface: color-mix(in srgb, var(--vscode-quickInput-background) 86%, transparent);
-		backdrop-filter: blur(14px) saturate(130%);
+	border-color: transparent !important;
+	&::after {
+		content: '';
+		position: absolute;
+		inset: -1px;
+		padding: 1px;
+		border-radius: inherit;
+		background: var(--ag-edge);
+		mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+		pointer-events: none;
+		z-index: 10;
 	}
+}
+@media (--sf-blur) {
+	& .quick-input-widget { backdrop-filter: blur(14px) saturate(130%); }
 }
 & .quick-input-widget {
 	& .quick-input-header { padding: 10px 10px 8px !important; }
