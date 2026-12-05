@@ -72,7 +72,8 @@ jobs:
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.vsix dist/SHA256SUMS --title "Sixfold ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+        # Every publish step skips what is already out, so a failed run can simply be re-run.
+        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" dist/*.vsix dist/SHA256SUMS --title "Sixfold ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
       - name: Visual Studio Marketplace skipped (no VSCE_PAT)
         if: env.HAS_VSCE_PAT != 'true'
         run: echo '::notice::No VSCE_PAT, so the Visual Studio Marketplace was skipped. To list Sixfold there by hand, see docs/RELEASING.md.'
@@ -82,19 +83,23 @@ jobs:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
           v="${GITHUB_REF_NAME#v}"
-          npx --yes @vscode/vsce@3 publish --packagePath "dist/sixfold-themes-$v.vsix"
-          npx --yes @vscode/vsce@3 publish --packagePath "dist/sixfold-$v.vsix"
+          npx --yes @vscode/vsce@3 publish --packagePath "dist/sixfold-themes-$v.vsix" --skip-duplicate
+          npx --yes @vscode/vsce@3 publish --packagePath "dist/sixfold-$v.vsix" --skip-duplicate
       - name: Open VSX
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
           v="${GITHUB_REF_NAME#v}"
-          npx --yes ovsx publish "dist/sixfold-themes-$v.vsix" -p "$OVSX_PAT"
-          npx --yes ovsx publish "dist/sixfold-$v.vsix" -p "$OVSX_PAT"
+          # The first release creates the namespace (verify-pat fails while it does not exist).
+          npx --yes ovsx@0 verify-pat globalkonvict -p "$OVSX_PAT" || npx --yes ovsx@0 create-namespace globalkonvict -p "$OVSX_PAT"
+          npx --yes ovsx@0 publish "dist/sixfold-themes-$v.vsix" -p "$OVSX_PAT" --skip-duplicate
+          npx --yes ovsx@0 publish "dist/sixfold-$v.vsix" -p "$OVSX_PAT" --skip-duplicate
       - name: npm (sixfold installer)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish ./packages/installer --access public --provenance
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          if npm view "sixfold@$v" version >/dev/null 2>&1; then echo "sixfold@$v is already on npm"; else npm publish ./packages/installer --access public --provenance; fi
       - name: Site (Cloudflare Workers static assets)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

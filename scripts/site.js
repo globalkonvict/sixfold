@@ -28,7 +28,7 @@ const page = readFileSync(join(SRC, 'index.html'), 'utf8')
   .replace(/\{\{version\}\}/g, version);
 if (/\{\{/.test(page)) throw new Error('unfilled placeholder in index.html');
 // Link previews need absolute URLs; the deployed origin is only known at release (SITE_URL, a repository variable).
-const site = process.env.SITE_URL?.replace(/\/$/, '');
+const site = process.env.SITE_URL?.trim().replace(/\/$/, '');
 writeFileSync(join(OUT, 'index.html'), site ? page.replace('content="/img/og.png">', `content="${site}/img/og.png">\n  <meta property="og:url" content="${site}/">`) : page);
 for (const f of ['install.sh', 'install.ps1']) cpSync(join(ROOT, 'packages/installer', f), join(OUT, f));
 
