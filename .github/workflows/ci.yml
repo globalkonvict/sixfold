@@ -57,6 +57,9 @@ jobs:
           $env:PATH = "$bin;$env:PATH"; $env:SIXFOLD_FORCE_FALLBACK = '1'
           $out = powershell -NoProfile -ExecutionPolicy Bypass -File $script --dry-run | Out-String; $out
           if ($out -notmatch 'Dry run\. Would download') { exit 1 }
+          # The documented scriptblock one-liner runs inside the user's own session: it must not close it.
+          $out = powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content -Raw $script))) --dry-run; 'STILL-OPEN'" | Out-String; $out
+          if ($out -notmatch 'Dry run\. Would download' -or $out -notmatch 'STILL-OPEN') { exit 1 }
           # Node route: arguments reach `npx sixfold` (the local package stands in for the npm one).
           Remove-Item Env:SIXFOLD_FORCE_FALLBACK; $env:SIXFOLD_PACKAGE = "$PWD/packages/installer"
           $out = powershell -NoProfile -ExecutionPolicy Bypass -File $script --help | Out-String; $out
@@ -158,9 +161,10 @@ jobs:
           $env:SIXFOLD_RELEASE_BASE = 'http://127.0.0.1:8765/bad'
           $out = powershell -NoProfile -ExecutionPolicy Bypass -File packages/installer/install.ps1 | Out-String; $out
           if ($LASTEXITCODE -eq 0 -or $out -notmatch 'Checksum mismatch') { throw 'a tampered download was not refused' }
+          # The real install the way the README gives it, `irm ... | iex`: it must also leave the user's window open.
           $env:SIXFOLD_RELEASE_BASE = 'http://127.0.0.1:8765/good'
-          powershell -NoProfile -ExecutionPolicy Bypass -File packages/installer/install.ps1
-          if ($LASTEXITCODE -ne 0) { throw "install.ps1 failed ($LASTEXITCODE)" }
+          $out = powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content -Raw packages/installer/install.ps1 | Invoke-Expression; 'STILL-OPEN'" | Out-String; $out
+          if ($out -notmatch 'Done\.' -or $out -notmatch 'STILL-OPEN') { throw 'install.ps1 piped into iex did not finish, or closed the session' }
           $ext = & "$vs\bin\code.cmd" --list-extensions; $ext
           if ($ext -notcontains 'globalkonvict.sixfold-themes' -or $ext -notcontains 'globalkonvict.sixfold') { throw 'the extensions were not installed' }
           Stop-Process -Id $srv.Id -Force

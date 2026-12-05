@@ -5,6 +5,8 @@
 # editor's own CLI, verified against the release's SHA256SUMS, and the editor's first-run notification does the rest.
 # It never asks for administrator rights.
 $ErrorActionPreference = 'Stop'
+# Run as a file, report through the exit code. Piped into iex, `exit` would close the user's own window: return instead.
+$AsFile = [bool]$PSCommandPath
 $Version = '0.1.0'
 $Repo = 'globalkonvict/sixfold'
 $Package = if ($env:SIXFOLD_PACKAGE) { $env:SIXFOLD_PACKAGE } else { "sixfold@$Version" }   # test hook: a local package folder
@@ -17,7 +19,7 @@ if (-not $env:SIXFOLD_FORCE_FALLBACK -and (Get-Command node -ErrorAction Silentl
   # npm's npx.ps1 rebuilds its arguments from the caller's source text, which loses splatted @args; npx.cmd passes them through.
   $npx = if (Get-Command npx.cmd -ErrorAction SilentlyContinue) { 'npx.cmd' } else { 'npx' }
   & $npx --yes $Package @args
-  exit $LASTEXITCODE
+  if ($AsFile) { exit $LASTEXITCODE }; return
 }
 
 # --- Fallback: no Node.js 20+ -----------------------------------------------------------------------------------
@@ -40,7 +42,7 @@ foreach ($base in @((Join-Path $env:LOCALAPPDATA 'Programs'), $env:ProgramFiles)
 }
 if ($clis.Count -eq 0) {
   Write-Host 'No VS Code-based editor CLI found (code, cursor, windsurf, codium, antigravity-ide). Install one and try again.'
-  exit 1
+  if ($AsFile) { exit 1 }; return
 }
 
 $base = if ($env:SIXFOLD_RELEASE_BASE) { $env:SIXFOLD_RELEASE_BASE } else { "https://github.com/$Repo/releases/download/v$Version" }   # test hook: a locally served release
@@ -48,7 +50,7 @@ $files = @("sixfold-themes-$Version.vsix", "sixfold-$Version.vsix")
 if ($Dry) {
   Write-Host "Dry run. Would download $($files -join ' and ') from $base, check them against SHA256SUMS, and install them with:"
   foreach ($c in $clis) { Write-Host "  `"$c`" --install-extension <both files> --force" }
-  exit 0
+  if ($AsFile) { exit 0 }; return
 }
 
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("sixfold-" + [guid]::NewGuid())
@@ -65,17 +67,22 @@ try {
     $out = Join-Path $tmp $f
     Invoke-WebRequest -UseBasicParsing -Uri "$base/$f" -OutFile $out
     $got = (Get-FileHash -Algorithm SHA256 $out).Hash.ToLower()
-    if ($sums[$f] -ne $got) { Write-Host "Checksum mismatch for $f. Nothing was installed."; exit 1 }
+    if ($sums[$f] -ne $got) { Write-Host "Checksum mismatch for $f. Nothing was installed."; if ($AsFile) { exit 1 }; return }
   }
   foreach ($c in $clis) {
     Write-Host "Installing into $c"
     # Antigravity IDE's CLI crashes on about 2 runs in 5 ("... is NOT registered"); retry that crash only.
+    # PowerShell 5.1 turns anything a program writes to stderr into an error, and 'Stop' would end the script on the
+    # editor CLI's harmless warnings (a Node deprecation notice). Judge the CLI by its exit code instead.
+    $ErrorActionPreference = 'Continue'
     for ($i = 0; $i -lt 5; $i++) {
-      $out = & $c --install-extension (Join-Path $tmp $files[0]) --install-extension (Join-Path $tmp $files[1]) --force 2>&1 | Out-String
-      if ($LASTEXITCODE -eq 0 -or $out -notmatch 'is NOT registered') { break }
+      $out = & $c --install-extension (Join-Path $tmp $files[0]) --install-extension (Join-Path $tmp $files[1]) --force 2>&1 | ForEach-Object { "$_" } | Out-String
+      $code = $LASTEXITCODE
+      if ($code -eq 0 -or $out -notmatch 'is NOT registered') { break }
     }
+    $ErrorActionPreference = 'Stop'
     Write-Host $out
-    if ($LASTEXITCODE -ne 0) { throw "$c failed with exit code $LASTEXITCODE" }
+    if ($code -ne 0) { throw "$c failed with exit code $code" }
   }
   Write-Host 'Done. Open your editor and choose "Apply full makeover" or "Colors only" in the Sixfold notification.'
 } finally {
