@@ -35,10 +35,10 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
 
 1.0 means every editor and OS the README names has been tested for real, and the release candidate has been used for a while without anyone losing a working editor.
 
-- [ ] **Windows**, on a real machine:
+- [x] **Windows** (CI on Windows Server 2025; Cursor, Antigravity and Devin for Windows are still untested in COMPATIBILITY):
   - [x] `install.ps1` by both routes, for real in CI (2026-12-05): with Node, and without Node from a locally served release, as a file and piped into `iex`.
   - [x] Layer 3 on a per-user VS Code install (`%LOCALAPPDATA%\Programs`): all four routes in CI (2026-12-05).
-  - [ ] A system-wide install (`Program Files`) fails with the read-only message, as a standard user. A unit test covers the same permission rules; CI runners are administrators, so a real standard-user run is still owed.
+  - [x] A system-wide install (`Program Files`) fails with the read-only message, as a real standard user, and changes nothing (CI job `standard-user`, 2026-12-05).
 - [ ] **Cursor:** the re-apply notice after a real Cursor update (the hand check is done).
 - [x] **VS Code Insiders** 1.150.0: `product.json` read and all four routes pass (2026-12-05).
 - [x] **Devin Desktop 3.16.16 (formerly Windsurf):** `product.json` read; route 3 passes, and the owner checked it by hand (2026-12-05). Still owed: teach the installers its `devin-desktop` CLI, and dismiss its first-run screen in the harness so routes 1, 2 and 4 run.
