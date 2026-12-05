@@ -1,6 +1,6 @@
 # Sixfold: Full Makeover
 
-The [Sixfold themes](https://marketplace.visualstudio.com/items?itemName=globalkonvict.sixfold-themes) change colors.
+The [Sixfold themes](https://open-vsx.org/extension/globalkonvict/sixfold-themes) change colors.
 This extension changes the rest of the editor to match each theme: fonts, corner radius, spacing, borders, shadows,
 glow or blur, and motion. Installing it installs the themes too.
 

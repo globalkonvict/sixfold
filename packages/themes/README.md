@@ -39,7 +39,7 @@ For the matching icons, run **Preferences: Product Icon Theme** and pick **Sixfo
 
 ## Want the full makeover?
 
-The themes change colors only. **[Sixfold: Full Makeover](https://marketplace.visualstudio.com/items?itemName=globalkonvict.sixfold)**
+The themes change colors only. **[Sixfold: Full Makeover](https://open-vsx.org/extension/globalkonvict/sixfold)**
 goes further: each theme's own fonts, corner radius, spacing, shadows, glow or blur, and motion. It is opt-in, shows
 every change before it makes it, and removes itself without a trace.
 

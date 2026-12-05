@@ -5,7 +5,7 @@ A release is one tag. Pushing `vX.Y.Z` runs `.github/workflows/release.yml`:
 1. **build** checks that the tag matches every package version and both installer scripts, then runs the tests, packages both VSIX files with `SHA256SUMS`, and builds the site.
 2. **publish** waits for approval on the protected `release` environment, then, in this order:
    1. creates the GitHub release with the two VSIX files and `SHA256SUMS`;
-   2. publishes to the Visual Studio Marketplace, themes first because the makeover depends on them;
+   2. publishes to the Visual Studio Marketplace, themes first because the makeover depends on them. Only when `VSCE_PAT` is set; otherwise it skips this step with a notice (D22);
    3. publishes to Open VSX;
    4. publishes the `sixfold` installer to npm, with provenance;
    5. deploys the site to Cloudflare Workers.
@@ -22,7 +22,7 @@ The order matters. The installers download from the GitHub release, and the site
 
 | Secret | Where to get it | Scope |
 |---|---|---|
-| `VSCE_PAT` | Azure DevOps › User settings › Personal access tokens | Organization: **All accessible organizations**; Scopes: **Marketplace › Manage** |
+| `VSCE_PAT` (optional) | Azure DevOps › User settings › Personal access tokens | Organization: **All accessible organizations**; Scopes: **Marketplace › Manage** |
 | `OVSX_PAT` | open-vsx.org › Settings › Access Tokens (sign in with GitHub, then sign the Eclipse publisher agreement) | Publish |
 | `NPM_TOKEN` | npmjs.com › Access Tokens › Generate (granular) | Read and write, for the `sixfold` package |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard › My Profile › API Tokens › "Edit Cloudflare Workers" template | Your account |
@@ -30,7 +30,9 @@ The order matters. The installers download from the GitHub release, and the site
 
 4. Settings › Variables: add the repository variable `SITE_URL`. Use the site's final origin, for example `https://sixfold-site.<your-subdomain>.workers.dev` or a custom domain. It makes the link-preview image URL absolute.
 
-**Visual Studio Marketplace.** Create the publisher `globalkonvict` at <https://marketplace.visualstudio.com/manage>. The ID must match `publisher` in both `package.json` files.
+**Visual Studio Marketplace (optional).** Create the publisher `globalkonvict` at <https://marketplace.visualstudio.com/manage>. The ID must match `publisher` in both `package.json` files.
+
+Without an Azure DevOps token, leave `VSCE_PAT` out: the release skips the Marketplace, and VS Code users install with the one-line installers, which download from the GitHub release. To list Sixfold anyway, sign in to the management page with a Microsoft account (no Azure DevOps needed), create the publisher, and upload the VSIX files from the GitHub release by hand: **New extension › Visual Studio Code**, `sixfold-themes-<version>.vsix` first, then `sixfold-<version>.vsix`. Upload each later release with **Update** on the extension's row. Once both are listed, put the Marketplace links back in `README.md` and `apps/site/src/index.html` (the VS Code and Insiders rows, and the hero button).
 
 **Open VSX.** Create the namespace once:
 

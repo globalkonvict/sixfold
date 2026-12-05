@@ -50,6 +50,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment: release
+    env:
+      HAS_VSCE_PAT: ${{ secrets.VSCE_PAT != '' }}   # the Marketplace is optional (D22)
     permissions:
       contents: write   # create the GitHub release
       id-token: write   # npm provenance
@@ -71,7 +73,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/*.vsix dist/SHA256SUMS --title "Sixfold ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+      - name: Visual Studio Marketplace skipped (no VSCE_PAT)
+        if: env.HAS_VSCE_PAT != 'true'
+        run: echo '::notice::No VSCE_PAT, so the Visual Studio Marketplace was skipped. To list Sixfold there by hand, see docs/RELEASING.md.'
       - name: Visual Studio Marketplace (themes first; the makeover depends on them)
+        if: env.HAS_VSCE_PAT == 'true'
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |

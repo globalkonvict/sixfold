@@ -141,3 +141,11 @@ The UMD build of `jsonc-parser` loads its parts with dynamic `require` calls tha
 - **File icons.** A custom file icon set (a stretch goal in the brief) is not shipped. The preset doesn't set `workbench.iconTheme`, because Sixfold never installs a third-party extension on the user's behalf. The README recommends sets that are on both the Visual Studio Marketplace and Open VSX (checked 2026-12-04):
   - *Symbols* (`miguelsolorio.symbols`), quiet and monochrome, for Soft Serve, Noble Gas and Liquid.
   - *Material Icon Theme* (`PKief.material-icon-theme`), flat and solid, for Blockprint, Hardwire and Afterglow.
+
+## D22. The Visual Studio Marketplace is optional at launch (2026-12-05)
+
+Publishing to the Marketplace from CI needs an Azure DevOps personal access token, and the maintainer can't get one. The release workflow publishes there only when `VSCE_PAT` is set and otherwise skips the step with a notice. Everything else still ships: the GitHub release, Open VSX (the registry Cursor, VSCodium, Windsurf and Antigravity IDE use), npm and the site.
+
+VS Code users lose the Extensions-view install, not Sixfold. `npx sixfold`, `install.sh` and `install.ps1` all download the two VSIX files from the GitHub release and check them against `SHA256SUMS`, so the README and the site send VS Code users there. A hand-installed VSIX of the makeover can't pull its themes dependency from a registry, so the manual route says to install `sixfold-themes` first.
+
+The Marketplace can be added later without Azure DevOps: a Microsoft account can create the publisher and upload the VSIX files on the management page (RELEASING.md).

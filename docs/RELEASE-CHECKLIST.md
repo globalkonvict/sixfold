@@ -22,12 +22,9 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
 ### Before tagging v0.1.0 (owner)
 
 - [x] Create the GitHub repository and push; CI passes on Linux, macOS and Windows (2026-12-05, run 47470567506), including the full round trip on Windows Server 2025 and a real `install.ps1` install.
-- [ ] One-time setup from [RELEASING.md](RELEASING.md):
-  - registry accounts and tokens;
-  - the protected `release` environment;
-  - private vulnerability reporting;
-  - `SITE_URL`.
-- [ ] `npm view sixfold`: confirm the package name is still free.
+- [x] The protected `release` environment (you as required reviewer; deploys only from `v*` tags) and private vulnerability reporting (2026-12-05).
+- [ ] Tokens in the `release` environment, from [RELEASING.md](RELEASING.md): `OVSX_PAT`, `NPM_TOKEN`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; and the repository variable `SITE_URL`. `VSCE_PAT` is optional: without it the release skips the Visual Studio Marketplace (D22).
+- [x] `npm view sixfold`: the name is still free (2026-12-05).
 - [ ] Look over the landing site and `apps/site/DESIGN.md`. The visual direction was chosen and reviewed without a round of your feedback.
 - [x] Cursor 3.33.23: the preset and skin apply, and uninstall and rollback restore the folder byte-for-byte (round-trip routes 2 and 3).
 - [ ] Cursor by hand: open it with the full makeover and look at each theme, including Cursor's agent panels. Run **Sixfold: Remove Full Makeover**. Record the result in COMPATIBILITY. The harness can't see Cursor's window (D13).

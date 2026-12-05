@@ -5,7 +5,7 @@
 <p align="center">Six themes for VS Code and the editors built on it, each restyling the whole workbench:<br>type, corners, depth and motion, not only colors.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=globalkonvict.sixfold">VS Code Marketplace</a> ·
+  <a href="https://github.com/globalkonvict/sixfold/releases/latest">Releases</a> ·
   <a href="https://open-vsx.org/extension/globalkonvict/sixfold">Open VSX</a> ·
   <a href="https://www.npmjs.com/package/sixfold">npm</a> ·
   <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a>
@@ -26,7 +26,10 @@ Two people using two Sixfold themes should describe two different applications. 
 
 ## Install
 
-**From the editor.** Search for **Sixfold** in the Extensions view. VS Code installs it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=globalkonvict.sixfold); Cursor, VSCodium, Windsurf and Antigravity IDE from [Open VSX](https://open-vsx.org/extension/globalkonvict/sixfold).
+**From the editor (Cursor, VSCodium, Windsurf, Antigravity IDE).** Search for **Sixfold** in the Extensions view. These editors install it from [Open VSX](https://open-vsx.org/extension/globalkonvict/sixfold).
+
+**VS Code** (and Insiders): use one of the commands below. Sixfold isn't on the Visual Studio Marketplace yet, so VS Code's Extensions view doesn't list it. To install by hand instead, download both VSIX files from the [latest release](https://github.com/globalkonvict/sixfold/releases/latest) and install `sixfold-themes` first, then `sixfold` (Extensions view › **…** › **Install from VSIX…**).
+
 Installing **Sixfold** brings **Sixfold Themes** with it. A notification then asks: **Apply full makeover**, **Colors only**, or **What will change?**
 
 **From a terminal**, with Node.js 20 or later. It finds your editors, prints every change, and waits for a yes:
