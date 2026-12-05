@@ -37,6 +37,7 @@
     "site": "node scripts/site.js",
     "test:linux": "sh test/linux/run.sh",
     "screenshots:layer1": "node scripts/layer1-shots.js",
-    "perf": "node scripts/perf-scroll.js"
+    "perf": "node scripts/perf-scroll.js",
+    "test:update": "node scripts/real-update.js"
   }
 }

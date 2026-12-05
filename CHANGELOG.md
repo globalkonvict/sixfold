@@ -19,5 +19,5 @@ First release candidate.
 - Landing site (static, for Cloudflare Workers) with a live replica of the workbench.
 
 ### Tested
-- VS Code 1.149.0 (macOS, Linux, Windows), VSCodium 1.143 and Antigravity IDE 2.8.0 (macOS): all three install routes and the one-click re-apply after an editor update, with a
+- VS Code 1.149.0 (macOS, Linux, Windows zip and User installer), VS Code Insiders 1.150 (macOS), VSCodium 1.143 (macOS, Windows) and Antigravity IDE 2.8.0 (macOS): all three install routes and the one-click re-apply after an editor update, with a
   byte-identical Remove. See `docs/COMPATIBILITY.md` for the full matrix and what is not tested yet.

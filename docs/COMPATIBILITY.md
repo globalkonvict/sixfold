@@ -11,7 +11,7 @@ Facts here come from the editors themselves: `product.json` in each installed or
 | Cursor | 3.33.23 (`2e11a476`) | 1.147.0 (`vscodeVersion`) | `cursor` | `cursor` | `.cursor` | Cursor's own gallery (`marketplace.cursorapi.com`), an Open VSX mirror | `out/vs/code/electron-sandbox/workbench/` (older path) | downloaded build |
 | VSCodium | 1.143.17232 (`c072cf64`) | 1.143 | `codium` | `vscodium` | `.vscode-oss` | Open VSX | `out/vs/code/electron-browser/workbench/` | downloaded build |
 | Devin Desktop (formerly Windsurf) | not downloaded | 1.141.2 as of v3.12.32 (2026-11-08 changelog) | unverified | unverified | unverified | unverified (team policy can force a gallery URL) | unverified | docs.devin.ai changelog and admin docs |
-| VS Code Insiders | not tested | — | `code-insiders` | `vscode-insiders` | `.vscode-insiders` | Visual Studio Marketplace | same as Stable | brief; not verified |
+| VS Code Insiders | 1.150.0-insider (`0c612946`) | 1.150.0 | `code-insiders` | `vscode-insiders` | `.vscode-insiders` | Visual Studio Marketplace | `out/vs/code/electron-browser/workbench/` | private copy in `.vscode-test/` (read 2026-12-05) |
 
 Differences from the build brief's table:
 
@@ -37,19 +37,22 @@ All checked editors list `workbench.html` in `product.json` `checksums`, so ever
 
 ## Test matrix
 
-Each cell is **verified** (tested on that date and version), **degraded** (works with a stated limit), **unsupported** (cannot work; fails with a clear message), or **untested**. Every verified cell was tested against a private copy of the editor, never an installed editor: in `.vscode-test/` on 2026-12-04, and on a GitHub Actions runner for Windows on 2026-12-05.
+Each cell is **verified** (tested on that date and version), **degraded** (works with a stated limit), **unsupported** (cannot work; fails with a clear message), or **untested**. Every verified cell was tested against a private copy of the editor, never an installed editor: in `.vscode-test/` on 2026-12-04 and 2026-12-05, and on GitHub Actions runners (throwaway machines) on 2026-12-05.
 
 <!-- matrix:start -->
 | Editor × OS | Layer 1 theme | Layer 2 preset | Layer 3 skin | Remove / rollback | Notes |
 |---|---|---|---|---|---|
-| VS Code 1.149.0 × macOS 27.0.1 (arm64) | verified | verified | verified | verified: byte-identical | All four round-trip routes. 5,000-line scroll at 60 fps with the skin, same as without it |
+| VS Code 1.149.0 × macOS 27.0.1 (arm64) | verified | verified | verified | verified: byte-identical | All four round-trip routes. A real update from 1.148.0 (`npm run test:update`). 5,000-line scroll at 60 fps with the skin, same as without it |
+| VS Code Insiders 1.150.0 × macOS 27.0.1 | verified | verified | verified | verified: byte-identical | All four routes |
 | Antigravity IDE 2.8.0 (base 1.107.0) × macOS 27.0.1 | verified | verified | verified | verified: byte-identical | All four routes. Agent manager window stays colors only. Its CLI crashes on about 2 runs in 5; the installer retries that crash |
 | VSCodium 1.143.17232 × macOS 27.0.1 | verified | verified | verified | verified: byte-identical | All four routes |
 | Cursor 3.33.23 × macOS 27.0.1 | applied, not inspected | verified | applied, not inspected | verified: byte-identical | Routes 2 and 3 pass. Cursor refuses a debugger, so nothing could look at the window: routes 1 and 4 and the captures need a check by hand (D13). Cursor adds its own keys to `settings.json` on first start; Sixfold leaves them alone |
-| VS Code 1.149.0 × Ubuntu 24.04 (arm64, Docker + Xvfb) | verified | verified | verified | verified: byte-identical | All four routes; `install.sh` dry runs for the Node and no-Node routes; shellcheck clean. `sh test/linux/run.sh` |
+| VS Code 1.149.0 × Ubuntu 24.04 (arm64 Docker + Xvfb; x64 in CI) | verified | verified | verified | verified: byte-identical | All four routes, here (`sh test/linux/run.sh`) and in CI. `install.sh` without Node installed for real in CI from a locally served release, after refusing a tampered file; shellcheck clean |
 | vscode.dev / github.dev | expected, not run live | unsupported | unsupported | n/a | The theme extension has no code and vsce tags it `__web_extension`. The makeover edits files, so it is desktop only and the web registries do not offer it |
-| VS Code 1.149.0 × Windows Server 2025 (x64, GitHub Actions `windows-latest`) | verified | verified | verified | verified: byte-identical | All four routes, on the zip build. `install.ps1` installed for real through its Node route with local VSIX files; the editor applied the skin on its next start, and `rollback` restored `workbench.html` byte for byte. Unit tests, the CLI, and `install.ps1` dry runs with and without Node pass in Windows PowerShell 5.1. CI run 47470567506 |
-| VS Code's User and System installers, and every fork × Windows | untested | untested | untested | untested | Needs a real Windows machine. Expected: the User installer (`%LOCALAPPDATA%\Programs`) works like the zip build; the System installer (`Program Files`) fails with the read-only message. `install.ps1` without Node has only been dry-run, because it downloads from a release |
+| VS Code 1.149.0 × Windows Server 2025 (x64, GitHub Actions `windows-latest`) | verified | verified | verified | verified: byte-identical | All four routes on the zip build and on the User installer (`%LOCALAPPDATA%\Programs`). `install.ps1` for real by both routes: with Node (the editor applied the skin on its next start; `rollback` restored `workbench.html` byte for byte) and without Node (from a locally served release, after refusing a tampered file), run as a file and piped into `iex`. Windows PowerShell 5.1. CI run 47472300000 |
+| VSCodium 1.143.17232 × Windows Server 2025 | verified | verified | verified | verified: byte-identical | All four routes (CI) |
+| VS Code's System installer (`Program Files`) × Windows | degraded (expected) | expected | unsupported (expected) | n/a | Not run as a standard user: CI runners are administrators. A unit test closes a folder with Windows permissions, as `Program Files` is for a standard user, and the injector refuses with `READ_ONLY` and writes nothing. The message points to the User installer |
+| Cursor, Antigravity IDE and Devin Desktop × Windows | untested | untested | untested | untested | Needs a real Windows machine (or their Windows builds in CI) |
 <!-- matrix:end -->
 
 ### What each cell means
@@ -73,3 +76,6 @@ Each cell is **verified** (tested on that date and version), **degraded** (works
   - VS Code's Windows builds keep `resources\app` in a folder named after the commit (`<install>\fd90a6deb0\resources\app`). The CLI and the harness look one level down for it.
   - Node's `access()` on Windows sees only the read-only attribute, not folder permissions, so a `Program Files` install looked writable. The injector now tries a real write first and, for `Program Files`, says to use the User installer.
   - npm's `npx.ps1` rebuilds its arguments from the caller's source text and dropped the ones `install.ps1` passed on. `install.ps1` calls `npx.cmd` instead.
+  - Windows PowerShell 5.1 turns anything a program writes to stderr into an error. With `$ErrorActionPreference = 'Stop'`, the editor CLI's harmless Node deprecation warning ended `install.ps1` without Node on every machine. It now judges the CLI by its exit code.
+  - Piped into `iex` (the README's one-liner), the script runs in the user's own window, where `exit` would have closed it. It returns instead and uses exit codes only when run as a file.
+- **A real update** (`npm run test:update`, 2026-12-05): a private VS Code 1.148.0 with the full makeover had its app replaced by 1.149.0, as the macOS updater swaps the whole bundle. On the next start the Re-apply notice appeared, one click restored the skin, and Remove left 1.149.0's `workbench` folder byte-identical to a clean copy.

@@ -50,6 +50,8 @@ SIXFOLD_EDITOR_CLI="$PWD/.vscode-test/forks/vscodium/VSCodium.app/Contents/Resou
 npm run test:roundtrip
 ```
 
+`VSCODE_VERSION=insiders npm run test:roundtrip` runs it on a private VS Code Insiders. `npm run test:update` (macOS) patches a private VS Code 1.148.0, replaces its app with 1.149.0 as an update does, and checks the Re-apply notice and a byte-identical Remove.
+
 `npm run test:linux` runs the build, the tests, the round trip and the `install.sh` dry runs in Ubuntu 24.04 under Docker. `npm run perf` and `npm run screenshots:layer1` produce the numbers and captures quoted in [COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Skins and editor updates
