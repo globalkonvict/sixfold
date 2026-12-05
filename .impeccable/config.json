@@ -67,15 +67,6 @@
         "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
       },
       {
-        "rule": "side-tab",
-        "value": "*",
-        "files": [
-          "apps/site/public/lab/skin/sixfold.css"
-        ],
-        "createdAt": "2026-12-04T17:56:25.329Z",
-        "reason": "agent decision: this is the editor skin (six themes, each with its own fonts, colors and radii per its theme brief) copied into the site's live replica; the site's DESIGN.md does not govern it"
-      },
-      {
         "rule": "design-system-color",
         "value": "*",
         "files": [

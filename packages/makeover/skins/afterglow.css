@@ -55,7 +55,7 @@
 		pointer-events: none;
 	}
 	& .quick-input-box .monaco-inputbox { border-radius: 8px !important; }
-	& .quick-input-list .monaco-list-row.focused { box-shadow: inset 2px 0 0 var(--ag-pink); }
+	& .quick-input-list .monaco-list-row.focused { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ag-pink) 70%, transparent); }
 }
 
 /* Active tab: a pink-to-cyan hairline along its lower edge. */

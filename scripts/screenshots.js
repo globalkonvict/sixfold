@@ -95,7 +95,7 @@ try {
     await shot(t, 'settings');
     await page.keyboard.press('Meta+W');
 
-    await runCommand(page, 'Sixfold Probe: Diff');
+    await runCommand(page, 'Sixfold Probe: Open Diff');
     await wait(1800);
     await shot(t, 'diff');
     await page.keyboard.press('Meta+W');
