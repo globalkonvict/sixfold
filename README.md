@@ -5,6 +5,7 @@
 <p align="center">Six themes for VS Code and the editors built on it, each restyling the whole workbench:<br>type, corners, depth and motion, not only colors.</p>
 
 <p align="center">
+  <a href="https://sixfold-site.sarthakwarlock.workers.dev"><strong>Website</strong></a> ·
   <a href="https://github.com/globalkonvict/sixfold/releases/latest">Releases</a> ·
   <a href="https://open-vsx.org/extension/globalkonvict/sixfold">Open VSX</a> ·
   <a href="https://www.npmjs.com/package/sixfold">npm</a> ·
@@ -21,6 +22,8 @@
 | **Noble Gas** | Neon | dark | Sora / Commit Mono | Thin lit outlines on true black |
 | **Afterglow** | Synthwave | dark | Outfit / Victor Mono | Pink and cyan glow, a horizon under the palette |
 | **Liquid** | Glass | dark | Instrument Sans / Geist Mono | Frosted glass over a still aurora |
+
+See all six, and try each one live, at **[sixfold-site.sarthakwarlock.workers.dev](https://sixfold-site.sarthakwarlock.workers.dev)**.
 
 Two people using two Sixfold themes should describe two different applications. The [difference test](screenshots/difference-test-workbench.png) shows all six in greyscale: with color gone, the shapes still differ.
 
