@@ -194,3 +194,34 @@ jobs:
         with:
           name: roundtrip-logs-${{ matrix.os }}
           path: .vscode-test/profiles/*/user-data/logs
+
+  standard-user:
+    name: Program Files install as a standard user (Windows)
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: VS Code's System installer, then Sixfold as a standard (non-admin) user
+        shell: powershell
+        run: |
+          $setup = Join-Path $env:RUNNER_TEMP 'VSCodeSetup.exe'
+          Invoke-WebRequest -UseBasicParsing 'https://update.code.visualstudio.com/1.149.0/win32-x64/stable' -OutFile $setup
+          Start-Process $setup -ArgumentList '/VERYSILENT', '/NORESTART', '/MERGETASKS=!runcode' -Wait
+          $cli = Join-Path $env:ProgramFiles 'Microsoft VS Code\bin\code.cmd'
+          if (-not (Test-Path $cli)) { throw 'the System installer did not install VS Code' }
+          # Runners are administrators: make a standard user (Users group only) and run the check as that user.
+          $pw = ConvertTo-SecureString ('Sx1!' + [guid]::NewGuid().ToString('N')) -AsPlainText -Force
+          New-LocalUser -Name 'sixfold-user' -Password $pw -AccountNeverExpires | Out-Null
+          Add-LocalGroupMember -SID 'S-1-5-32-545' -Member 'sixfold-user'
+          $node = (Get-Command node).Source
+          foreach ($d in $env:GITHUB_WORKSPACE, (Split-Path $node)) { icacls $d /grant '*S-1-5-32-545:(OI)(CI)RX' /Q | Out-Null }
+          $out = 'C:\sixfold-su'; New-Item -ItemType Directory $out | Out-Null
+          icacls $out /grant '*S-1-5-32-545:(OI)(CI)M' /Q | Out-Null
+          $cred = New-Object System.Management.Automation.PSCredential('sixfold-user', $pw)
+          $script = Join-Path $env:GITHUB_WORKSPACE 'test\windows\standard-user.cjs'
+          $p = Start-Process $node -ArgumentList "`"$script`"", "`"$cli`"" -Credential $cred -LoadUserProfile -WorkingDirectory $out -RedirectStandardOutput "$out\out.txt" -RedirectStandardError "$out\err.txt" -Wait -PassThru
+          Get-Content "$out\out.txt", "$out\err.txt"
+          if ($p.ExitCode -ne 0) { throw "the standard-user check failed with exit code $($p.ExitCode)" }
