@@ -61,7 +61,16 @@ function status(appRoot) {
 }
 
 function canWrite(p) {
-  try { fs.accessSync(p, fs.constants.W_OK); return true; } catch { return false; }
+  try {
+    fs.accessSync(p, fs.constants.W_OK);
+    // Windows: access() only sees the read-only attribute, not folder permissions (Program Files). Probe for real.
+    if (process.platform === 'win32' && fs.statSync(p).isDirectory()) {
+      const probe = path.join(p, `.sixfold-probe-${process.pid}`);
+      fs.writeFileSync(probe, '');
+      fs.rmSync(probe, { force: true });
+    }
+    return true;
+  } catch { return false; }
 }
 
 function readOnlyError(appRoot, err) {
@@ -69,6 +78,7 @@ function readOnlyError(appRoot, err) {
   let fix = `Sixfold never asks for admin rights. Colors (Layer 1) still work. To use the full makeover, install the editor somewhere your user can write, or give your user write access to:\n  ${where}`;
   if (/\/snap\//.test(where)) fix = 'Snap installs are read-only by design and cannot be patched. Use the .deb/.rpm/.tar.gz build of the editor for the full makeover; colors still work here.';
   else if (/\.mount_|AppImage/i.test(where)) fix = 'AppImage installs are mounted read-only and cannot be patched. Extract the AppImage (--appimage-extract) or use the .tar.gz build for the full makeover; colors still work here.';
+  else if (process.platform === 'win32' && /\\Program Files( \(x86\))?\\/i.test(where)) fix = `This is a system-wide install in Program Files, which only an administrator can change, and Sixfold never asks for admin rights. Colors (Layer 1) still work. For the full makeover, use the editor's User Installer, which installs into %LOCALAPPDATA%\\Programs. Path: ${where}`;
   else if (process.platform === 'darwin') fix = `macOS blocks writes to apps in /Applications unless the app doing the writing has App Management permission. When applying from the editor, macOS asks once; allow it. When applying from a terminal, grant your terminal App Management in System Settings > Privacy & Security, or move the editor app into ~/Applications. Path: ${where}`;
   return new InjectorError('READ_ONLY', `Cannot write to the editor's install folder (${err ? err.code || err.message : 'no write access'}).`, fix);
 }

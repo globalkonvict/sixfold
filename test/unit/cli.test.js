@@ -30,9 +30,11 @@ test('app folder from a CLI: macOS bundle, Linux symlink, Windows versioned fold
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'sixfold-cli-')));
   const app = (dir) => { mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'product.json'), '{}'); return dir; };
   // macOS: <X>.app/Contents/Resources/app/bin/code
-  const mac = app(join(root, 'Visual Studio Code.app/Contents/Resources/app'));
-  mkdirSync(join(mac, 'bin')); writeFileSync(join(mac, 'bin/code'), '');
-  assert.equal(appRootFromCli(join(mac, 'bin/code')), mac);
+  if (process.platform !== 'win32') { // a macOS layout; Windows paths use backslashes
+    const mac = app(join(root, 'Visual Studio Code.app/Contents/Resources/app'));
+    mkdirSync(join(mac, 'bin')); writeFileSync(join(mac, 'bin/code'), '');
+    assert.equal(appRootFromCli(join(mac, 'bin/code')), mac);
+  }
   // Linux: /usr/bin/code -> /usr/share/code/bin/code, app in /usr/share/code/resources/app
   const share = join(root, 'usr/share/code');
   app(join(share, 'resources/app'));
