@@ -24,7 +24,7 @@ The order matters. The installers download from the GitHub release, and the site
 |---|---|---|
 | `VSCE_PAT` (optional) | Azure DevOps › User settings › Personal access tokens | Organization: **All accessible organizations**; Scopes: **Marketplace › Manage** |
 | `OVSX_PAT` | open-vsx.org › Settings › Access Tokens (sign in with GitHub, then sign the Eclipse publisher agreement) | Publish |
-| `NPM_TOKEN` | npmjs.com › Access Tokens › Generate (granular) | Read and write, for the `sixfold` package |
+| `NPM_TOKEN` | npmjs.com › Access Tokens › Generate (granular) | Read and write, for the `sixfold` package, with **Bypass two-factor authentication** ticked. Without it, an account that requires 2FA to publish gets `E403` |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard › My Profile › API Tokens › "Edit Cloudflare Workers" template | Your account |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard › Workers & Pages › Account details | |
 
@@ -79,6 +79,8 @@ npx wrangler@4 deploy --cwd apps/site
 
 ## If something goes wrong
 
-- **A registry rejects a package:** fix the problem, bump the patch version, and tag again. Neither registry accepts the same version twice.
+- **A step fails because of a token or account setting:** fix it, then rerun the failed job: `gh run rerun <run-id> --failed`. Every publish step skips what is already out (the GitHub release, Open VSX and npm versions), and the job waits for approval again.
+- **A registry rejects the package itself:** fix the problem, bump the patch version, and tag again. No registry accepts the same version twice.
+- **npm shows `0.0.0-stage` right after publishing:** npm is still processing the upload. The real version appears within a few minutes.
 - **A bad release is out:** the Marketplace and Open VSX can unpublish a version, and `npm deprecate sixfold@X.Y.Z "<reason>"` marks a bad installer. Users recover with **Sixfold: Remove Full Makeover** or `npx sixfold rollback`. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
-- **The site deploy fails:** rerun only that step, or run `npx wrangler@4 deploy --cwd apps/site` locally after `npm run site`. Earlier steps don't depend on it.
+- **The site isn't deployed:** the site step runs last, so any earlier failure skips it. Rerun the failed job, or deploy from your machine: `npx wrangler login`, then `SITE_URL=https://… npm run site` and `npx wrangler@4 deploy --cwd apps/site`. Earlier steps don't depend on it.
