@@ -37,7 +37,7 @@ All checked editors list `workbench.html` in `product.json` `checksums`, so ever
 
 ## Test matrix
 
-Each cell is **verified** (tested on that date and version), **degraded** (works with a stated limit), **unsupported** (cannot work; fails with a clear message), or **untested**. Every verified cell was tested on 2026-12-04 against a private copy of the editor in `.vscode-test/`, never an installed editor.
+Each cell is **verified** (tested on that date and version), **degraded** (works with a stated limit), **unsupported** (cannot work; fails with a clear message), or **untested**. Every verified cell was tested against a private copy of the editor, never an installed editor: in `.vscode-test/` on 2026-12-04, and on a GitHub Actions runner for Windows on 2026-12-05.
 
 <!-- matrix:start -->
 | Editor × OS | Layer 1 theme | Layer 2 preset | Layer 3 skin | Remove / rollback | Notes |
@@ -48,7 +48,8 @@ Each cell is **verified** (tested on that date and version), **degraded** (works
 | Cursor 3.33.23 × macOS 27.0.1 | applied, not inspected | verified | applied, not inspected | verified: byte-identical | Routes 2 and 3 pass. Cursor refuses a debugger, so nothing could look at the window: routes 1 and 4 and the captures need a check by hand (D13). Cursor adds its own keys to `settings.json` on first start; Sixfold leaves them alone |
 | VS Code 1.149.0 × Ubuntu 24.04 (arm64, Docker + Xvfb) | verified | verified | verified | verified: byte-identical | All four routes; `install.sh` dry runs for the Node and no-Node routes; shellcheck clean. `sh test/linux/run.sh` |
 | vscode.dev / github.dev | expected, not run live | unsupported | unsupported | n/a | The theme extension has no code and vsce tags it `__web_extension`. The makeover edits files, so it is desktop only and the web registries do not offer it |
-| Any editor × Windows | untested | untested | untested | untested | No Windows machine available. CI on `windows-latest` runs the unit tests, the CLI, and `install.ps1` parse and dry runs in Windows PowerShell 5.1 |
+| VS Code 1.149.0 × Windows Server 2025 (x64, GitHub Actions `windows-latest`) | verified | verified | verified | verified: byte-identical | All four routes, on the zip build. `install.ps1` installed for real through its Node route with local VSIX files; the editor applied the skin on its next start, and `rollback` restored `workbench.html` byte for byte. Unit tests, the CLI, and `install.ps1` dry runs with and without Node pass in Windows PowerShell 5.1. CI run 47470567506 |
+| VS Code's User and System installers, and every fork × Windows | untested | untested | untested | untested | Needs a real Windows machine. Expected: the User installer (`%LOCALAPPDATA%\Programs`) works like the zip build; the System installer (`Program Files`) fails with the read-only message. `install.ps1` without Node has only been dry-run, because it downloads from a release |
 <!-- matrix:end -->
 
 ### What each cell means
@@ -68,4 +69,7 @@ Each cell is **verified** (tested on that date and version), **degraded** (works
 - **Cursor** rejects `--remote-debugging-port` in release builds, so the harness launches it without one (`cdp: false`). Routes 2 and 3 only watch files, so they run: the theme and preset are written, the skin goes into `electron-sandbox/workbench.html`, and both uninstall and rollback put the folder back byte-for-byte. Whether the skin *looks* right in Cursor (its agent panels, its older layout) has not been seen. A window capture would need macOS Screen Recording permission for the terminal.
 
 - **Antigravity IDE** shows a modal first-run dialog that swallows Enter until "Get Started" is pressed. The harness presses it, and a real user has done so long before installing Sixfold. Its `antigravity-ide --install-extension` and `--uninstall-extension` fail on about 2 runs in 5 with `extensionManagementService depends on antigravityAnalytics which is NOT registered`. `npx sixfold`, `install.sh` and `install.ps1` retry that error, and only that error, up to five times.
-- **Windows:** `install.ps1` parses in PowerShell 7 (the `mcr.microsoft.com/powershell` amd64 image, emulated on an arm64 Mac). The emulated pwsh crashed before the dry run finished, so the dry run itself is left to CI.
+- **Windows** (first CI runs, 2026-12-05) found three things, all fixed:
+  - VS Code's Windows builds keep `resources\app` in a folder named after the commit (`<install>\fd90a6deb0\resources\app`). The CLI and the harness look one level down for it.
+  - Node's `access()` on Windows sees only the read-only attribute, not folder permissions, so a `Program Files` install looked writable. The injector now tries a real write first and, for `Program Files`, says to use the User installer.
+  - npm's `npx.ps1` rebuilds its arguments from the caller's source text and dropped the ones `install.ps1` passed on. `install.ps1` calls `npx.cmd` instead.

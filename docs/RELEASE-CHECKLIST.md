@@ -9,7 +9,7 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
 - [x] Six themes. Every workbench color key is set or deliberately unset (D14); contrast, color-vision and schema checks pass (`npm test`).
 - [x] Difference test: in greyscale, the six themes still look like six different applications (`screenshots/difference-test-workbench.png`).
 - [x] Layer 1 alone looks complete in VS Code 1.149, VSCodium 1.143 and Antigravity IDE 2.8.0 (`screenshots/layer1-*.jpg`).
-- [x] Full round trip on VS Code 1.149 (macOS and Linux), VSCodium 1.143 and Antigravity IDE 2.8.0 (macOS). It covers all three install routes and the one-click re-apply after an editor update. `workbench.html` is byte-identical after Remove, and settings return to the baseline.
+- [x] Full round trip on VS Code 1.149 (macOS, Linux, and Windows in CI), VSCodium 1.143 and Antigravity IDE 2.8.0 (macOS). It covers all three install routes and the one-click re-apply after an editor update. `workbench.html` is byte-identical after Remove, and settings return to the baseline.
 - [x] Read-only installs and other unsupported cases fail with a message that names the fix (unit tests; TROUBLESHOOTING).
 - [x] The heaviest skins scroll a 5,000-line file at 60 fps, the same as the default theme (`npm run perf`).
 - [x] Accessibility:
@@ -21,7 +21,7 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
 
 ### Before tagging v0.1.0 (owner)
 
-- [ ] Create the GitHub repository and push. Wait for CI to pass on all three operating systems. **CI has never run, and its Windows job is the first Windows run of anything:** the unit tests, the CLI, and `install.ps1` parse and dry runs.
+- [x] Create the GitHub repository and push; CI passes on Linux, macOS and Windows (2026-12-05, run 47470567506), including the full round trip on Windows Server 2025 and a real `install.ps1` install.
 - [ ] One-time setup from [RELEASING.md](RELEASING.md):
   - registry accounts and tokens;
   - the protected `release` environment;
@@ -37,8 +37,8 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
 1.0 means every editor and OS the README names has been tested for real, and the release candidate has been used for a while without anyone losing a working editor.
 
 - [ ] **Windows**, on a real machine:
-  - [ ] `install.ps1` by both routes (with Node.js and without).
-  - [ ] Layer 3 on a per-user VS Code install (`%LOCALAPPDATA%\Programs`): apply, Remove, rollback.
+  - [ ] `install.ps1` by both routes (with Node.js and without). The Node route passed in CI with local VSIX files; the no-Node route has only been dry-run, because it downloads from a release.
+  - [ ] Layer 3 on a per-user VS Code install (`%LOCALAPPDATA%\Programs`): apply, Remove, rollback. CI covers the zip build, which has the same folder layout.
   - [ ] A system-wide install (`Program Files`) fails with the read-only message.
 - [ ] **Cursor:** the hand check above, plus the re-apply notice after a real Cursor update.
 - [ ] **Devin Desktop (formerly Windsurf)** and **VS Code Insiders:** read their `product.json`, then a round trip.
