@@ -204,6 +204,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
       - name: VS Code's System installer, then Sixfold as a standard (non-admin) user
         shell: powershell
         run: |

@@ -25,11 +25,11 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
 - [x] The protected `release` environment (you as required reviewer; deploys only from `v*` tags) and private vulnerability reporting (2026-12-05).
 - [x] Tokens in the `release` environment, from [RELEASING.md](RELEASING.md) (2026-12-05): `OVSX_PAT`, `NPM_TOKEN`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`; and the repository variable `SITE_URL`. `VSCE_PAT` is optional: without it the release skips the Visual Studio Marketplace (D22).
 - [x] `npm view sixfold`: the name is still free (2026-12-05).
-- [ ] Look over the landing site and `apps/site/DESIGN.md`. The visual direction was chosen and reviewed without a round of your feedback.
+- [x] Look over the landing site and `apps/site/DESIGN.md` (approved as is, 2026-12-05). The visual direction was chosen and reviewed without a round of your feedback.
 - [x] Cursor 3.33.23: the preset and skin apply, and uninstall and rollback restore the folder byte-for-byte (round-trip routes 2 and 3).
-- [ ] Cursor by hand: open it with the full makeover and look at each theme, including Cursor's agent panels. Run **Sixfold: Remove Full Makeover**. Record the result in COMPATIBILITY. The harness can't see Cursor's window (D13).
+- [x] Cursor by hand (owner, 2026-12-05): open it with the full makeover and look at each theme, including Cursor's agent panels. Run **Sixfold: Remove Full Makeover**. Record the result in COMPATIBILITY. The harness can't see Cursor's window (D13).
 
-**v0.1.0 published 2026-12-05** (run 47491020809): the GitHub release with both VSIX files and `SHA256SUMS`, Open VSX (`globalkonvict.sixfold-themes`, `globalkonvict.sixfold`), npm (`sixfold`, with provenance) and the site (https://sixfold-site.sarthakwarlock.workers.dev). The Visual Studio Marketplace was skipped (D22). The site review and the Cursor hand check above were still open at launch.
+**v0.1.0 published 2026-12-05** (run 47491020809): the GitHub release with both VSIX files and `SHA256SUMS`, Open VSX (`globalkonvict.sixfold-themes`, `globalkonvict.sixfold`), npm (`sixfold`, with provenance) and the site (https://sixfold-site.sarthakwarlock.workers.dev). The Visual Studio Marketplace was skipped (D22). The site review and the Cursor hand check were done the same day, after launch.
 
 ## 1.0
 
@@ -39,7 +39,7 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
   - [x] `install.ps1` by both routes, for real in CI (2026-12-05): with Node, and without Node from a locally served release, as a file and piped into `iex`.
   - [x] Layer 3 on a per-user VS Code install (`%LOCALAPPDATA%\Programs`): all four routes in CI (2026-12-05).
   - [ ] A system-wide install (`Program Files`) fails with the read-only message, as a standard user. A unit test covers the same permission rules; CI runners are administrators, so a real standard-user run is still owed.
-- [ ] **Cursor:** the hand check above, plus the re-apply notice after a real Cursor update.
+- [ ] **Cursor:** the re-apply notice after a real Cursor update (the hand check is done).
 - [x] **VS Code Insiders** 1.150.0: `product.json` read and all four routes pass (2026-12-05).
 - [x] **Devin Desktop 3.16.16 (formerly Windsurf):** `product.json` read; route 3 passes, and the owner checked it by hand (2026-12-05). Still owed: teach the installers its `devin-desktop` CLI, and dismiss its first-run screen in the harness so routes 1, 2 and 4 run.
 - [x] **A real editor update:** VS Code 1.148.0 patched, replaced by 1.149.0, Re-apply notice, one click, byte-identical Remove (`npm run test:update`, 2026-12-05). Still owed: the same after a real Cursor update.
