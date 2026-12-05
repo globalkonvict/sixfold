@@ -35,7 +35,7 @@ async function until(what, fn, ms = 90_000) {
 rmSync(HOME, { recursive: true, force: true });
 mkdirSync(HOME, { recursive: true });
 writeFileSync(join(HOME, `pending-${appName}.json`), JSON.stringify({ action: 'apply', theme: themes[0].name }));
-let ed = await launch({ executable: exe, profile: 'shots', extensions: EXTENSIONS, settings: harnessSettings(), cdp: false });
+let ed = await launch({ executable: exe, profile: 'shots', extensions: EXTENSIONS, settings: harnessSettings({ 'chat.disableAIFeatures': false }), cdp: false }); // AI on: captures show the agent panel as users see it
 try { await until('the makeover to apply', () => state().layer3 && html().includes('sixfold:start')); } finally { await ed.close(); }
 
 // 2. Reload with the skin and capture.

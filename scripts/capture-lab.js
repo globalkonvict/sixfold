@@ -81,7 +81,7 @@ rmSync(join(LAB, 'snapshots'), { recursive: true, force: true });
 mkdirSync(join(LAB, 'snapshots'), { recursive: true });
 vendorWorkbenchCss();
 
-const settings = (t) => harnessSettings({ 'workbench.colorTheme': t.name, 'window.menuStyle': 'custom', 'editor.fontFamily': presets[t.name].settings['editor.fontFamily'] });
+const settings = (t) => harnessSettings({ 'workbench.colorTheme': t.name, 'chat.disableAIFeatures': false, 'window.menuStyle': 'custom', 'editor.fontFamily': presets[t.name].settings['editor.fontFamily'] });
 const editor = await launch({ executable: exe, profile: 'lab', extensions: [join(ROOT, 'packages/themes'), join(ROOT, 'test/probe')], settings: settings(themes[0]) });
 try {
   const { page, userData } = editor;

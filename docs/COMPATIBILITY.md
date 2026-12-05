@@ -53,7 +53,7 @@ Each cell is **verified** (tested on that date and version), **degraded** (works
 
 ### What each cell means
 
-- **Layer 1:** only the theme extension is loaded, and all six themes are switched through `settings.json` in one window (`node scripts/layer1-shots.js`). Captures: `screenshots/layer1-code.jpg`, `layer1-codium.jpg` and `layer1-antigravity-ide.jpg`. Side bar, tabs, editor, terminal ANSI colors, panel and status bar are all themed, with no default colors left.
+- **Layer 1:** only the theme extension is loaded, and all six themes are switched through `settings.json` in one window (`node scripts/layer1-shots.js`). Captures: `screenshots/layer1-code.jpg`, `layer1-codium.jpg` and `layer1-antigravity-ide.jpg`. Side bar, tabs, editor, terminal ANSI colors, panel and status bar are all themed, with no default colors left. Captures run with the editor's AI features on, so the agent panel shows as users see it, except in Antigravity: its agent panel signs in with the Mac owner's own account and greets them by name, so its captures keep AI features off.
 - **Layers 2 and 3, Remove:** `npm run test:roundtrip` (`SIXFOLD_EDITOR` plus `SIXFOLD_EDITOR_CLI` for a fork). Four routes:
   1. Hand-off apply, a live check of the skin (stylesheet, bundled Nunito, menu script), then **Sixfold: Remove Full Makeover**.
   2. Installed VSIX, then uninstall through the editor's CLI, which runs the uninstall hook on a later start (D18).

@@ -13,7 +13,10 @@ const OUT = join(TEST_DIR, 'layer1');
 mkdirSync(OUT, { recursive: true });
 const themes = Object.entries(JSON.parse(readFileSync(join(ROOT, 'packages/makeover/presets.json'), 'utf8')).themes).map(([name, p]) => ({ name, ...p }));
 
-const ed = await launch({ executable: exe, profile: 'layer1', extensions: [join(ROOT, 'packages/themes')], settings: harnessSettings() });
+// AI on, so captures show the agent panel as users see it. Not in Antigravity: its agent panel signs in with the
+// Mac owner's real Google account (shared keychain) and greets them by name.
+const AI = { 'chat.disableAIFeatures': product.applicationName === 'antigravity-ide' };
+const ed = await launch({ executable: exe, profile: 'layer1', extensions: [join(ROOT, 'packages/themes')], settings: harnessSettings(AI) });
 const { page, userData } = ed;
 const files = [];
 try {
@@ -26,7 +29,7 @@ try {
   await page.keyboard.type('sh colors.sh', { delay: 5 });
   await page.keyboard.press('Enter');
   for (const t of themes) {
-    setSettings(userData, harnessSettings({ 'workbench.colorTheme': t.name }));
+    setSettings(userData, harnessSettings({ 'workbench.colorTheme': t.name, ...AI }));
     await waitForThemeClass(page, t.themeClass);
     await wait(1200);
     const file = join(OUT, `${product.applicationName}-${t.id}.jpg`);
