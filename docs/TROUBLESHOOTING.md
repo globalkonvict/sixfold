@@ -9,6 +9,18 @@ Two commands help with almost everything:
 
 ---
 
+## "command 'sixfold.apply' not found"
+
+The makeover extension (`globalkonvict.sixfold`) is installed, but its companion, **Sixfold Themes** (`globalkonvict.sixfold-themes`), is not. The editor won't start the makeover without the companion, so none of its commands exist. The editor normally installs the companion along with the makeover. It can miss it when the registry lookup fails at that moment, as happened on Open VSX in the first minutes after 0.1.0 was published.
+
+Install **Sixfold Themes** from the Extensions view, or from a terminal (`code`, `cursor`, `codium`, `windsurf` or `antigravity-ide`):
+
+```sh
+code --install-extension globalkonvict.sixfold-themes
+```
+
+Then run **Developer: Reload Window**. `npx sixfold` installs both extensions together and avoids this.
+
 ## "Your installation appears to be corrupt"
 
 **What it is.** VS Code and every editor built on it keep a checksum of their own files. Layer 3, the skin, adds a block to one of them, `workbench.html`, so the checksum no longer matches and the editor shows this notice. Nothing is broken. The notice is the editor being honest about a file that was changed on purpose.
