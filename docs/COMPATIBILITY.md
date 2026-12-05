@@ -10,7 +10,7 @@ Facts here come from the editors themselves: `product.json` in each installed or
 | Antigravity IDE | 2.8.0 (`ideVersion`), product `version` 1.107.0 | 1.107.0 | `antigravity-ide` | `antigravity-ide` | `.antigravity-ide` | Open VSX (`open-vsx.org/vscode/gallery`) | `out/vs/code/electron-browser/workbench/` | installed in `/Applications`; private copy for tests |
 | Cursor | 3.33.23 (`2e11a476`) | 1.147.0 (`vscodeVersion`) | `cursor` | `cursor` | `.cursor` | Cursor's own gallery (`marketplace.cursorapi.com`), an Open VSX mirror | `out/vs/code/electron-sandbox/workbench/` (older path) | downloaded build |
 | VSCodium | 1.143.17232 (`c072cf64`) | 1.143 | `codium` | `vscodium` | `.vscode-oss` | Open VSX | `out/vs/code/electron-browser/workbench/` | downloaded build |
-| Devin Desktop (formerly Windsurf) | not downloaded | 1.141.2 as of v3.12.32 (2026-11-08 changelog) | unverified | unverified | unverified | unverified (team policy can force a gallery URL) | unverified | docs.devin.ai changelog and admin docs |
+| Devin Desktop (formerly Windsurf) | 3.16.16 (`37875ab7`) | 1.141.2 | `devin-desktop` | `devin` | `.devin` | Windsurf's own gallery (`marketplace.windsurf.com`) | `out/vs/code/electron-browser/workbench/` | downloaded build (`Devin.app`), from Windsurf's update service |
 | VS Code Insiders | 1.150.0-insider (`0c612946`) | 1.150.0 | `code-insiders` | `vscode-insiders` | `.vscode-insiders` | Visual Studio Marketplace | `out/vs/code/electron-browser/workbench/` | private copy in `.vscode-test/` (read 2026-12-05) |
 
 Differences from the build brief's table:
@@ -18,7 +18,7 @@ Differences from the build brief's table:
 - **Antigravity IDE's install link** is `antigravity-ide:extension/<publisher>.<name>` (the brief said "`antigravity-ide:` scheme"). The CLI is `antigravity-ide`, not `agy-ide`; no CLI is on `PATH` on the test Mac, but the app ships `bin/antigravity-ide`.
 - **VSCodium's scheme** is `vscodium:`, not `codium:`.
 - **Cursor** installs from its own gallery, which mirrors Open VSX. The downloaded macOS bundle is named `Grok Build.app`; its `product.json` says Cursor.
-- **Windsurf** has been renamed Devin Desktop. Its download page no longer exposes a direct file URL, so it was not tested.
+- **Windsurf** has been renamed Devin Desktop, and it is now a separate app: `Devin.app`, CLI `devin-desktop`, settings under `Devin`. The 0.1.0 installers look for `windsurf` and don't find it yet; point them at it with `npx sixfold --cli <path to devin-desktop>`, or install from Devin's Extensions view.
 - **Antigravity 2.0**, the standalone desktop app, is not built on VS Code and is out of scope.
 
 All checked editors list `workbench.html` in `product.json` `checksums`, so every one of them shows a "corrupt installation" notice while Layer 3 is applied (see DECISIONS D4).
@@ -52,6 +52,7 @@ Each cell is **verified** (tested on that date and version), **degraded** (works
 | VS Code 1.149.0 × Windows Server 2025 (x64, GitHub Actions `windows-latest`) | verified | verified | verified | verified: byte-identical | All four routes on the zip build and on the User installer (`%LOCALAPPDATA%\Programs`). `install.ps1` for real by both routes: with Node (the editor applied the skin on its next start; `rollback` restored `workbench.html` byte for byte) and without Node (from a locally served release, after refusing a tampered file), run as a file and piped into `iex`. Windows PowerShell 5.1. CI run 47472300000 |
 | VSCodium 1.143.17232 × Windows Server 2025 | verified | verified | verified | verified: byte-identical | All four routes (CI) |
 | VS Code's System installer (`Program Files`) × Windows | degraded (expected) | expected | unsupported (expected) | n/a | Not run as a standard user: CI runners are administrators. A unit test closes a folder with Windows permissions, as `Program Files` is for a standard user, and the injector refuses with `READ_ONLY` and writes nothing. The message points to the User installer |
+| Devin Desktop 3.16.16 (base 1.141.2) × macOS 27.0.1 | verified by hand | verified | verified by hand | verified: byte-identical | Route 3 (`npx sixfold` with `--cli`, rollback, uninstall) passes in the harness. Routes 1, 2 and 4 stop at Devin's first-run screen, which the harness doesn't dismiss yet. The owner checked it by hand (2026-12-05) |
 | Cursor, Antigravity IDE and Devin Desktop × Windows | untested | untested | untested | untested | Needs a real Windows machine (or their Windows builds in CI) |
 <!-- matrix:end -->
 

@@ -41,7 +41,7 @@ How to publish is in [RELEASING.md](RELEASING.md). This page lists what has to b
   - [ ] A system-wide install (`Program Files`) fails with the read-only message, as a standard user. A unit test covers the same permission rules; CI runners are administrators, so a real standard-user run is still owed.
 - [ ] **Cursor:** the hand check above, plus the re-apply notice after a real Cursor update.
 - [x] **VS Code Insiders** 1.150.0: `product.json` read and all four routes pass (2026-12-05).
-- [ ] **Devin Desktop (formerly Windsurf):** read its `product.json`, then a round trip. Its download page has no direct file URL.
+- [x] **Devin Desktop 3.16.16 (formerly Windsurf):** `product.json` read; route 3 passes, and the owner checked it by hand (2026-12-05). Still owed: teach the installers its `devin-desktop` CLI, and dismiss its first-run screen in the harness so routes 1, 2 and 4 run.
 - [x] **A real editor update:** VS Code 1.148.0 patched, replaced by 1.149.0, Re-apply notice, one click, byte-identical Remove (`npm run test:update`, 2026-12-05). Still owed: the same after a real Cursor update.
 - [ ] **Linux packages:** check that Snap and Flatpak installs fail with the documented message, and that a `.tar.gz` install works.
 - [ ] Every `untested` cell in the COMPATIBILITY matrix is now verified, degraded or unsupported, with a date.
