@@ -1,10 +1,10 @@
 // Maintainer script: download the fonts listed in fonts/fonts.json into fonts/<Family>/. Run once; the files are committed.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = resolve(import.meta.dirname, '..');
 const { families } = JSON.parse(readFileSync(join(root, 'fonts/fonts.json'), 'utf8'));
 const zips = new Map();
 const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return Buffer.from(await r.arrayBuffer()); };

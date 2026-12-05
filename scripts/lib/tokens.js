@@ -1,9 +1,9 @@
 // Load tokens/<id>.json, validate them, resolve palette references and derive every role the color map uses.
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { parse, withAlpha, mix } from './color.js';
 
-export const ROOT = new URL('../..', import.meta.url).pathname;
+export const ROOT = resolve(import.meta.dirname, '../..');
 export const THEME_ORDER = ['soft-serve', 'blockprint', 'hardwire', 'noble-gas', 'afterglow', 'liquid'];
 
 // Roles every theme must set. Everything else is derived below and may be overridden in the token file.

@@ -3,7 +3,7 @@
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, sep } from 'node:path';
 import { ROOT } from './lib/tokens.js';
 import { build } from './build.js';
 
@@ -26,7 +26,7 @@ createServer(async (req, res) => {
     }
     const rel = url.pathname.startsWith('/skin/fonts/') ? join('..', '..', 'fonts', url.pathname.slice(12)) : url.pathname === '/' ? 'index.html' : url.pathname;
     const file = normalize(join(LAB, decodeURIComponent(rel)));
-    if (!file.startsWith(ROOT)) throw Object.assign(new Error('forbidden'), { code: 'ENOENT' });
+    if (!file.startsWith(ROOT + sep)) throw Object.assign(new Error('forbidden'), { code: 'ENOENT' });
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
     res.end(body);
