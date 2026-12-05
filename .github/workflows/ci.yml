@@ -98,6 +98,20 @@ jobs:
       - name: Install, apply, remove and compare (xvfb)
         if: runner.os == 'Linux'
         run: xvfb-run -a npm run test:roundtrip
+      - name: install.sh without Node, for real (a release served from this machine; a tampered file is refused)
+        if: runner.os == 'Linux'
+        run: |
+          rel="$RUNNER_TEMP/rel"; mkdir -p "$rel/good" "$rel/bad"; cp dist/* "$rel/good"; cp dist/* "$rel/bad"
+          printf x >> "$rel/bad/sixfold-0.1.0.vsix"
+          python3 -m http.server 8765 --directory "$rel" >/dev/null 2>&1 &
+          for i in $(seq 30); do curl -fsS -o /dev/null http://127.0.0.1:8765/good/SHA256SUMS && break; sleep 1; done
+          export PATH="$(ls -d "$PWD"/.vscode-test/vscode-linux-*/bin | head -1):$PATH" SIXFOLD_FORCE_FALLBACK=1
+          if out="$(SIXFOLD_RELEASE_BASE=http://127.0.0.1:8765/bad sh packages/installer/install.sh 2>&1)"; then echo "$out"; echo 'a tampered download was installed'; exit 1; fi
+          grep -q 'Checksum mismatch' <<<"$out"   # a here-string: a pipe into grep -q can fail under pipefail
+          SIXFOLD_RELEASE_BASE=http://127.0.0.1:8765/good sh packages/installer/install.sh
+          code --list-extensions | tee "$RUNNER_TEMP/ext.txt"
+          grep -qx globalkonvict.sixfold-themes "$RUNNER_TEMP/ext.txt" && grep -qx globalkonvict.sixfold "$RUNNER_TEMP/ext.txt"
+          echo 'install.sh without Node refused a tampered file, then installed both extensions from the release'
       - name: Install, apply, remove and compare
         if: runner.os == 'Windows'
         run: npm run test:roundtrip
@@ -129,6 +143,48 @@ jobs:
           node packages/installer/dist/cli.cjs uninstall --cli $cli --user-data-dir $ud --extensions-dir $ext --yes
           if ($LASTEXITCODE -ne 0) { throw "uninstall failed ($LASTEXITCODE)" }
           'install.ps1 installed; the editor applied the skin; rollback restored workbench.html byte for byte'
+      - name: install.ps1 without Node, for real (a release served from this machine; a tampered file is refused)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $rel = Join-Path $env:RUNNER_TEMP 'rel'
+          New-Item -ItemType Directory "$rel\good", "$rel\bad" | Out-Null
+          Copy-Item dist\* "$rel\good"; Copy-Item dist\* "$rel\bad"
+          Add-Content -Path "$rel\bad\sixfold-0.1.0.vsix" -Value 'x'
+          $srv = Start-Process python -ArgumentList '-m', 'http.server', '8765', '--directory', $rel -PassThru -WindowStyle Hidden
+          for ($i = 0; $i -lt 30; $i++) { try { Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/good/SHA256SUMS | Out-Null; break } catch { Start-Sleep 1 } }
+          $vs = (Get-ChildItem .vscode-test -Directory -Filter 'vscode-win32-*' | Select-Object -First 1).FullName
+          $env:PATH = "$vs\bin;$env:PATH"; $env:SIXFOLD_FORCE_FALLBACK = '1'
+          $env:SIXFOLD_RELEASE_BASE = 'http://127.0.0.1:8765/bad'
+          $out = powershell -NoProfile -ExecutionPolicy Bypass -File packages/installer/install.ps1 | Out-String; $out
+          if ($LASTEXITCODE -eq 0 -or $out -notmatch 'Checksum mismatch') { throw 'a tampered download was not refused' }
+          $env:SIXFOLD_RELEASE_BASE = 'http://127.0.0.1:8765/good'
+          powershell -NoProfile -ExecutionPolicy Bypass -File packages/installer/install.ps1
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 failed ($LASTEXITCODE)" }
+          $ext = & "$vs\bin\code.cmd" --list-extensions; $ext
+          if ($ext -notcontains 'globalkonvict.sixfold-themes' -or $ext -notcontains 'globalkonvict.sixfold') { throw 'the extensions were not installed' }
+          Stop-Process -Id $srv.Id -Force
+          'install.ps1 without Node refused a tampered file, then installed both extensions from the release'
+      - name: Round trip on VS Code's User installer (%LOCALAPPDATA%\Programs)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $setup = Join-Path $env:RUNNER_TEMP 'VSCodeUserSetup.exe'
+          Invoke-WebRequest -UseBasicParsing 'https://update.code.visualstudio.com/1.149.0/win32-x64-user/stable' -OutFile $setup
+          Start-Process $setup -ArgumentList '/VERYSILENT', '/NORESTART', '/MERGETASKS=!runcode' -Wait
+          $env:SIXFOLD_EDITOR = Join-Path $env:LOCALAPPDATA 'Programs\Microsoft VS Code\Code.exe'
+          if (-not (Test-Path $env:SIXFOLD_EDITOR)) { throw 'the User installer did not install VS Code' }
+          npm run test:roundtrip
+      - name: Round trip on VSCodium for Windows (a fork)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $v = '1.143.17232'
+          $zip = Join-Path $env:RUNNER_TEMP 'vscodium.zip'; $dir = Join-Path $env:RUNNER_TEMP 'vscodium'
+          Invoke-WebRequest -UseBasicParsing "https://github.com/VSCodium/vscodium/releases/download/$v/VSCodium-win32-x64-$v.zip" -OutFile $zip
+          New-Item -ItemType Directory $dir | Out-Null; tar -xf $zip -C $dir
+          $env:SIXFOLD_EDITOR = Join-Path $dir 'VSCodium.exe'; $env:SIXFOLD_EDITOR_CLI = Join-Path $dir 'bin\codium.cmd'
+          npm run test:roundtrip
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

@@ -43,7 +43,7 @@ if ($clis.Count -eq 0) {
   exit 1
 }
 
-$base = "https://github.com/$Repo/releases/download/v$Version"
+$base = if ($env:SIXFOLD_RELEASE_BASE) { $env:SIXFOLD_RELEASE_BASE } else { "https://github.com/$Repo/releases/download/v$Version" }   # test hook: a locally served release
 $files = @("sixfold-themes-$Version.vsix", "sixfold-$Version.vsix")
 if ($Dry) {
   Write-Host "Dry run. Would download $($files -join ' and ') from $base, check them against SHA256SUMS, and install them with:"

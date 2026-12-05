@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
 const require = createRequire(import.meta.url);
@@ -66,6 +67,19 @@ test('read-only install fails with READ_ONLY and a fix, and writes nothing', { s
     assert.throws(() => injector.apply(app.root, files), (e) => e.code === 'READ_ONLY' && e.fix.length > 20);
     assert.equal(readFileSync(app.html, 'utf8'), HTML);
   } finally { chmodSync(app.dir, 0o755); chmodSync(app.html, 0o644); }
+});
+
+// Windows: Program Files is closed by folder permissions, which access() does not see; only a real write tells.
+test('Windows: a folder whose permissions forbid writing fails with READ_ONLY, and writes nothing', { skip: process.platform !== 'win32' }, () => {
+  const app = fakeApp();
+  const icacls = (...args) => assert.equal(spawnSync('icacls', [app.dir, ...args], { encoding: 'utf8' }).status, 0, `icacls ${args.join(' ')}`);
+  const before = readdirSync(app.dir);
+  icacls('/deny', '*S-1-1-0:(OI)(CI)(W,D)'); // Everyone: no writing or deleting, as for a standard user in Program Files
+  try {
+    assert.throws(() => injector.apply(app.root, files), (e) => e.code === 'READ_ONLY');
+    assert.deepEqual(readdirSync(app.dir), before); // no backup, no skin folder, no leftover write probe
+    assert.equal(readFileSync(app.html, 'utf8'), HTML);
+  } finally { icacls('/remove:d', '*S-1-1-0'); }
 });
 
 test('missing workbench.html is NOT_FOUND, never a crash', () => {

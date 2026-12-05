@@ -48,7 +48,7 @@ if [ -z "$CLIS" ]; then
   exit 1
 fi
 
-BASE="https://github.com/$REPO/releases/download/v$VERSION"
+BASE="${SIXFOLD_RELEASE_BASE:-https://github.com/$REPO/releases/download/v$VERSION}"   # test hook: a locally served release
 FILES="sixfold-themes-$VERSION.vsix sixfold-$VERSION.vsix"
 if [ -n "$DRY" ]; then
   say "Dry run. Would download $FILES from $BASE, check them against SHA256SUMS, and install them with:"
