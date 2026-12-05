@@ -14,7 +14,9 @@ function Get-NodeMajor {
 }
 
 if (-not $env:SIXFOLD_FORCE_FALLBACK -and (Get-Command node -ErrorAction SilentlyContinue) -and (Get-Command npx -ErrorAction SilentlyContinue) -and ((Get-NodeMajor) -ge 20)) {
-  & npx --yes $Package @args
+  # npm's npx.ps1 rebuilds its arguments from the caller's source text, which loses splatted @args; npx.cmd passes them through.
+  $npx = if (Get-Command npx.cmd -ErrorAction SilentlyContinue) { 'npx.cmd' } else { 'npx' }
+  & $npx --yes $Package @args
   exit $LASTEXITCODE
 }
 
