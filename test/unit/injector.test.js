@@ -74,7 +74,8 @@ test('Windows: a folder whose permissions forbid writing fails with READ_ONLY, a
   const app = fakeApp();
   const icacls = (...args) => assert.equal(spawnSync('icacls', [app.dir, ...args], { encoding: 'utf8' }).status, 0, `icacls ${args.join(' ')}`);
   const before = readdirSync(app.dir);
-  icacls('/deny', '*S-1-1-0:(OI)(CI)(W,D)'); // Everyone: no writing or deleting, as for a standard user in Program Files
+  // Everyone: no writing or deleting, as for a standard user in Program Files. Not icacls's (W): it also denies SYNCHRONIZE, which blocks every open.
+  icacls('/deny', '*S-1-1-0:(OI)(CI)(WD,AD,WEA,WA,DE,DC)');
   try {
     assert.throws(() => injector.apply(app.root, files), (e) => e.code === 'READ_ONLY');
     assert.deepEqual(readdirSync(app.dir), before); // no backup, no skin folder, no leftover write probe
